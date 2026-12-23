@@ -13,15 +13,17 @@ param(
     [ValidateRange(5,300)][int]$Secondi=30,
     [string]$Adb='adb.exe',
     [string]$PresentMon="$env:ProgramFiles\AMD\CNext\CNext\PresentMon-x64.exe",
-    [switch]$SteamLink
+    [switch]$SteamLink,
+    [switch]$Miracast
 )
 $ErrorActionPreference='Stop'
+if ($SteamLink -and $Miracast) {throw 'Seleziona un solo client tra Steam Link e Miracast.'}
 $Adb=(Get-Command $Adb -CommandType Application | Select-Object -First 1).Source
 $PresentMon=(Get-Command $PresentMon -CommandType Application | Select-Object -First 1).Source
 $inputs=[ordered]@{
     CadenzaPC=@{Secondi=$Secondi;PresentMon=$PresentMon}
-    CadenzaTV=@{Secondi=$Secondi;Dispositivo=$Dispositivo;Adb=$Adb;SteamLink=$SteamLink}
-    VerificaAudioTV=@{Secondi=$Secondi;Dispositivo=$Dispositivo;Adb=$Adb;SteamLink=$SteamLink}
+    CadenzaTV=@{Secondi=$Secondi;Dispositivo=$Dispositivo;Adb=$Adb;SteamLink=$SteamLink;Miracast=$Miracast}
+    VerificaAudioTV=@{Secondi=$Secondi;Dispositivo=$Dispositivo;Adb=$Adb;SteamLink=$SteamLink;Miracast=$Miracast}
 }
 $jobs=@()
 try {

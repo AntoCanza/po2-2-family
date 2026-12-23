@@ -1,7 +1,7 @@
 #requires -Version 7.0
 <#
 .SYNOPSIS
-Controlla il mixer di Moonlight o la traccia AAudio di Steam Link.
+Controlla il mixer di Moonlight o Miracast TCL oppure la traccia AAudio di Steam Link.
 .DESCRIPTION
 Lettura ADB per Google TV con il formato AudioFlinger della TCL provata.
 Non registra audio, non cambia il volume e non richiede le statistiche video.
@@ -12,9 +12,11 @@ param(
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$Dispositivo,
     [string]$Adb='adb.exe',
     [ValidateRange(1,300)][int]$Secondi=2,
-    [switch]$SteamLink
+    [switch]$SteamLink,
+    [switch]$Miracast
 )
 $ErrorActionPreference='Stop'
+if($SteamLink -and $Miracast){throw 'Seleziona un solo client tra Steam Link e Miracast.'}
 $Adb=(Get-Command $Adb -CommandType Application | Select-Object -First 1).Source
 function Read-EsilioAudioValve {
     $pkg=(& $Adb -s $Dispositivo shell cmd package list packages -U com.valvesoftware.steamlink) -join ''
@@ -43,8 +45,9 @@ if($SteamLink){
     return
 }
 function Read-EsilioTraccia {
-    $client=(& $Adb -s $Dispositivo shell pidof com.limelight) -join ''
-    if ($LASTEXITCODE -or $client -notmatch '^\d+$') {throw 'Apri Moonlight sulla TV autorizzata.'}
+    $pacchetto=if($Miracast){'com.tcl.miracast'}else{'com.limelight'}
+    $client=(& $Adb -s $Dispositivo shell pidof $pacchetto) -join ''
+    if ($LASTEXITCODE -or $client -notmatch '^\d+$') {throw 'Avvia il client selezionato sulla TV autorizzata.'}
     $righe=& $Adb -s $Dispositivo shell dumpsys media.audio_flinger
     if ($LASTEXITCODE) {throw 'Mixer della TV non leggibile.'}
     $formato=$false

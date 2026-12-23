@@ -27,7 +27,7 @@ Con Steam Link attivo e l’ascolto sospeso, in una verifica successiva il PC ha
 
 [Esilio TV](../tv/src/it/po2family/tv/GameRoom.java) usa [WifiP2pManager](https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager) senza servizi in background né permesso Internet. Verifica prima che non ci sia un gruppo Wi-Fi Direct attivo. **Sospendi solo l’ascolto** ferma anche eventuali ricerche di servizi o dispositivi vicini. La TV può sparire dall’elenco Miracast. Il ripristino riattiva l’ascolto sospeso dall’app. Il normale Wi-Fi e i controller Bluetooth rimangono disponibili.
 
-Per una proiezione audio e video con [Miracast](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/wireless-displays--miracast-) ripristina prima l’ascolto e usa **Win + K** sul PC. Windows può usare anche la [rete esistente](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/wireless-projection-implementing-over-existing-network) con ricevitori compatibili. La connessione diretta indicata da Steam Link non prova la presenza di un collegamento radio Wi-Fi Direct. Miracast non è stato misurato.
+Per una proiezione audio e video con [Miracast](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/wireless-displays--miracast-) ripristina prima l’ascolto e usa **Win + K** sul PC. Windows può usare anche la [rete esistente](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/wireless-projection-implementing-over-existing-network) con ricevitori compatibili. La connessione diretta indicata da Steam Link non prova la presenza di un collegamento radio Wi-Fi Direct. Consulta le [misure Miracast e la procedura per il monitor 2](diretto.md).
 
 ## Profili e risultati
 

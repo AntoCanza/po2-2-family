@@ -5,10 +5,13 @@ Sceglie lo schermo dedicato per PoE 2, oppure ripristina le sei voci video salva
 .DESCRIPTION
 Eseguire a gioco chiuso. L'indice di uscita del gioco parte da 0 e può
 differire dal numero mostrato in Windows. Verificare sempre dopo l'avvio.
+Con -Miracast verifica anche il duplicato wireless. L'emulatore HDMI può
+inviare un segnale 4K mentre il desktop condiviso resta a 1080p.
 #>
 [CmdletBinding(DefaultParameterSetName='TV')]
 param(
     [Parameter(ParameterSetName='TV')][string]$Modello='28E850',
+    [switch]$Miracast,
     [Parameter(Mandatory,ParameterSetName='TV')][ValidateRange(0,9)][int]$Uscita,
     [Parameter(Mandatory,ParameterSetName='PC')][switch]$Ripristina
 )
@@ -19,7 +22,7 @@ function Assert-EsilioGiocoChiuso {
 Assert-EsilioGiocoChiuso
 $file=Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\Path of Exile 2\poe2_production_Config.ini'
 $run=Join-Path (Split-Path -Parent $PSScriptRoot) '.run'
-$save=Join-Path $run 'schermo-poe2.json'
+$save=Join-Path $run $(if($Miracast){'prima-di-miracast.json'}else{'schermo-poe2.json'})
 $keys='resolution_width','resolution_height','fullscreen','borderless_windowed_fullscreen','adapter_name','adapter_uid'
 $bytes=[IO.File]::ReadAllBytes($file)
 $bom=$bytes.Length -ge 3 -and $bytes[0] -eq 239 -and $bytes[1] -eq 187 -and $bytes[2] -eq 191
@@ -34,7 +37,7 @@ foreach ($key in $keys) {
 if ($Ripristina) {
     $target=Get-Content -LiteralPath $save -Raw | ConvertFrom-Json -AsHashtable
 } else {
-    $screen=& (Join-Path $PSScriptRoot 'VerificaTV.ps1') -Modello $Modello
+    $screen=& (Join-Path $PSScriptRoot 'VerificaTV.ps1') -Modello $Modello -Miracast:$Miracast
     if (!$current.adapter_name.StartsWith($screen.GPU+' - ') -or $current.adapter_uid -notmatch '^([a-fA-F0-9]+)-\d{2}$') {
         throw 'Verifica in PoE 2 che i due monitor usino la stessa scheda video.'
     }

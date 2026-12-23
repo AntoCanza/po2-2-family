@@ -4,9 +4,11 @@ param(
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$Dispositivo,
     [ValidateNotNullOrEmpty()][string]$Adb = 'adb.exe',
     [ValidateRange(5,300)][int]$Secondi = 30,
-    [switch]$SteamLink
+    [switch]$SteamLink,
+    [switch]$Miracast
 )
 $ErrorActionPreference = 'Stop'
+if($SteamLink -and $Miracast){throw 'Seleziona un solo client tra Steam Link e Miracast.'}
 $PSNativeCommandUseErrorActionPreference = $false
 
 $features = & $Adb -s $Dispositivo shell pm list features 2>$null
@@ -15,7 +17,6 @@ if ($LASTEXITCODE -or $features -notcontains 'feature:android.software.leanback'
 }
 
 # Il nome viene passato alla shell Android solo dopo la verifica integrale.
-$pattern = '\ASurfaceView\[com\.limelight/com\.limelight\.Game\]\(BLAST\)#[0-9]+\z'
 if($SteamLink){
     # Steam Link crea una superficie 1280 × 256 distinta per il grafico.
     # Usiamo la superficie con video attivo, mai quella delle statistiche.
@@ -32,6 +33,11 @@ if($SteamLink){
         }
     })
 }else{
+    $pattern = if($Miracast){
+        '\ASurfaceView\[com\.tcl\.miracast/com\.tcl\.miracast\.SinkActivity\]\(BLAST\)#[0-9]+\z'
+    }else{
+        '\ASurfaceView\[com\.limelight/com\.limelight\.Game\]\(BLAST\)#[0-9]+\z'
+    }
     $layers = @(& $Adb -s $Dispositivo shell dumpsys SurfaceFlinger --list 2>$null |
         Where-Object { $_ -cmatch $pattern })
 }

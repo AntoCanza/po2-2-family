@@ -60,7 +60,7 @@ Il [ricevitore](TestoGioco.cs) accetta una sola modifica per connessione. Per di
 
 ## Video per la TV
 
-Segui il [profilo di prova Steam Link](../docs/fluidita.md) per monitorare la cadenza del gioco, i fotogrammi sulla TCL e la traccia stereo. Per gli arresti anomali consulta [Riavvii e sensori](../docs/riavvii.md). La [misura di L2](../docs/verifica.md#latenza-di-l2) isola il tratto fra Android e Windows.
+Per monitorare la cadenza del gioco, i fotogrammi sulla TCL e la traccia stereo segui [Miracast dal monitor 2](../docs/diretto.md) o il [profilo di prova Steam Link](../docs/fluidita.md). Per gli arresti anomali consulta [Riavvii e sensori](../docs/riavvii.md). La [misura di L2](../docs/verifica.md#latenza-di-l2) isola il tratto fra Android e Windows.
 
 Per giocare usa la [procedura sulla TV](../docs/tv.md). Include il profilo senza bordi, l’abbinamento della TV, la chiusura della sessione e il ritorno allo schermo principale.
 
