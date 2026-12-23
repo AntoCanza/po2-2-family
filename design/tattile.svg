@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1340" height="800" viewBox="0 0 1340 800" role="img" aria-labelledby="titolo descrizione" xml:lang="it">
+<title id="titolo">Path of Exile II • Proposta per il controller da tablet</title>
+<desc id="descrizione">Revisione 2 del controller orizzontale. Movimento a sinistra e attacco a destra. Vita e schivata sui due angoli inferiori. La mira manuale è integrata nella zona di attacco.</desc>
+<defs>
+ <style>
+  text { text-anchor:middle; font-family:"Segoe UI",sans-serif; fill:#f9edda; font-weight:600 }
+  .serif {font-family:Georgia,"Times New Roman",serif;font-weight:normal}
+  .minor {fill:#b6bcc3; font-weight:500; font-size:18px}
+  .small {fill:#c7b698; font-size:15px; letter-spacing:1.6px}
+  .glyph {stroke:currentColor; stroke-width:2.5; fill:none; stroke-linejoin:round; stroke-linecap:round}
+  .line {stroke:#d9b677;stroke-width:1;fill:none}
+  .shine {mix-blend-mode:screen}
+ </style>
+ <image id="art" xlink:href="assets/emblemi.png" width="1254" height="1254"/>
+ <linearGradient id="gold" x2="0.35" y2="1">
+  <stop stop-color="#f8dda0"/><stop offset=".18" stop-color="#ac8050"/><stop offset=".4" stop-color="#615039"/><stop offset=".65" stop-color="#ac7740"/><stop offset=".86" stop-color="#f2d394"/><stop offset="1" stop-color="#83592f"/>
+ </linearGradient>
+ <linearGradient id="textGold" x2="0" y2="1">
+  <stop stop-color="#fff5d5"/><stop offset=".54" stop-color="#f3d9a1"/><stop offset="1" stop-color="#bb8e52"/>
+ </linearGradient>
+ <linearGradient id="edge" x2="0.1" y2="1">
+  <stop stop-color="#94836a"/><stop offset=".25" stop-color="#544d43"/><stop offset=".56" stop-color="#383839"/><stop offset=".98" stop-color="#675943"/>
+ </linearGradient>
+ <linearGradient id="gunmetal" x2="0" y2="1">
+  <stop stop-color="#282f39"/><stop offset=".10" stop-color="#202730"/><stop offset=".55" stop-color="#171e26"/><stop offset="1" stop-color="#10151d"/>
+ </linearGradient>
+ <linearGradient id="bar" x2="0" y2="1">
+  <stop stop-color="#1b2029"/><stop offset=".7" stop-color="#10151c"/><stop offset="1" stop-color="#0e1218"/>
+ </linearGradient>
+ <linearGradient id="rule">
+  <stop stop-color="#44341e" stop-opacity="0"/><stop offset=".28" stop-color="#6e5331"/><stop offset=".5" stop-color="#e0b76b"/><stop offset=".72" stop-color="#6e5331"/><stop offset="1" stop-color="#44341e" stop-opacity="0"/>
+ </linearGradient>
+ <radialGradient id="obsidian" cx=".49" cy=".4" r=".7">
+  <stop stop-color="#232933"/><stop offset=".69" stop-color="#101720"/><stop offset="1" stop-color="#080c12"/>
+ </radialGradient>
+ <radialGradient id="socket"><stop stop-color="#090e15"/><stop offset=".64" stop-color="#0f151e"/><stop offset=".90" stop-color="#171e27"/><stop offset=".98" stop-color="#06090d"/></radialGradient>
+ <radialGradient id="metal" cx=".42" cy=".12" r="1">
+  <stop stop-color="#48525e"/><stop offset=".35" stop-color="#323d4a"/><stop offset=".84" stop-color="#18222e"/><stop offset="1" stop-color="#0c141d"/>
+ </radialGradient>
+ <filter id="grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" seed="23" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <filter id="shadow" x="-60%" width="220%" y="-70%" height="255%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#000000" flood-opacity=".82"/></filter>
+ <filter id="soft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="17"/></filter>
+ <path id="facet" d="M0 -7L6 0 0 7 -6 0Z" fill="url(#gold)" stroke="#362611"/>
+ <path id="bead" d="M-5 0L0 -5 5 0 0 5Z" fill="#b28c56"/>
+ <g id="bag" class="glyph">
+  <path d="M-8 -13v-3a4 4 0 0 1 4-4H4a4 4 0 0 1 4 4v3M-15 0v13q0 4 4 4H11q4 0 4-4V0M-16 -13h32v10L5 2H-5L-16-3Z"/>
+  <rect x="-3.6" y="-2" width="7.2" height="9.5" rx="1"/><path d="M-10 2v10 M10 2v10"/>
+ </g>
+ <g id="map" class="glyph">
+  <path d="M-18-12l12-5 12 5 12-5v29L6 17-6 12-18 17Z M-6-17v29 M6-12v29"/>
+  <path stroke-width="1.8" stroke-dasharray="2 4" d="M-14 3 Q-3 -9 11 2"/>
+ </g>
+ <g id="portal" class="glyph">
+  <path d="M-13 16v-17q0-12 13-17Q13-13 13-1V16M-18 16h36M-7 11V0q0-6 7-10Q7-6 7 0v11"/>
+  <path d="M0 -3 3 3 0 9 -3 3Z" fill="currentColor" stroke="none"/>
+ </g>
+ <g id="pause" fill="currentColor"><rect x="-11" y="-14" width="7" height="28" rx="1.5"/><rect x="4" y="-14" width="7" height="28" rx="1.5"/></g>
+ <g id="layers" class="glyph"><path d="M-22-6 0-19 22-6 0 7ZM-22 3 0 16 22 3 M-22 12 0 25 22 12"/></g>
+ <g id="sliders" class="glyph"><path d="M-16-10h18m8 0h6M-16 0h5m8 0h19M-16 10H0m8 0h8"/><circle cx="6" cy="-10" r="3.6"/><circle cx="-7" cy="0" r="3.6"/><circle cx="4" cy="10" r="3.6"/></g>
+ <g id="bluetooth" class="glyph"><path d="M-8-8 8 7 0 15V-15L8-7-8 8"/></g>
+ <g id="reticle" class="glyph"><circle r="16"/><path d="M0-23V-11M0 11V23M-23 0H-11M11 0H23"/><circle r="3" fill="currentColor" stroke="none"/></g>
+ <g id="arrows" class="glyph"><path d="M0-21V21M-21 0H21M-7-14 0-21 7-14 M-7 14 0 21 7 14 M-14-7-21 0-14 7 M14-7 21 0 14 7"/></g>
+ <g id="wing">
+  <path d="M0 0H141M33-4H103L121 0 103 4H33" stroke="url(#rule)" fill="none" stroke-width="1.2"/><use xlink:href="#facet" x="130"/>
+ </g>
+<radialGradient id="life" cx=".5" cy=".35" r=".7"><stop stop-color="#fb4844" stop-opacity="0.17"/><stop offset=".73" stop-color="#fb4844" stop-opacity=".04"/><stop offset="1" stop-color="#fb4844" stop-opacity=".21"/></radialGradient>
+<radialGradient id="mana" cx=".5" cy=".35" r=".7"><stop stop-color="#539cff" stop-opacity="0.17"/><stop offset=".73" stop-color="#539cff" stop-opacity=".04"/><stop offset="1" stop-color="#539cff" stop-opacity=".21"/></radialGradient>
+<radialGradient id="frost" cx=".5" cy=".35" r=".7"><stop stop-color="#76dcff" stop-opacity="0.17"/><stop offset=".73" stop-color="#76dcff" stop-opacity=".04"/><stop offset="1" stop-color="#76dcff" stop-opacity=".21"/></radialGradient>
+<radialGradient id="bolt" cx=".5" cy=".35" r=".7"><stop stop-color="#c693ff" stop-opacity="0.17"/><stop offset=".73" stop-color="#c693ff" stop-opacity=".04"/><stop offset="1" stop-color="#c693ff" stop-opacity=".21"/></radialGradient>
+<radialGradient id="shield" cx=".5" cy=".35" r=".7"><stop stop-color="#5fd8a4" stop-opacity="0.17"/><stop offset=".73" stop-color="#5fd8a4" stop-opacity=".04"/><stop offset="1" stop-color="#5fd8a4" stop-opacity=".21"/></radialGradient>
+<radialGradient id="fire" cx=".5" cy=".35" r=".7"><stop stop-color="#ff8b38" stop-opacity="0.17"/><stop offset=".73" stop-color="#ff8b38" stop-opacity=".04"/><stop offset="1" stop-color="#ff8b38" stop-opacity=".21"/></radialGradient>
+<radialGradient id="main" cx=".5" cy=".35" r=".7"><stop stop-color="#fda936" stop-opacity="0.12"/><stop offset=".73" stop-color="#fda936" stop-opacity=".04"/><stop offset="1" stop-color="#fda936" stop-opacity=".21"/></radialGradient>
+<radialGradient id="slide" cx=".5" cy=".35" r=".7"><stop stop-color="#64ead7" stop-opacity="0.13"/><stop offset=".73" stop-color="#64ead7" stop-opacity=".04"/><stop offset="1" stop-color="#64ead7" stop-opacity=".21"/></radialGradient>
+<radialGradient id="bar2" cx=".5" cy=".35" r=".7"><stop stop-color="#c8ab7c" stop-opacity="0.08"/><stop offset=".73" stop-color="#c8ab7c" stop-opacity=".04"/><stop offset="1" stop-color="#c8ab7c" stop-opacity=".21"/></radialGradient>
+</defs>
+<rect width="1340" height="800" fill="url(#obsidian)"/>
+<g fill="none" stroke="#bc9760" opacity=".11">
+ <g transform="translate(670 394)"><circle r="477"/><circle r="467"/><circle r="462" stroke-dasharray="1 9" stroke-width="6"/><circle r="449"/><circle r="395" stroke-dasharray="149 21"/><path d="M0-486 486 0 0 486-486 0Z M0-456 456 0 0 456-456 0Z M0-435 377 217H-377ZM0 435-377-217H377Z"/></g>
+ <path d="M15 140V763L35 783H1305L1325 763V140 M19 140V760L39 779H1301L1321 760V140"/>
+</g>
+<rect width="1340" height="800" filter="url(#grain)" opacity=".065" style="mix-blend-mode:screen"/>
+<path d="M0 0H1340V90H750L726 99H614L590 90H0Z" fill="url(#bar)" stroke="#06070a" stroke-width="4"/>
+<path d="M0 89H590L614 98H726L750 89H1340" stroke="url(#rule)" fill="none" stroke-width="1.5"/>
+<g transform="translate(670 55)">
+ <use xlink:href="#wing" transform="translate(-347 -7)"/>
+ <use xlink:href="#wing" transform="translate(347 -7) scale(-1 1)"/>
+ <text class="serif" style="fill:url(#textGold)" x="-20" y="4" letter-spacing="3.8" font-size="32">PATH <tspan font-size="22">OF</tspan> EXILE</text>
+ <text class="serif" x="149" y="9" font-size="49" style="fill:url(#textGold)" letter-spacing="-2">II</text>
+ <path d="M-115 18H115" stroke="url(#rule)"/><use xlink:href="#facet" transform="translate(0 18) scale(.8)"/>
+</g>
+<g id="giocatore">
+ <circle cx="70" cy="46" r="33" fill="#15171a" stroke="url(#gold)" stroke-width="1.5"/>
+ <g class="shine"><svg x="35" y="13" width="70" height="65" viewBox="836 836 418 418" overflow="hidden"><use xlink:href="#art"/></svg></g>
+ <text x="192" y="54" font-size="25">Giocatore 1</text>
+ <path d="M270 43l6 6 6-6" fill="none" stroke="#caae7e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+
+<g id="comandi-secondari">
+ <use xlink:href="#bag" color="#dac094" transform="translate(1051 47) scale(.8)"/>
+ <text x="1115" y="54" font-size="23">Zaino</text>
+ <path d="M1176 23V69" stroke="#575049"/>
+ <use xlink:href="#pause" color="#dac094" transform="translate(1211 46) scale(.84)"/>
+ <text x="1272" y="54" font-size="23">Menu</text>
+</g>
+<g color="#978469">
+ <path d="M670 138V319 M670 396V573" stroke="currentColor" opacity=".5"/>
+ <use xlink:href="#facet" transform="translate(670 335) scale(.7)"/>
+ <use xlink:href="#facet" transform="translate(670 357) scale(1.5)"/>
+ <use xlink:href="#facet" transform="translate(670 379) scale(.7)"/>
+</g>
+<g id="lato-mana" transform="translate(38 127)">
+ <path d="M14 0h172l14 14v189l-14 14h-172l-14-14v-189Z" stroke="#05080d" stroke-width="7" filter="url(#shadow)" fill="#121820"/><path d="M14 0h172l14 14v189l-14 14h-172l-14-14v-189Z" fill="#121820" stroke="url(#edge)" stroke-width="2"/><path d="M15 1h170l14 14v187l-14 14h-170l-14-14v-187Z" fill="url(#mana)"/><path d="M16 5h168l11 11v185l-11 11h-168l-11-11v-185Z" fill="none" stroke="url(#edge)" opacity=".37"/>
+ <g class="shine"><svg x="28.5" y="9.5" width="143" height="143" viewBox="418 0 418 418" overflow="hidden"><use xlink:href="#art"/></svg></g>
+ <text x="100" y="186" font-size="30">Mana</text>
+
+</g>
+<g id="lato-bar2" transform="translate(38 368)">
+ <path d="M14 0h172l14 14v189l-14 14h-172l-14-14v-189Z" stroke="#05080d" stroke-width="7" filter="url(#shadow)" fill="#121820"/><path d="M14 0h172l14 14v189l-14 14h-172l-14-14v-189Z" fill="#121820" stroke="url(#edge)" stroke-width="2"/><path d="M15 1h170l14 14v187l-14 14h-170l-14-14v-187Z" fill="url(#bar2)"/><path d="M16 5h168l11 11v185l-11 11h-168l-11-11v-185Z" fill="none" stroke="url(#edge)" opacity=".37"/>
+ <use xlink:href="#layers" color="#d2b88b" transform="translate(100 76) scale(1.7)"/>
+ <text x="100" y="155" font-size="30">Barra II</text>
+ <text x="100" y="189" class="minor">Tieni premuto</text>
+</g>
+<g id="movimento" transform="translate(260 127)">
+ <path d="M14 0h356l14 14v430l-14 14h-356l-14-14v-430Z" stroke="#05080d" stroke-width="7" filter="url(#shadow)" fill="#151f29"/><path d="M14 0h356l14 14v430l-14 14h-356l-14-14v-430Z" fill="#151f29" stroke="#516e7b" stroke-width="2"/><path d="M16 5h352l11 11v426l-11 11h-352l-11-11v-426Z" fill="none" stroke="#516e7b" opacity=".37"/>
+ <g transform="translate(192 168)">
+ <circle r="143" fill="url(#socket)" stroke="#89c7de" stroke-opacity=".23" stroke-width="1.5"/>
+ <circle r="133" fill="none" stroke="#89c7de" stroke-opacity=".26" stroke-dasharray="1.7 7" stroke-width="4"/>
+ <circle r="97" fill="none" stroke="#89c7de" opacity=".21"/>
+ <circle r="86" fill="url(#metal)" stroke="#89c7de" stroke-opacity=".62" stroke-width="1.5"/>
+ <path transform="rotate(0)" d="M-10-113 L0-128 10-113 0-117Z" fill="#89c7de" opacity="0.9"/><path transform="rotate(45)" d="M-10-113 L0-128 10-113 0-117Z" fill="#89c7de" opacity="0.28"/><path transform="rotate(90)" d="M-10-113 L0-128 10-113 0-117Z" fill="#89c7de" opacity="0.9"/><path transform="rotate(135)" d="M-10-113 L0-128 10-113 0-117Z" fill="#89c7de" opacity="0.28"/><path transform="rotate(180)" d="M-10-113 L0-128 10-113 0-117Z" fill="#89c7de" opacity="0.9"/><path transform="rotate(225)" d="M-10-113 L0-128 10-113 0-117Z" fill="#89c7de" opacity="0.28"/><path transform="rotate(270)" d="M-10-113 L0-128 10-113 0-117Z" fill="#89c7de" opacity="0.9"/><path transform="rotate(315)" d="M-10-113 L0-128 10-113 0-117Z" fill="#89c7de" opacity="0.28"/>
+ <use xlink:href="#arrows" color="#a7def1" transform="translate(0 0) scale(1.95)"/>
+ </g>
+ <text x="192" y="376" font-size="38" letter-spacing="2.7" class="serif">MUOVI</text>
+ <text x="192" y="419" style="fill:#89c7de" font-size="23">Trascina da dove tocchi</text>
+</g>
+<g id="attacco" transform="translate(696 127)">
+ <path d="M14 0h356l14 14v430l-14 14h-356l-14-14v-430Z" stroke="#05080d" stroke-width="7" filter="url(#shadow)" fill="#100f11"/><path d="M14 0h356l14 14v430l-14 14h-356l-14-14v-430Z" fill="#100f11" stroke="#94754f" stroke-width="2"/><path d="M15 1h354l14 14v428l-14 14h-354l-14-14v-428Z" fill="url(#main)"/><path d="M16 5h352l11 11v426l-11 11h-352l-11-11v-426Z" fill="none" stroke="#94754f" opacity=".37"/>
+ <g transform="translate(192 168)">
+ <circle r="143" fill="url(#socket)" stroke="#f1bc68" stroke-opacity=".23" stroke-width="1.5"/>
+ <circle r="133" fill="none" stroke="#f1bc68" stroke-opacity=".26" stroke-dasharray="1.7 7" stroke-width="4"/>
+ <circle r="97" fill="none" stroke="#f1bc68" opacity=".21"/>
+ <circle r="86" fill="url(#main)" stroke="#f1bc68" stroke-opacity=".62" stroke-width="1.5"/>
+ <path transform="rotate(0)" d="M-10-113 L0-128 10-113 0-117Z" fill="#f1bc68" opacity="0.9"/><path transform="rotate(45)" d="M-10-113 L0-128 10-113 0-117Z" fill="#f1bc68" opacity="0.28"/><path transform="rotate(90)" d="M-10-113 L0-128 10-113 0-117Z" fill="#f1bc68" opacity="0.9"/><path transform="rotate(135)" d="M-10-113 L0-128 10-113 0-117Z" fill="#f1bc68" opacity="0.28"/><path transform="rotate(180)" d="M-10-113 L0-128 10-113 0-117Z" fill="#f1bc68" opacity="0.9"/><path transform="rotate(225)" d="M-10-113 L0-128 10-113 0-117Z" fill="#f1bc68" opacity="0.28"/><path transform="rotate(270)" d="M-10-113 L0-128 10-113 0-117Z" fill="#f1bc68" opacity="0.9"/><path transform="rotate(315)" d="M-10-113 L0-128 10-113 0-117Z" fill="#f1bc68" opacity="0.28"/>
+ <g class="shine"><svg x="-73" y="-73" width="146" height="146" viewBox="836 0 418 418" overflow="hidden"><use xlink:href="#art"/></svg></g>
+ </g>
+ <text x="192" y="376" font-size="38" letter-spacing="2.7" class="serif">ATTACCA</text>
+ <text x="192" y="419" style="fill:#f1bc68" font-size="23">Trascina per mirare</text>
+</g>
+<g id="lato-frost" transform="translate(1102 127)">
+ <path d="M14 0h172l14 14v189l-14 14h-172l-14-14v-189Z" stroke="#05080d" stroke-width="7" filter="url(#shadow)" fill="#121820"/><path d="M14 0h172l14 14v189l-14 14h-172l-14-14v-189Z" fill="#121820" stroke="url(#edge)" stroke-width="2"/><path d="M15 1h170l14 14v187l-14 14h-170l-14-14v-187Z" fill="url(#frost)"/><path d="M16 5h168l11 11v185l-11 11h-168l-11-11v-185Z" fill="none" stroke="url(#edge)" opacity=".37"/>
+ <g class="shine"><svg x="28.5" y="9.5" width="143" height="143" viewBox="418 418 418 418" overflow="hidden"><use xlink:href="#art"/></svg></g>
+ <text x="100" y="186" font-size="30">Gelo</text>
+
+</g>
+<g id="lato-fire" transform="translate(1102 368)">
+ <path d="M14 0h172l14 14v189l-14 14h-172l-14-14v-189Z" stroke="#05080d" stroke-width="7" filter="url(#shadow)" fill="#121820"/><path d="M14 0h172l14 14v189l-14 14h-172l-14-14v-189Z" fill="#121820" stroke="url(#edge)" stroke-width="2"/><path d="M15 1h170l14 14v187l-14 14h-170l-14-14v-187Z" fill="url(#fire)"/><path d="M16 5h168l11 11v185l-11 11h-168l-11-11v-185Z" fill="none" stroke="url(#edge)" opacity=".37"/>
+ <g class="shine"><svg x="28.5" y="9.5" width="143" height="143" viewBox="0 418 418 418" overflow="hidden"><use xlink:href="#art"/></svg></g>
+ <text x="100" y="186" font-size="30">Fuoco</text>
+
+</g>
+<g id="basso-life" transform="translate(38 616)">
+ <path d="M14 0h487l14 14v120l-14 14h-487l-14-14v-120Z" stroke="#05080d" stroke-width="7" filter="url(#shadow)" fill="#231316"/><path d="M14 0h487l14 14v120l-14 14h-487l-14-14v-120Z" fill="#231316" stroke="#fb4844" stroke-width="2"/><path d="M15 1h485l14 14v118l-14 14h-485l-14-14v-118Z" fill="url(#life)"/><path d="M16 5h483l11 11v116l-11 11h-483l-11-11v-116Z" fill="none" stroke="#fb4844" opacity=".37"/>
+ <g class="shine"><svg x="48" y="2" width="146" height="146" viewBox="0 0 418 418" overflow="hidden"><use xlink:href="#art"/></svg></g>
+ <text x="332" y="74" letter-spacing="1.2" font-size="36">Vita</text>
+ <text x="332" y="111" font-size="20" style="fill:#fac0b7">Usa la fiasca</text>
+</g>
+<g id="interagisci" transform="translate(577 616)">
+ <path d="M14 0h158l14 14v120l-14 14h-158l-14-14v-120Z" stroke="#05080d" stroke-width="7" filter="url(#shadow)" fill="url(#gunmetal)"/><path d="M14 0h158l14 14v120l-14 14h-158l-14-14v-120Z" fill="url(#gunmetal)" stroke="url(#edge)" stroke-width="2"/><path d="M16 5h154l11 11v116l-11 11h-154l-11-11v-116Z" fill="none" stroke="url(#edge)" opacity=".37"/>
+ <circle cx="93" cy="50" r="24" fill="#172922" stroke="#95c7a6" stroke-width="2"/><text x="93" y="60" style="fill:#c0f1c7" font-size="28">A</text><text x="93" y="116" font-size="26">Interagisci</text>
+</g>
+<g id="basso-slide" transform="translate(787 616)">
+ <path d="M14 0h487l14 14v120l-14 14h-487l-14-14v-120Z" stroke="#05080d" stroke-width="7" filter="url(#shadow)" fill="#0e2427"/><path d="M14 0h487l14 14v120l-14 14h-487l-14-14v-120Z" fill="#0e2427" stroke="#64ead7" stroke-width="2"/><path d="M15 1h485l14 14v118l-14 14h-485l-14-14v-118Z" fill="url(#slide)"/><path d="M16 5h483l11 11v116l-11 11h-483l-11-11v-116Z" fill="none" stroke="#64ead7" opacity=".37"/>
+ <g class="shine"><svg x="40.5" y="-5.5" width="161" height="161" viewBox="418 836 418 418" overflow="hidden"><use xlink:href="#art"/></svg></g>
+ <text x="332" y="74" letter-spacing="1.2" font-size="36">Schiva</text>
+ <text x="332" y="111" font-size="20" style="fill:#9edfd1">Tieni per correre</text>
+</g>
+</svg>
