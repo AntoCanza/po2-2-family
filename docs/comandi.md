@@ -48,6 +48,8 @@ Per continuare a sentire i nomi durante la partita, apri **Giocatore ⚙**, sele
 
 ## Preparare la cooperativa sul PC
 
+Se P1 è già in partita da solo, sul suo tablet premi **Menu**. Seleziona **Exit to Character Selection** e conferma con **A**. Lascia Steam Link aperto. Quando in alto a destra appare **P2 · Press A to Join**, riparti dal punto 3. Le due colonne possono inizialmente mostrare lo stesso personaggio. Muovi la selezione su P2 per scegliere il secondo.
+
 1. Associa via Bluetooth un tablet alla volta al PC. In Windows apri `joy.cpl` e controlla nelle proprietà di ciascun gamepad che risponda solo al proprio tablet.
 2. Avvia Path of Exile 2 dalla libreria di Steam dopo aver [configurato i controller](#riconoscimento-dei-controller). Utilizza il primo tablet per navigare. Alla scelta dei personaggi attendi **P2 · Press A to Join** in alto a destra.
 3. Sul secondo tablet tocca **Interagisci** (A). Se sei nella pagina **Tasti**, premi **A**. Con **Couch Co-op Mode Enabled** vedrai due colonne, P1 in giallo a sinistra e P2 in azzurro a destra. **X** apre invece l’accesso a un altro account.
