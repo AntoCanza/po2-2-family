@@ -2,13 +2,23 @@
 
 Le prove hanno coinvolto un Samsung Galaxy Tab A11 e un Galaxy Tab A7 Lite, entrambi a 1340 × 800. I tablet erano collegati allo stesso PC Windows come gamepad Bluetooth HID. L’USB serviva a riprodurre i gesti sui due schermi tramite ADB.
 
+## Esilio 0.3.0
+
+Abbiamo aggiornato l’A11 e l’A7 Lite sopra la versione precedente. Il confronto SHA-256 dei due pacchetti installati con l’APK firmato ha dato lo stesso risultato. Dopo l’aggiornamento Windows ha rilevato di nuovo entrambi i controller.
+
+Nella sessione di [prova del ricevitore](../windows/Leggimi.md#tastiera-del-tablet) sull’A11, il PC ha confermato una verifica e un testo. Il contatore ha registrato zero cancellazioni e zero conferme con Invio. Non è stato scritto nulla in PoE 2. La ricezione del testo dall’A7 Lite e la risposta dei campi del gioco restano da verificare. I [test Windows](../windows/tests/Scrivi.ps1) coprono anche errori, passaggio tra giocatori, tempo di attesa e conferma esplicita. Il [test Android](../android/tests/GameTextTest.java) controlla la codifica, gli accenti e i limiti.
+
+I [test Java della gestione del tocco](../android/tests/TouchStateTest.java) sono passati sulla JVM. Verificano le posizioni dei comandi nella [pagina Tasti](comandi.md#pagina-tasti), la separazione delle zone attive e le scorciatoie **L1** e **R2** in **Gioca**. Su entrambe le pagine il test a tre dita simula movimento, **L2** e **R2** insieme. Rilascia prima **L2**, poi **R2** e verifica che il movimento continui fino al sollevamento dell’ultimo dito.
+
+La [prova automatica sui due tablet](../windows/VerificaDue.ps1) prevede **164 casi ancora da eseguire** per questa versione. I 4 controlli iniziali sono seguiti da 64 prove di combattimento, 76 della pagina **Tasti** e 20 della mira. Le nuove prove coprono le due scorciatoie da sole, in movimento e con la seconda barra, oltre a entrambi i versi di ciascun asse delle levette. La sequenza completa usa fino a due dita su ciascun tablet. La combinazione a tre dita richiede anche una verifica manuale.
+
 ## Prova al tatto
 
 Con **Esilio 0.2.0**, a gioco chiuso ed entrambi i tablet in [Prova al tatto](comandi.md#prova-al-tatto), [VerificaProva.ps1](../windows/VerificaProva.ps1) ha riprodotto sei gesti su ciascun tablet. La sequenza comprendeva **Muovi → Attacca → Schiva → Vita → Zaino → Menu**.
 
 Nelle **149 coppie di letture WinMM** i sei assi di ciascun controller sono rimasti invariati. Windows non ha rilevato pulsanti premuti, direzioni della croce o interruzioni del collegamento durante la prova.
 
-Su entrambi i dispositivi Esilio ha segnalato **Voce italiana** disponibile. Restano da verificare dal divano la comprensibilità dei nomi con l’audio del gioco, la possibilità di distinguere le due voci e la facilità di [giocare in due senza guardare i tablet](comandi.md#prova-a-due-senza-guardare-il-tablet).
+Su entrambi i dispositivi Esilio ha segnalato **Voce italiana** disponibile. Restano da verificare dal divano la comprensibilità dei nomi con l’audio del gioco e la possibilità di distinguere le due voci.
 
 ## Comandi ricevuti da Windows
 
@@ -23,7 +33,7 @@ Con Esilio [v0.1.0](https://github.com/AntoCanza/po2-2-family/releases/tag/v0.1.
 | Pagina Tasti | 64 | Pulsanti, croce e diagonali, levette, grilletti e dorsali |
 | Impostazioni di mira | 20 | Mira manuale su un solo tablet, poi su entrambi e ritorno alla mira automatica |
 
-Una prova tiene premuto l’attacco su entrambi i tablet, poi lo rilascia sul primo mentre il secondo continua ad attaccare. Altre combinano due tocchi per tablet, ad esempio movimento e schivata in due direzioni diverse. Per ripetere la sequenza segui le [istruzioni per Windows](../windows/Leggimi.md#prova-automatica-di-indipendenza).
+Una prova tiene premuto l’attacco su entrambi i tablet, poi lo rilascia sul primo mentre il secondo continua ad attaccare. Altre combinano due tocchi per tablet, ad esempio movimento e schivata in due direzioni diverse. Per la versione attuale segui le [istruzioni per Windows](../windows/Leggimi.md#prova-automatica-di-indipendenza). La sequenza completa controlla che entrambi i tablet abbiano Esilio 0.3.0 prima di inviare gesti alle nuove coordinate.
 
 Letture consecutive dello stesso stato possono corrispondere allo stesso rapporto Bluetooth. Questi numeri non misurano la latenza o il tasso di perdita dei pacchetti. La prova sui dispositivi copre fino a due tocchi simultanei su ciascun tablet. I [test della logica di tocco](../android/tests/TouchStateTest.java) includono anche movimento, attacco e cura con tre dita.
 
@@ -46,7 +56,13 @@ Il druido e la Ranger sono entrati insieme in **The Riverbank** sullo stesso acc
 | Zaino | I pannelli si aprivano separatamente. Il druido si è mosso e ha attaccato mentre la Ranger teneva l’inventario aperto. Con entrambi gli inventari aperti il gioco si è messo in pausa. |
 | Menu | Su ciascun tablet ha aperto il menu di pausa comune. |
 
-Con vita e mana pieni non è stato verificato l’effetto delle fiasche. I personaggi non avevano ancora abilità su X e Y. Il test iniziale non copre il danno contro avversari, l’aggancio dei bersagli con l’arco, lo streaming o la facilità di ritrovare i tasti al tatto. Per quest’ultima serve una [prova con due persone](comandi.md#prova-a-due-senza-guardare-il-tablet).
+Con vita e mana pieni non è stato verificato l’effetto delle fiasche. I personaggi non avevano ancora abilità su X e Y. Il test iniziale non copre il danno contro avversari o l’aggancio dei bersagli con l’arco.
+
+### Grilletti e forma d’orso
+
+In una successiva prova da remoto con **Esilio 0.2.0**, l’A11 controllava il druido di P1. **R2** ha attivato la forma d’orso. Tenendo premuto **L2** è comparsa la seconda barra di P1. Al rilascio è tornata la prima barra. Le abilità assegnate dipendono dal personaggio.
+
+Windows ha letto i due grilletti su assi separati. Ciascun asse è passato da 0 a 65.535 alla pressione del rispettivo grilletto. Durante la prova non sono state rilevate pressioni sui tasti di P2.
 
 ## Prova dal divano
 

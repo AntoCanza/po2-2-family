@@ -33,8 +33,9 @@ $priorSecret = $env:ESILIO_KEY_PASSWORD
 Push-Location -LiteralPath $work
 try {
     $package = "$root/src/it/po2family/pad"
-    Invoke-EsilioTool "$bin/javac.exe" -encoding UTF-8 --release 17 -d test-classes "$package/TouchState.java" "$root/tests/TouchStateTest.java"
+    Invoke-EsilioTool "$bin/javac.exe" -encoding UTF-8 --release 17 -d test-classes "$package/TouchState.java" "$package/PadLayout.java" "$package/GameText.java" "$root/tests/TouchStateTest.java" "$root/tests/GameTextTest.java"
     Invoke-EsilioTool "$bin/java.exe" -cp test-classes it.po2family.pad.TouchStateTest
+    Invoke-EsilioTool "$bin/java.exe" -cp test-classes it.po2family.pad.GameTextTest
     if ($TestsOnly) {return}
     if (!$Sdk) {throw 'Pass -Sdk or set ANDROID_HOME.'}
     $tools = Join-Path $Sdk "build-tools/$ToolsVersion"

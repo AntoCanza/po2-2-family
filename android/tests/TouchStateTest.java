@@ -1,6 +1,7 @@
 package it.po2family.pad;
 
 import static it.po2family.pad.TouchState.*;
+import static it.po2family.pad.PadLayout.*;
 
 /** Run with a plain JVM. No Android classes or enabled assertions required. */
 public final class TouchStateTest {
@@ -14,6 +15,7 @@ public final class TouchStateTest {
         invalidPointer();
         combatNeverAims();
         practiceIsolation();
+        layoutAndThreeFingers();
         System.out.println("TouchStateTest passed");
     }
 
@@ -204,6 +206,45 @@ public final class TouchStateTest {
         pad.emit(sink,true);
         check(packets.size()==2 && packets.get(0)[0]==32 && packets.get(0)[4]==0
             && packets.get(1)[4]==127,"live automatic and manual aim restored");
+    }
+
+    private static void layoutAndThreeFingers() {
+        int[][] controls={
+            {126,194,ALT},{323,194,LB},{1017,194,RB},{1214,194,RT},
+            {222,380,UP},{89,513,LEFT},{355,513,RIGHT},{222,646,DOWN},
+            {1118,380,FROST},{985,513,BOLT},{1251,513,DODGE},{1118,646,INTERACT},
+            {548,355,MOVE},{792,355,AIM},{548,638,LS},{792,638,RS}
+        };
+        check(controls.length==NAV.length,"all gamepad controls");
+        for(int[] c:controls)check(pick(NAV,c[0],c[1])==c[2],"gamepad hit "+c[2]);
+        for(Zone a:NAV){
+            check(a.x>=0 && a.y>97 && a.x+a.w<=1340 && a.y+a.h<=800,"inside screen");
+            for(Zone b:NAV)if(a!=b){
+                check(a.x+a.w<=b.x || b.x+b.w<=a.x || a.y+a.h<=b.y || b.y+b.h<=a.y,"overlap");
+            }
+        }
+        check(pick(NAV,222,513)==NONE && pick(NAV,1118,513)==NONE,"safe gaps");
+        check(pick(EXTRA,411,45)==LB && pick(EXTRA,826,45)==RT,"combat shortcuts");
+        check(pick(COMBAT,130,480)==ALT && MAIN.key==ATTACK,"combat L2 and R1");
+
+        for(boolean nav:new boolean[]{false,true}){
+            TouchState pad=new TouchState();
+            int x=nav?548:452;
+            pad.down(3,pick(nav?NAV:COMBAT,x,355),x,355);
+            pad.move(3,x-98,355);
+            pad.down(5,nav?pick(NAV,126,194):pick(COMBAT,130,480),126,194);
+            pad.down(0,nav?pick(NAV,1214,194):pick(EXTRA,826,45),1214,194);
+            check(pad.lx==-127 && pad.lt==255 && pad.rt==255 && pad.buttons==0,"move + L2 + R2");
+            pad.up(5);
+            check(pad.lx==-127 && pad.lt==0 && pad.rt==255,"release only L2");
+            pad.up(0);
+            check(pad.lx==-127 && pad.lt==0 && pad.rt==0,"movement independent of triggers");
+            pad.up(3);
+            neutral(pad,"three releases");
+            pad.down(2,pick(NAV,1251,513),1251,513);
+            pad.move(2,1251,43);
+            check(pad.buttons==2,"B dragged to Menu must remain B");
+        }
     }
 
     private static void neutral(TouchState pad, String context) {

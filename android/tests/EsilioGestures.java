@@ -22,7 +22,7 @@ public final class EsilioGestures extends UiAutomatorTestCase {
     private boolean nav;
 
     private void checkPad() {
-        assertTrue("Open Esilio in landscape", (APP.equals(device.getCurrentPackageName()) || pad.exists())
+        assertTrue("Apri Esilio in orizzontale a 1340 × 800", (APP.equals(device.getCurrentPackageName()) || pad.exists())
                 && device.getDisplayWidth()==1340
                 && device.getDisplayHeight()==800);
     }
@@ -97,28 +97,34 @@ public final class EsilioGestures extends UiAutomatorTestCase {
     }
 
     private static int[] at(int x,int y) { return new int[]{x,y,x,y}; }
+    private static int[] stick(int x,int dx,int dy) { return new int[]{x,355,x+dx,355+dy}; }
     private int[] target(String action) {
         if (nav) return switch(action) {
-            case "LT" -> at(132,182);
-            case "LB" -> at(324,185);
-            case "RB" -> at(1005,185);
-            case "RT" -> at(1210,182);
-            case "LS" -> at(546,497);
-            case "RS" -> at(789,497);
-            case "View" -> at(547,620);
-            case "Menu" -> at(795,620);
-            case "Up" -> at(223,333);
-            case "Down" -> at(223,612);
-            case "Left" -> at(85,473);
-            case "Right" -> at(356,473);
-            case "A" -> at(1115,610);
-            case "B" -> at(1248,471);
-            case "X" -> at(977,471);
-            case "Y" -> at(1115,346);
-            case "LX" -> new int[]{462,272,624,272};
-            case "LY" -> new int[]{555,178,555,370};
-            case "RX" -> new int[]{715,272,856,272};
-            case "RY" -> new int[]{785,178,785,370};
+            // Pagina Tasti di Esilio 0.3.0 con le levette al centro.
+            case "LT" -> at(126,194);
+            case "LB" -> at(323,194);
+            case "RB" -> at(1017,194);
+            case "RT" -> at(1214,194);
+            case "Up" -> at(222,380);
+            case "Left" -> at(89,513);
+            case "Right" -> at(355,513);
+            case "Down" -> at(222,646);
+            case "Y" -> at(1118,380);
+            case "X" -> at(985,513);
+            case "B" -> at(1251,513);
+            case "A" -> at(1118,646);
+            case "LS" -> at(548,638);
+            case "RS" -> at(792,638);
+            case "View" -> at(1106,43);
+            case "Menu" -> at(1252,43);
+            case "LX" -> stick(548,98,0);
+            case "LX-" -> stick(548,-98,0);
+            case "LY" -> stick(548,0,120);
+            case "LY-" -> stick(548,0,-120);
+            case "RX" -> stick(792,98,0);
+            case "RX-" -> stick(792,-98,0);
+            case "RY" -> stick(792,0,120);
+            case "RY-" -> stick(792,0,-120);
             default -> throw new IllegalArgumentException(action);
         };
         return switch(action) {
@@ -139,6 +145,8 @@ public final class EsilioGestures extends UiAutomatorTestCase {
             case "Fuoco" -> at(1211,479);
             case "Gelo" -> at(1200,208);
             case "BarraII" -> at(130,480);
+            case "L1" -> at(411,45);
+            case "R2" -> at(826,45);
             case "Zaino" -> at(1106,43);
             case "Menu" -> at(1250,43);
             default -> throw new IllegalArgumentException(action);

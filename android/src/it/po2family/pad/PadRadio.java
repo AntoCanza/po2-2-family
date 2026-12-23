@@ -93,6 +93,11 @@ public final class PadRadio {
 
     public boolean online() { return live != null; }
     public String status() { return message; }
+    // Text may only go to the PC that currently receives this pad's controls.
+    BluetoothDevice textHost() {
+        Link current=live;
+        return current==null ? null : current.target;
+    }
 
     public void start(String pcBluetoothMac) {
         String address = pcBluetoothMac == null ? "" : pcBluetoothMac.trim().toUpperCase(Locale.ROOT);
@@ -374,6 +379,7 @@ public final class PadRadio {
 
     /** Identity guards discard late callbacks from a previous registration. */
     private final class Link extends BluetoothHidDevice.Callback implements BluetoothProfile.ServiceListener {
+        final BluetoothDevice target=pc;
         BluetoothHidDevice hid;
         boolean registrationRequested, registered, connecting, connected;
         long deadline = SystemClock.elapsedRealtime() + 8_000;

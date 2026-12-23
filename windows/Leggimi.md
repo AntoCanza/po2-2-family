@@ -38,6 +38,26 @@ Per 15 secondi muovete entrambi le levette, premete i pulsanti e provate la croc
 
 Controllate infine che i due giocatori possano selezionare personaggi distinti in Path of Exile 2. Sul PC provato, per passare dai due ingressi WinMM ai due controller nel gioco è stato necessario [configurare Steam Input e avviare il client da Steam](../docs/comandi.md#riconoscimento-dei-controller).
 
+## Tastiera del tablet
+
+Per scrivere con Esilio 0.3.0 apri il gioco e i controller. In PowerShell 7.4 o successivo, come utente normale, avvia una volta per partita
+
+```powershell
+.\windows\Scrivi.ps1
+```
+
+Torna alla finestra del gioco e usa [Tasti → Scrivi](../docs/comandi.md#scrivere-un-nome). Il ricevitore termina alla chiusura del gioco, con Ctrl+C o allo scadere di quattro ore. Il limite è regolabile con `-Secondi`. Per giocare senza tastiera puoi lasciarlo spento. Per verificare la ricezione senza scrivere nel gioco usa invece
+
+```powershell
+.\windows\Scrivi.ps1 -Prova -Secondi 90
+```
+
+Controlla sul tablet la dicitura **Modalità prova** prima di digitare un esempio. Al termine Windows riporta solo i conteggi. La [prova automatica](tests/Scrivi.ps1) del protocollo usa dati sintetici e non richiede dispositivi.
+
+Il [servizio Bluetooth](TestoBluetooth.cs) seleziona fino a due dispositivi HID presenti con descrizione **Exile Pad**. Verifica che il mittente sia nella lista iniziale e abbinato al PC. Se un tablet mancava all’avvio, riavvia il ricevitore. Il canale [RFCOMM Android](https://developer.android.com/reference/android/bluetooth/BluetoothDevice#createRfcommSocketToServiceRecord(java.util.UUID)) usa [autenticazione e cifratura Bluetooth](https://learn.microsoft.com/en-us/windows/win32/bluetooth/bluetooth-and-socket-options). L’app non richiede l’accesso a Internet. Il profilo HID rimane il gamepad già abbinato.
+
+Il [ricevitore](TestoGioco.cs) accetta una sola modifica per connessione. Per dieci secondi dopo una modifica riserva il campo al tablet che ha scritto. Una conferma esplicita libera subito il turno. Serve un inserimento dello stesso tablet per confermare, entro 90 secondi dall’ultima modifica. I caratteri sono indirizzati alla finestra principale di **Path of Exile 2** soltanto quando è in primo piano. Windows non può verificare quale campo interno sia attivo. L’app non conserva la bozza alla chiusura, il ricevitore non registra i nomi e lascia invariati gli appunti.
+
 ## Video per la TV
 
 Per giocare usa la [procedura sulla TV](../docs/tv.md). Include il profilo senza bordi, l’abbinamento della TV, la chiusura della sessione e il ritorno allo schermo principale.
@@ -86,7 +106,7 @@ La prova per sviluppatori richiede i due tablet USB da 1340 × 800, entrambi col
 
 Lo script usa UI Automator per inviare i gesti sugli schermi Android. Le risposte viaggiano dai due gamepad al PC via Bluetooth. Lo script individua il primo tablet muovendone la levetta verso destra. Poi verifica entrambi gli ingressi WinMM durante ogni pressione e dopo il rilascio, prima separatamente e poi insieme. Il test copre anche la croce in diagonale, il rilascio sfalsato, due dita per tablet e la mira manuale indipendente.
 
-Usa `-Prova Rapido` per quattro controlli iniziali. Sono disponibili anche `Gioca`, `Tasti` e `Mira`. Alla fine della prova completa i tablet tornano al combattimento con mira automatica. Il file di test è temporaneo e viene rimosso da ciascun tablet. Il test non fa parte dell’APK. In caso di interruzione verifica pagina e mira prima di ripetere.
+Usa `-Prova Rapido` per quattro controlli iniziali. Sono disponibili anche `Gioca`, `Tasti` e `Mira`. Le prove `Gioca`, `Tasti` e `Tutto` richiedono Esilio 0.3.0 sui due tablet. La sequenza completa prevede 164 casi e termina sulla pagina di combattimento con mira automatica. Il file di test è temporaneo e viene rimosso da ciascun tablet. Il test non fa parte dell’APK. In caso di interruzione verifica pagina e mira prima di ripetere.
 
 Sui due dispositivi di riferimento gli assi WinMM sono X/Y per il movimento, V/U per la mira e Z/R per LT/RT. La diagnostica riconosce le direzioni oltre la metà della corsa. I [risultati della prova](../docs/verifica.md) distinguono i segnali ricevuti da Windows dalla selezione dei personaggi nel gioco.
 

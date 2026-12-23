@@ -3,6 +3,7 @@
 .SYNOPSIS
 Prova i comandi di due tablet USB 1340 × 800. Windows riceve i segnali via Bluetooth.
 Avvia con entrambi i tablet in combattimento, mira automatica attiva e giochi chiusi.
+Le prove Tutto, Gioca e Tasti richiedono Esilio 0.3.0 su entrambi i tablet.
 #>
 [CmdletBinding()]
 param(
@@ -27,6 +28,15 @@ foreach($s in $serials){
     $actual = & $adb -s $s shell getprop ro.serialno
     $top = (& $adb -s $s shell dumpsys window | Select-String 'mCurrentFocus=') -join ''
     if($actual -cne $s -or $top -notmatch 'it\.po2family\.pad/') {throw 'Apri Esilio sui due tablet USB.'}
+    if($Prova -in 'Tutto','Gioca','Tasti'){
+        # Le prove Rapido e Mira usano soltanto le coordinate rimaste invariate.
+        $package=(& $adb -s $s shell dumpsys package it.po2family.pad) -join "`n"
+        $code=[regex]::Match($package,'(?m)^[ \t]*versionCode=(\d+)\b').Groups[1].Value
+        if($LASTEXITCODE -ne 0 -or $code -ne '3'){
+            $number=if($s -ceq $Tablet1){1}else{2}
+            throw "Verifica Esilio 0.3.0 (versionCode=3) sul tablet $number prima di provare le nuove posizioni dei tasti."
+        }
+    }
 }
 
 # Build a test-only JAR. Nothing from this harness ships in the controller APK.
@@ -76,10 +86,10 @@ if($slots.Count -ne 2){ throw 'Servono esattamente due controller leggibili in W
 
 $mask = @{
     A=1; Interagisci=1; B=2; Schiva=2; X=4; Fuoco=4; Y=8; Gelo=8
-    LB=16; RB=32; Attacca=32; Trascina=32; View=64; Zaino=64; Menu=128; LS=256; RS=512
-    LT=1024; BarraII=1024; RT=2048; Up=4096; Right=8192; Mana=8192; Down=16384; Left=32768; Vita=32768
-    Ovest=65536; Est=131072; LX=131072; Nord=262144; Sud=524288; LY=524288
-    MiraO=1048576; MiraE=2097152; RX=2097152; MiraN=4194304; MiraS=8388608; RY=8388608
+    LB=16; L1=16; RB=32; Attacca=32; Trascina=32; View=64; Zaino=64; Menu=128; LS=256; RS=512
+    LT=1024; BarraII=1024; RT=2048; R2=2048; Up=4096; Right=8192; Mana=8192; Down=16384; Left=32768; Vita=32768
+    Ovest=65536; 'LX-'=65536; Est=131072; LX=131072; Nord=262144; 'LY-'=262144; Sud=524288; LY=524288
+    MiraO=1048576; 'RX-'=1048576; MiraE=2097152; RX=2097152; MiraN=4194304; 'RY-'=4194304; MiraS=8388608; RY=8388608
 }
 function Get-EsilioMask([string]$Gesture) {
     $value=0
@@ -229,12 +239,19 @@ try {
         Invoke-EsilioCase 'Vita+Attacca' 'Mana+Attacca'
         Invoke-EsilioCase 'Est+Attacca' 'Sud+Gelo'
         Invoke-EsilioCase 'Attacca' 'Attacca long'
+        Write-Host 'Scorciatoie L1 e R2 da sole, in movimento e con la seconda barra'
+        Test-EsilioGroup @('L1','R2')
+        Invoke-EsilioCase 'Nord+L1' 'Sud+R2'
+        Invoke-EsilioCase 'Ovest+R2' 'Est+L1'
+        Invoke-EsilioCase 'BarraII+L1' 'BarraII+R2'
+        Invoke-EsilioCase 'BarraII+R2' 'BarraII+L1'
     }
     if($Prova -in 'Tutto','Tasti'){
         Write-Host 'Tasti e navigazione'
         Set-EsilioPage @(0,1) 'SWITCH'
         $inNav=$true
-        Test-EsilioGroup @('LT','LB','RB','RT','LS','RS','View','Menu','Up','Down','Left','Right','A','B','X','Y','LX','LY','RX','RY')
+        Test-EsilioGroup @('LB','A','X','Y','B','RB','LT','Left','Up','Right','Down','RT',
+            'LS','RS','View','Menu','LX','LX-','LY','LY-','RX','RX-','RY','RY-')
         Invoke-EsilioCase 'Up+Right' 'Down+Left'
         Invoke-EsilioCase 'Up+Left' 'Down+Right'
         Invoke-EsilioCase 'LT+RT' 'LX+RY'

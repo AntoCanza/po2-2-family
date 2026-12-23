@@ -2,7 +2,9 @@
 
 Due tablet Android diventano due gamepad Bluetooth per **Path of Exile 2 in cooperativa locale su PC**. Appoggia il tablet in orizzontale sulle gambe. Tieni un dito nella metà sinistra per muoverti e l’altro nella metà destra per attaccare. I tasti per la vita e la schivata arrivano fino agli angoli inferiori per ritrovarli al tatto.
 
-[![Schermata dell’app con la mira automatica attiva sul tablet del secondo giocatore](docs/combattimento.png)](docs/combattimento.png)
+[![Schermata dell’app con la mira automatica attiva sul primo tablet](docs/combattimento.png)](docs/combattimento.png)
+
+In **Esilio 0.3.0**, apri [Tasti](docs/comandi.md#pagina-tasti) per trovare **L1, L2, R1, R2, A, B, X, Y**, la croce e le due levette con i relativi clic. Le posizioni sono pensate per usare da uno a tre dita. Per inserire un nome usa [Tasti → Scrivi](docs/comandi.md#scrivere-un-nome). Questa funzione sperimentale richiede il [ricevitore Bluetooth di Windows](windows/Leggimi.md#tastiera-del-tablet).
 
 ## Prima partita
 
@@ -28,7 +30,7 @@ Il numero in **Giocatore ⚙** è un’etichetta locale. L’ordine nel gioco pu
 | Componente | Contenuto |
 | --- | --- |
 | [Android](android/src/it/po2family/pad) | Schermate, tasti, puntamento, riconnessione e rapporti HID |
-| [Windows](windows) | Installazione, diagnostica e [prova di indipendenza](windows/VerificaDue.ps1) |
+| [Windows](windows) | Installazione, diagnostica, [ricevitore di testo](windows/Scrivi.ps1) e [prova di indipendenza](windows/VerificaDue.ps1) |
 | [TV](docs/tv.md) | Schermo 16:9, sessione locale e misure sulla TV. Sono disponibili anche le [prove di codifica sul PC](docs/video.md). |
 | [Test](android/tests) | Multitocco, codifica del rapporto e gesti di verifica sui tablet |
 | [Grafica](design) | Bozze storiche, disegni modificabili e [illustrazioni](design/illustrazioni.md) |
@@ -40,6 +42,6 @@ Su Windows usa PowerShell 7, JDK 17 o successivo e Android SDK. Imposta `JAVA_HO
 .\android\build.ps1
 ```
 
-La prima riga esegue i test del tocco con il solo JDK. La seconda esegue anche quelli del protocollo, crea e verifica `android/out/Esilio.apk`. La chiave di firma viene generata nella cartella personale `.android`. Conserva la stessa chiave per gli aggiornamenti. Il comando facoltativo `node tools/render.cjs` rigenera lo sfondo da [SVG](design/tattile.svg) con Playwright Core e Chromium. Lo sfondo è già incluso nel progetto.
+La prima riga esegue i test del tocco e della scrittura con il solo JDK. La seconda esegue anche quelli del protocollo HID, crea e verifica `android/out/Esilio.apk`. La chiave di firma viene generata nella cartella personale `.android`. Conserva la stessa chiave per gli aggiornamenti. Il comando facoltativo `node tools/render.cjs` rigenera lo sfondo da [SVG](design/tattile.svg) con Playwright Core e Chromium. Lo sfondo è già incluso nel progetto.
 
 Progetto amatoriale indipendente. Path of Exile 2 appartiene a Grinding Gear Games. Le illustrazioni sono originali.

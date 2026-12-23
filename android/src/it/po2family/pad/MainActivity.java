@@ -28,6 +28,7 @@ public final class MainActivity extends Activity {
     boolean sounds, autoAim;
     String host, attack, frost, fire;
     private AlertDialog popup;
+    private Writing writing;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -179,7 +180,11 @@ public final class MainActivity extends Activity {
             if(voice!=null)voice.stop();
         }
     }
-    @Override protected void onPause(){arena.release();super.onPause();}
+    @Override protected void onPause(){
+        if(writing!=null)writing.dismiss();
+        arena.release();
+        super.onPause();
+    }
     @Override protected void onStop(){
         started=false;
         radio.stop();
@@ -195,11 +200,19 @@ public final class MainActivity extends Activity {
         if(isDestroyed() || arena==null)return;
         if(wasOnline!=radio.online()){
             wasOnline=radio.online();
+            if(writing!=null && writing.visible())writing.dismiss();
             arena.release();
             if(sounds && tones!=null && started)
                 tones.startTone(wasOnline?ToneGenerator.TONE_PROP_ACK:ToneGenerator.TONE_PROP_NACK,180);
         }
         arena.invalidate();
+    }
+    void writeText(){
+        if(arena.state.practicing() || (popup!=null && popup.isShowing())
+                || (writing!=null && writing.visible()))return;
+        arena.release();
+        writing=new Writing(this);
+        writing.show();
     }
     String status(){
         if(!granted())return "Consenti Bluetooth";
@@ -276,7 +289,7 @@ public final class MainActivity extends Activity {
         travel.setProgress((int)arena.state.radius-45);
         distance.setText("Corsa levette  ·  "+(int)arena.state.radius+" px");
         form.addView(travel);
-        EditText main=field(form,"Nome azione centrale  ·  RB",attack,14);
+        EditText main=field(form,"Nome azione centrale  ·  R1",attack,14);
         EditText upper=field(form,"Abilità in alto  ·  Y",frost,12);
         EditText lower=field(form,"Abilità in basso  ·  X",fire,12);
         EditText address=field(form,"Bluetooth del PC  ·  XX:XX:XX:XX:XX:XX",host,17);
