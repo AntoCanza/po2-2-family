@@ -1,0 +1,46 @@
+#requires -Version 7.0
+<#
+.SYNOPSIS
+Mostra le uscite attive del PC e le modalità 16:9 utilizzabili per la TV.
+.DESCRIPTION
+Restituisce un oggetto per ogni schermo attivo, senza modificare Windows.
+La frequenza del segnale deriva dal rapporto esatto fornito dal driver.
+Le modalità progressive per il desktop sono espresse in Hz interi da Windows.
+In modalità clone le uscite condividono la stessa sorgente desktop.
+.PARAMETER Dati
+Mantiene gli elenchi delle frequenze come array numerici per elaborazioni e JSON.
+.EXAMPLE
+.\windows\Schermi.ps1 | Where-Object Connessione -eq 'HDMI'
+.EXAMPLE
+.\windows\Schermi.ps1 -Dati | ConvertTo-Json
+#>
+[CmdletBinding()]
+param([switch]$Dati)
+
+$ErrorActionPreference = 'Stop'
+if (-not $IsWindows) { throw 'Esegui questo comando sul PC Windows che ospita il gioco.' }
+if (-not ('Esilio.Schermi' -as [type])) {
+    Add-Type -Path (Join-Path $PSScriptRoot 'Schermi.cs')
+}
+
+function Format-EsilioRates([uint32[]]$Rates) {
+    if ($Dati) { return ,$Rates }
+    if (!$Rates.Count) { return '—' }
+    return $Rates -join ', '
+}
+
+foreach ($screen in [Esilio.Schermi]::Leggi()) {
+    [pscustomobject]@{
+        Modello     = $screen.Model
+        GPU         = $screen.Gpu
+        Connessione = $screen.Connector
+        Ruolo       = $screen.Role
+        Desktop     = $screen.Desktop
+        Segnale     = $screen.Signal
+        FrequenzaHz = if ($screen.Denominator) { [Math]::Round($screen.Numerator / $screen.Denominator, 5) }
+        RapportoHz  = if ($screen.Denominator) { "$($screen.Numerator)/$($screen.Denominator)" }
+        '1080pHz'   = Format-EsilioRates $screen.Rates(1920,1080)
+        '1440pHz'   = Format-EsilioRates $screen.Rates(2560,1440)
+        '2160pHz'   = Format-EsilioRates $screen.Rates(3840,2160)
+    }
+}

@@ -38,6 +38,17 @@ Per 15 secondi muovete entrambi le levette, premete i pulsanti e provate la croc
 
 Controllate infine che i due giocatori possano selezionare personaggi distinti in Path of Exile 2. Sul PC provato, per passare dai due ingressi WinMM ai due controller nel gioco è stato necessario [configurare Steam Input e avviare il client da Steam](../docs/comandi.md#riconoscimento-dei-controller).
 
+## Video per la TV
+
+Per elencare le uscite video attive e le frequenze disponibili in 16:9, usa il primo comando. Il secondo misura la cattura della finestra di PoE 2 e la codifica HEVC sulla GPU AMD. Richiede il gioco aperto e una versione di FFmpeg con `gfxcapture`, `vpp_amf` e `hevc_amf`.
+
+```powershell
+.\windows\Schermi.ps1
+.\windows\ProvaVideo.ps1 -Secondi 5
+```
+
+Le due prove lasciano invariati gli schermi e il gioco. Il video viene scartato sul PC. Consulta [risultati e istruzioni per la TV](../docs/video.md) per provare anche H.264 o simulare l’uscita 4K.
+
 ## Prova dal divano
 
 Per tenere gli occhi sul televisore durante la [prova con le mani](../docs/comandi.md#prova-a-due-senza-guardare-il-tablet), avviate questo comando sul PC. Basta il Bluetooth. Potete anche eseguirlo con il gioco chiuso.
