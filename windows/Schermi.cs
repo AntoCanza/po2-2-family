@@ -171,65 +171,6 @@ namespace Esilio {
             return Descrivi(active, config);
         }
 
-        // Session only. The HDMI source keeps its position on the right of
-        // the primary monitor. Do not select a generic HDMI device as a sink.
-        public static int DuplicaTV(string modelloHdmi, bool applica) {
-            const uint UseSupplied = 0x20 | VirtualSet, Validate = 0x40, Apply = 0x80;
-            var (p, m) = Configurazione();
-            var screens = Descrivi(p, m);
-            int main = Array.FindIndex(screens, s => s.Primary && s.Role == "Principale");
-            int hdmi = Array.FindIndex(screens, s => s.Model == modelloHdmi && s.Connector == "HDMI"
-                && s.Role == "Esteso" && !s.Gpu.StartsWith("Miracast", StringComparison.OrdinalIgnoreCase));
-            int tv = Array.FindIndex(screens, s => s.Role == "Esteso" &&
-                s.Gpu.StartsWith("Miracast", StringComparison.OrdinalIgnoreCase));
-            if (p.Length != 3 || main < 0 || hdmi < 0 || tv < 0 ||
-                p.Any(path => path.Src >= m.Length || m[path.Src].Type != 1) ||
-                (p[hdmi].Flags & p[tv].Flags & VirtualPath) == 0 ||
-                !screens[hdmi].Rates(1920,1080).Contains(60u) || !screens[tv].Rates(1920,1080).Contains(60u))
-                throw new InvalidOperationException("Servono tre schermi estesi con HDMI e Miracast a 1080p60.");
-            var primary = m[p[main].Src];
-            var source = m[p[hdmi].Src];
-            if (source.Left != primary.Width || source.Top != 0)
-                throw new InvalidOperationException("Allinea in alto lo schermo HDMI a destra del principale.");
-            var originalPaths = (Path[])p.Clone();
-            var originalModes = (Mode[])m.Clone();
-            foreach (int i in new [] {hdmi, tv}) {
-                uint k = p[i].Src;
-                m[k].Left = source.Left;
-                m[k].Top = source.Top;
-                m[k].Width = 1920;
-                m[k].Height = 1080;
-                p[i].TargetMode = uint.MaxValue;
-                p[i].Numerator = 60;
-                p[i].Denominator = 1;
-                p[i].Scanline = 1;
-            }
-            int rc = SetDisplayConfig((uint)p.Length,p,(uint)m.Length,m,UseSupplied | Validate);
-            if (rc != 0 || !applica) return rc;
-            rc = SetDisplayConfig((uint)p.Length,p,(uint)m.Length,m,UseSupplied | Apply);
-            if (rc != 0) return rc;
-            try {
-                // Allow the wireless display to renegotiate video before checking.
-                // An immediate second mode change can end the RTSP session.
-                System.Threading.Thread.Sleep(4000);
-                var now = Leggi();
-                if (now.Length == 3 && now.Any(s => s.Primary && s.Role == "Principale" &&
-                        s.DesktopName == screens[main].DesktopName && s.Desktop == screens[main].Desktop &&
-                        s.Numerator == screens[main].Numerator && s.Denominator == screens[main].Denominator) &&
-                    now.Count(s => !s.Primary && s.Role == "Clone" && s.Desktop == "1920x1080") == 2 &&
-                    now.Any(s => s.Model == modelloHdmi && s.DesktopName == screens[hdmi].DesktopName) &&
-                    now.Any(s => s.Gpu == screens[tv].Gpu && s.Signal == "1920x1080" && s.Denominator != 0 &&
-                        Math.Abs((double)s.Numerator / s.Denominator - 60) < 0.1))
-                    return 0;
-                throw new InvalidOperationException("Duplicazione non confermata. " + string.Join(", ",
-                    now.Select(s => $"{s.Role} {s.Desktop} {s.Signal} {s.Numerator}/{s.Denominator}")));
-            } catch {
-                rc = SetDisplayConfig((uint)p.Length,originalPaths,(uint)m.Length,originalModes,UseSupplied | Apply);
-                if (rc != 0) throw new Win32Exception(rc, "Controlla la disposizione degli schermi dopo il ripristino fallito.");
-                throw;
-            }
-        }
-
         // Steam Link captures the extended HDMI desktop. Only resize this
         // desktop, keeping the primary path, the HDMI position and its rate.
         public static int FullHD(string model, bool apply) => DesktopTV(model, 1080, apply);

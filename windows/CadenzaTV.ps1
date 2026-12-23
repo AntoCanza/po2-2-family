@@ -4,11 +4,10 @@ param(
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$Dispositivo,
     [ValidateNotNullOrEmpty()][string]$Adb = 'adb.exe',
     [ValidateRange(5,300)][int]$Secondi = 30,
-    [switch]$SteamLink,
-    [switch]$Miracast
+    # Compatibilità con i comandi precedenti. Steam Link è il solo client.
+    [switch]$SteamLink
 )
 $ErrorActionPreference = 'Stop'
-if($SteamLink -and $Miracast){throw 'Seleziona un solo client tra Steam Link e Miracast.'}
 $PSNativeCommandUseErrorActionPreference = $false
 
 $features = & $Adb -s $Dispositivo shell pm list features 2>$null
@@ -17,32 +16,20 @@ if ($LASTEXITCODE -or $features -notcontains 'feature:android.software.leanback'
 }
 
 # Il nome viene passato alla shell Android solo dopo la verifica integrale.
-if($SteamLink){
-    # Steam Link crea una superficie 1280 × 256 distinta per il grafico.
-    # Usiamo la superficie con video attivo, mai quella delle statistiche.
-    $pattern = '\ASurfaceView\[com\.valvesoftware\.steamlink/com\.valvesoftware\.steamlink\.SteamLink\]\(BLAST\)#[0-9]+\z'
-    $dump=& $Adb -s $Dispositivo shell dumpsys SurfaceFlinger 2>$null
-    if ($LASTEXITCODE) {throw 'SurfaceFlinger non disponibile.'}
-    $candidate=$null
-    $layers=@(foreach($row in $dump){
-        if($row -cmatch '^\* Layer \S+ \((.+)\)$'){
-            $candidate=$Matches[1]
-        }elseif($candidate -and $row -match 'geomBufferSize=\[0 0 (\d+) (\d+)\]'){
-            if([int]$Matches[2] -ge 360 -and $candidate -cmatch $pattern){$candidate}
-            $candidate=$null
-        }
-    })
-}else{
-    $pattern = if($Miracast){
-        '\ASurfaceView\[com\.tcl\.miracast/com\.tcl\.miracast\.SinkActivity\]\(BLAST\)#[0-9]+\z'
-    }else{
-        '\ASurfaceView\[com\.limelight/com\.limelight\.Game\]\(BLAST\)#[0-9]+\z'
+# Escludi la superficie 1280 × 256 delle statistiche di Steam Link.
+$pattern = '\ASurfaceView\[com\.valvesoftware\.steamlink/com\.valvesoftware\.steamlink\.SteamLink\]\(BLAST\)#[0-9]+\z'
+$dump = & $Adb -s $Dispositivo shell dumpsys SurfaceFlinger 2>$null
+if ($LASTEXITCODE) { throw 'SurfaceFlinger non disponibile.' }
+$candidate = $null
+$layers = @(foreach ($row in $dump) {
+    if ($row -cmatch '^\* Layer \S+ \((.+)\)$') {
+        $candidate = $Matches[1]
+    } elseif ($candidate -and $row -match 'geomBufferSize=\[0 0 (\d+) (\d+)\]') {
+        if ([int]$Matches[2] -ge 360 -and $candidate -cmatch $pattern) { $candidate }
+        $candidate = $null
     }
-    $layers = @(& $Adb -s $Dispositivo shell dumpsys SurfaceFlinger --list 2>$null |
-        Where-Object { $_ -cmatch $pattern })
-}
-if ($LASTEXITCODE) { throw 'Impossibile leggere le superfici video della TV.' }
-if ($layers.Count -ne 1) { throw 'Verifica il client selezionato e la presenza di una sola superficie video sulla TV.' }
+})
+if ($layers.Count -ne 1) { throw 'Serve una sola superficie video attiva di Steam Link sulla TV.' }
 $layer = $layers[0]
 
 function Read-EsilioPresentazioni {

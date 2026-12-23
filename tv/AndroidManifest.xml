@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="it.po2family.tv" android:versionCode="1" android:versionName="0.1.0">
+    package="it.po2family.tv" android:versionCode="2" android:versionName="0.1.1">
     <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="35"/>
     <uses-feature android:name="android.software.leanback" android:required="true"/>
     <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
@@ -10,7 +10,6 @@
         android:usesPermissionFlags="neverForLocation"/>
     <queries>
         <package android:name="com.valvesoftware.steamlink"/>
-        <package android:name="com.limelight"/>
     </queries>
     <application android:label="Esilio TV" android:allowBackup="false"
         android:icon="@drawable/ic_tv" android:banner="@drawable/banner"

@@ -39,4 +39,5 @@ try{
 }finally{
     $env:ESILIO_KEY_PASSWORD=$previous
     Pop-Location
+    & "$root/../tools/PulisciBuild.ps1" -Lavoro $work
 }

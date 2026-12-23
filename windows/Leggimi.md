@@ -60,18 +60,9 @@ Il [ricevitore](TestoGioco.cs) accetta una sola modifica per connessione. Per di
 
 ## Video per la TV
 
-Per monitorare la cadenza del gioco, i fotogrammi sulla TCL e la traccia stereo segui [Miracast dal monitor 2](../docs/diretto.md) o il [profilo di prova Steam Link](../docs/fluidita.md). Per gli arresti anomali consulta [Riavvii e sensori](../docs/riavvii.md). La [misura di L2](../docs/verifica.md#latenza-di-l2) isola il tratto fra Android e Windows.
+Il [profilo Salotto a 1440p](../docs/fluidita.md) usa Steam Link e un desktop HDMI dedicato. Esegui `.\windows\Salotto.ps1` per controllare le differenze. Usa `-Applica` a gioco chiuso oppure `-Ripristina` per recuperare le opzioni precedenti del gioco. Le preferenze di Steam Link si impostano sulla TV.
 
-Per giocare usa la [procedura sulla TV](../docs/tv.md). Include il profilo senza bordi, l’abbinamento della TV, la chiusura della sessione e il ritorno allo schermo principale.
-
-Per elencare le uscite video attive e le frequenze disponibili in 16:9, usa il primo comando. Il secondo misura la cattura della finestra di PoE 2 e la codifica HEVC sulla GPU AMD. Richiede il gioco aperto e una versione di FFmpeg con `gfxcapture`, `vpp_amf` e `hevc_amf`.
-
-```powershell
-.\windows\Schermi.ps1
-.\windows\ProvaVideo.ps1 -Secondi 5
-```
-
-Le due prove lasciano invariati gli schermi e il gioco. Il video viene scartato sul PC. Consulta [risultati e istruzioni per la TV](../docs/video.md) per provare anche H.264 o simulare l’uscita 4K.
+Per i problemi di stabilità consulta [Riavvii e sensori](../docs/riavvii.md). La [misura di L2](../docs/verifica.md#latenza-di-l2) isola il tratto fra Android e Windows.
 
 ## Prova dal divano
 

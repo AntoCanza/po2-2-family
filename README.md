@@ -10,10 +10,16 @@ In **Esilio 0.3.1**, apri [Tasti](docs/comandi.md#pagina-tasti) per trovare **L1
 
 1. Installa lo stesso [APK di prova](https://github.com/AntoCanza/po2-2-family/releases) sui due tablet. Servono Android 12 o successivo, multitocco e supporto Bluetooth HID in modalità periferica. Il layout è progettato per gli schermi da 1340 × 800 dei Samsung Galaxy Tab A11 e A7 Lite.
 2. Segui la [configurazione per Windows](windows/Leggimi.md). Abbina un tablet alla volta al PC e conferma i codici sui due dispositivi se coincidono. In **Giocatore ⚙** seleziona il numero del giocatore. La configurazione USB può compilare il profilo e l’indirizzo del PC al primo avvio.
-3. Esegui la [prova a due](windows/Leggimi.md#verifica-in-due). Tieni Esilio in primo piano su entrambi i tablet. I comandi viaggiano via Bluetooth direttamente al PC. Sulla TV puoi usare [Miracast dal monitor 2](docs/diretto.md), [Steam Link con Esilio TV](docs/fluidita.md) o [Moonlight con Sunshine](docs/tv.md). Leggi anche le [verifiche in caso di riavvii](docs/riavvii.md).
+3. Esegui la [prova a due](windows/Leggimi.md#verifica-in-due). Tieni Esilio in primo piano su entrambi i tablet. I comandi viaggiano via Bluetooth direttamente al PC. Sulla TCL usa [Salotto a 1440p con Steam Link](docs/fluidita.md). Leggi anche le [verifiche in caso di riavvii](docs/riavvii.md).
 4. [Configura Steam Input](docs/comandi.md#riconoscimento-dei-controller) e avvia il gioco dalla libreria di Steam. Alla scelta dei personaggi, quando compare **P2 · Press A to Join**, tocca **Interagisci** sul secondo tablet. Scegliete due personaggi diversi della stessa lega e [assegnate le abilità](docs/comandi.md#comandi-di-combattimento).
 
 **Mira automatica** è attiva all’installazione. La levetta destra resta a riposo e PoE 2 decide il bersaglio secondo l’abilità. Per orientare i colpi vai in **Giocatore ⚙**, togli la spunta a **Mira automatica** e premi **Salva**. Compare una [zona di mira separata](docs/mira-manuale.png). Ciascuno può scegliere in autonomia.
+
+## Profilo Salotto
+
+Con il gioco chiuso, da PowerShell 7 esegui `.\windows\Salotto.ps1 -Applica`. Il [profilo](config/Salotto.psd1) prepara il desktop HDMI a 2560 × 1440 e il gioco a schermo intero senza bordi, con dettagli alti e limite di 60 FPS. Per controllare le differenze senza modificare nulla ometti `-Applica`.
+
+Sulla TCL scegli **Esilio TV → Avvia Steam Link**. La [guida](docs/fluidita.md) contiene i parametri del client, il ripristino sul PC e le misure in cooperativa.
 
 ## Giocare guardando la TV
 
@@ -31,9 +37,9 @@ Il numero in **Giocatore ⚙** è un’etichetta locale. L’ordine nel gioco pu
 | --- | --- |
 | [Android](android/src/it/po2family/pad) | Schermate, tasti, puntamento, riconnessione e rapporti HID |
 | [Windows](windows) | Installazione, diagnostica, [ricevitore di testo](windows/Scrivi.ps1) e [prova di indipendenza](windows/VerificaDue.ps1) |
-| [Esilio TV](tv) | App per Android TV 14 o successivo, gestione dell’ascolto Wi-Fi Direct, [misure audio e video](docs/fluidita.md) e [prove di codifica sul PC](docs/video.md) |
+| [Esilio TV](tv) | App per Android TV 14 o successivo, gestione dell’ascolto Wi-Fi Direct, [misure audio e video](docs/fluidita.md) |
 | [Test](android/tests) | Multitocco, codifica del rapporto e gesti di verifica sui tablet |
-| [Grafica](design) | Bozze storiche, disegni modificabili e [illustrazioni](design/illustrazioni.md) |
+| [Grafica](design) | Sfondo modificabile e [illustrazioni](design/illustrazioni.md) |
 
 Su Windows usa PowerShell 7, JDK 17 o successivo e Android SDK. Imposta `JAVA_HOME` e `ANDROID_HOME`. Lo script usa la piattaforma `android-37.2` e i Build Tools `37.0.0`, selezionabili anche tramite `-Platform` e `-ToolsVersion`.
 

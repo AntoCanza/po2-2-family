@@ -19,7 +19,7 @@ import android.widget.TextView;
 /** One explicit action per session. No background service, network socket or telemetry. */
 public final class GameRoom extends Activity {
     private static final String PERMISSION=Manifest.permission.NEARBY_WIFI_DEVICES;
-    private static final String STEAM="com.valvesoftware.steamlink", MOON="com.limelight";
+    private static final String STEAM="com.valvesoftware.steamlink";
     private static final int GOLD=0xffeed299, MINT=0xff7fe3c7, INK=0xff0a1825;
     private final Handler ui=new Handler(Looper.getMainLooper());
     private WifiP2pManager radio;
@@ -80,8 +80,7 @@ public final class GameRoom extends Activity {
         line("Avvia lo streaming con l’ascolto Wi-Fi Direct in pausa. La TV può sparire\ndall’elenco Miracast. Per farla ricomparire scegli Ripristina.",16,0xffc7d7e5,8);
         status=line("Controllo della TV…",16,MINT,18);
         LinearLayout clients=row();
-        Button first=action(clients,"Steam Link",STEAM);
-        action(clients,"Moonlight",MOON);
+        Button first=action(clients,"Avvia Steam Link",STEAM);
         LinearLayout controls=row();
         action(controls,"Sospendi solo l’ascolto","pause");
         restore=action(controls,"Ripristina Wi-Fi Direct","restore");
@@ -158,7 +157,7 @@ public final class GameRoom extends Activity {
     }
     private void done(String task,boolean active){
         finishAction(active?"Ascolto Wi-Fi Direct attivo":"Ascolto Wi-Fi Direct in pausa");
-        if(!task.equals(STEAM) && !task.equals(MOON))return;
+        if(!task.equals(STEAM))return;
         Intent client=getPackageManager().getLeanbackLaunchIntentForPackage(task);
         if(client==null){finishAction("Installa prima il client sul televisore.");return;}
         startActivity(client);

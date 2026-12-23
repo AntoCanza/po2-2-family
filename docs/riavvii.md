@@ -1,6 +1,6 @@
 # Riavvii durante la trasmissione
 
-Se il PC si spegne o riparte durante la partita, interrompi la prova e salva il lavoro aperto. Evita altri tentativi sotto carico finché non hai verificato i registri. Se era attivo Sunshine, controlla il [ripristino delle regole temporanee](tv.md#rete-e-chiusura).
+Se il PC si spegne o riparte durante la partita, interrompi la prova e salva il lavoro aperto. Evita altri tentativi sotto carico finché non hai verificato i registri.
 
 ## Ricostruire gli eventi
 

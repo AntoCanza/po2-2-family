@@ -1,6 +1,6 @@
-# Illustrazioni della proposta 01
+# Illustrazioni di Esilio
 
-La tavola [emblemi.png](assets/emblemi.png) è stata generata con lo strumento integrato ImageGen, senza immagini di riferimento. Misura 1254 × 1254 pixel. Il disegno [combat.svg](combat.svg) inquadra ogni cella con un riquadro di 418 × 418 pixel sullo sfondo scuro.
+La tavola [emblemi.png](assets/emblemi.png) è stata generata con lo strumento integrato ImageGen, senza immagini di riferimento. Misura 1254 × 1254 pixel. Il disegno [tattile.svg](tattile.svg) inquadra ogni cella con un riquadro di 418 × 418 pixel sullo sfondo scuro.
 
 | Riga | Sinistra | Centro | Destra |
 | --- | --- | --- | --- |
@@ -8,7 +8,7 @@ La tavola [emblemi.png](assets/emblemi.png) è stata generata con lo strumento i
 | 2 | Fuoco | Gelo | Fulmine |
 | 3 | Scudo | Schivata | Profilo |
 
-Il carattere del titolo è Georgia e le etichette usano Segoe UI. I caratteri sono di sistema. L'anteprima PNG conserva l'aspetto della tavola a 1340 × 800 pixel anche sui dispositivi privi di questi caratteri.
+Lo [script di esportazione](../tools/render.cjs) crea lo sfondo Android a 1340 × 800 pixel. L’app disegna le etichette durante il gioco.
 
 ## Prompt originale
 

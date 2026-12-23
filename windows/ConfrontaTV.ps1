@@ -1,11 +1,13 @@
 #requires -Version 7.0
 <#
 .SYNOPSIS
-Confronta PoE 2, il video sulla TV e l’audio per lo stesso intervallo, a statistiche spente.
+Confronta PoE 2, il video e l’audio di Steam Link per lo stesso intervallo, a statistiche spente.
 .DESCRIPTION
 Aprire la partita sulla TV. Sono necessari PresentMon con metriche v1, ADB
 autorizzato sulla TCL e il modulo ThreadJob di PowerShell 7. Le misurazioni
 si sovrappongono ma i loro istanti di inizio e fine possono differire.
+.PARAMETER SteamLink
+Opzione facoltativa mantenuta per compatibilità con i comandi precedenti.
 #>
 [CmdletBinding()]
 param(
@@ -13,17 +15,16 @@ param(
     [ValidateRange(5,300)][int]$Secondi=30,
     [string]$Adb='adb.exe',
     [string]$PresentMon="$env:ProgramFiles\AMD\CNext\CNext\PresentMon-x64.exe",
-    [switch]$SteamLink,
-    [switch]$Miracast
+    [switch]$SteamLink
 )
 $ErrorActionPreference='Stop'
-if ($SteamLink -and $Miracast) {throw 'Seleziona un solo client tra Steam Link e Miracast.'}
 $Adb=(Get-Command $Adb -CommandType Application | Select-Object -First 1).Source
 $PresentMon=(Get-Command $PresentMon -CommandType Application | Select-Object -First 1).Source
+$tvParams=@{Secondi=$Secondi;Dispositivo=$Dispositivo;Adb=$Adb}
 $inputs=[ordered]@{
     CadenzaPC=@{Secondi=$Secondi;PresentMon=$PresentMon}
-    CadenzaTV=@{Secondi=$Secondi;Dispositivo=$Dispositivo;Adb=$Adb;SteamLink=$SteamLink;Miracast=$Miracast}
-    VerificaAudioTV=@{Secondi=$Secondi;Dispositivo=$Dispositivo;Adb=$Adb;SteamLink=$SteamLink;Miracast=$Miracast}
+    CadenzaTV=$tvParams
+    VerificaAudioTV=$tvParams
 }
 $jobs=@()
 try {

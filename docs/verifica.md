@@ -2,7 +2,11 @@
 
 Le prove hanno coinvolto un Samsung Galaxy Tab A11 e un Galaxy Tab A7 Lite, entrambi a 1340 × 800. I tablet erano collegati allo stesso PC Windows come gamepad Bluetooth HID. L’USB serviva a riprodurre i gesti sui due schermi tramite ADB.
 
-## Esilio 0.3.0
+## Cooperativa su Steam Link
+
+Con Esilio 0.3.1 la [prova a 1440p](fluidita.md#cooperativa-a-1440p) ha confermato il controllo dei due personaggi e il cambio simultaneo delle barre con L2.
+
+## Prove precedenti con Esilio 0.3.0
 
 Abbiamo aggiornato l’A11 e l’A7 Lite sopra la versione precedente. Il confronto SHA-256 dei due pacchetti installati con l’APK firmato ha dato lo stesso risultato. Dopo l’aggiornamento Windows ha rilevato di nuovo entrambi i controller.
 
@@ -24,7 +28,7 @@ Su entrambi i dispositivi Esilio ha segnalato **Voce italiana** disponibile. Res
 
 Con Esilio 0.2.0 la ripetizione completa ha superato **142 prove su 142** con 10.164 coppie di letture, almeno 30 consecutive nello stato previsto e zero errori. Al termine entrambi i tablet sono tornati alla mira automatica. In questa sessione l’A11 corrispondeva al secondo ingresso WinMM e l’A7 Lite al primo.
 
-Con Esilio [v0.1.0](https://github.com/AntoCanza/po2-2-family/releases/tag/v0.1.0) e il gioco chiuso, [VerificaDue.ps1](../windows/VerificaDue.ps1) ha superato **142 prove su 142**. Ha raccolto 11.178 coppie di letture WinMM. In ciascuna prova ha osservato lo stato previsto su entrambi i controller per almeno 30 letture consecutive e il ritorno a riposo al termine. Non sono stati osservati comandi sul controller sbagliato o tasti rimasti premuti.
+Con Esilio 0.1.0 e il gioco chiuso, [VerificaDue.ps1](../windows/VerificaDue.ps1) ha superato **142 prove su 142**. Ha raccolto 11.178 coppie di letture WinMM. In ciascuna prova ha osservato lo stato previsto su entrambi i controller per almeno 30 letture consecutive e il ritorno a riposo al termine. Non sono stati osservati comandi sul controller sbagliato o tasti rimasti premuti.
 
 | Gruppo | Prove | Esempi |
 | --- | ---: | --- |
@@ -66,7 +70,7 @@ Windows ha letto i due grilletti su assi separati. Ciascun asse è passato da 0 
 
 ## Prova dal divano
 
-Con Esilio 0.2.0 e il gioco riavviato sullo [schermo HDMI senza bordi](tv.md), il primo tablet ha selezionato il druido. Il secondo è entrato in cooperativa e ha selezionato la Ranger. Sulla TCL erano visibili entrambi i personaggi e le barre dei comandi. I due giocatori hanno confermato di riuscire a giocare guardando il televisore senza abbassare lo sguardo sui tablet.
+Con Esilio 0.2.0 e il gioco riavviato sullo schermo HDMI senza bordi, il primo tablet ha selezionato il druido. Il secondo è entrato in cooperativa e ha selezionato la Ranger. Sulla TCL erano visibili entrambi i personaggi e le barre dei comandi. I due giocatori hanno confermato di riuscire a giocare guardando il televisore senza abbassare lo sguardo sui tablet.
 
 Durante 90 secondi con i tablet scollegati dall’USB, Windows ha letto entrambi i controller, con **105 letture di uso simultaneo e zero interruzioni**. Un dispositivo ha registrato nove inizi di movimento, l’altro un inizio di movimento, quattro schivate e due pressioni di Vita. Nessuna pressione di Attacca in quella finestra. Le 105 letture possono comprendere più campioni dello stesso gesto. La prova non conteggia le intenzioni né gli eventuali tocchi sbagliati.
 
