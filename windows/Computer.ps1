@@ -12,6 +12,7 @@ param(
     [ValidateRange(0,120)][int]$Diagnosi = 0,
     [Parameter(Mandatory, ParameterSetName='Divano')]
     [ValidateRange(1,300)][int]$ProvaDivano,
+    [Parameter(ParameterSetName='Divano')][switch]$OrariPausa,
     [Parameter(Mandatory, ParameterSetName='Installa')][switch]$Installa,
     [Parameter(Mandatory, ParameterSetName='Avvia')][switch]$Avvia,
     [Parameter(ParameterSetName='Installa')][Parameter(ParameterSetName='Avvia')]
@@ -249,7 +250,17 @@ do {
         if ($slot.Present) { $present++ }
         if ($ProvaDivano) {
             $counter = $counts[$slot.Slot]
+            if ($OrariPausa) {
+                $zaino=$counter.Presses[6]
+                $menu=$counter.Presses[7]
+            }
             $counter.Observe($slot.Current)
+            if ($OrariPausa -and ($counter.Presses[6] -ne $zaino -or $counter.Presses[7] -ne $menu)) {
+                $azioni=@()
+                if ($counter.Presses[6] -ne $zaino) {$azioni+='Zaino'}
+                if ($counter.Presses[7] -ne $menu) {$azioni+='Menu'}
+                Write-Host ('{0:HH:mm:ss.fff} WinMM {1} {2}' -f (Get-Date),($slot.Slot+1),($azioni -join ' + '))
+            }
             if ($counter.Active) { $active++ }
         }
     }

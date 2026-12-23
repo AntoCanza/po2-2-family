@@ -12,8 +12,30 @@ final class TouchState {
     final float[] x = new float[COUNT], y = new float[COUNT], ox = new float[COUNT], oy = new float[COUNT];
     private final long[] sequence = new long[COUNT];
     private long next;
+    private boolean practice, awaitingDown;
     int buttons, hat=8, lx, ly, rx, ry, lt, rt;
     float radius=78;
+
+    interface Output {
+        void send(int buttons,int hat,int lx,int ly,int rx,int ry,int lt,int rt);
+    }
+
+    boolean practicing(){return practice;}
+    void setPractice(boolean enabled,Output output) {
+        // Release the live gamepad once *before* isolating all local touches.
+        reset();
+        if(enabled && !practice) emit(output,false);
+        practice=enabled;
+    }
+
+    void emit(Output output,boolean allowAim) {
+        if(!practice) output.send(buttons,hat,lx,ly,allowAim?rx:0,allowAim?ry:0,lt,rt);
+    }
+
+    void beginGesture() {
+        reset();
+        awaitingDown=false;
+    }
 
     boolean held(int which) {
         for (int k:key) if(k==which) return true;
@@ -21,6 +43,8 @@ final class TouchState {
     }
 
     void reset() {
+        // Ignore leftover fingers after losing focus, reconnecting or leaving practice.
+        awaitingDown=true;
         Arrays.fill(key,NONE);
         next=0;
         resolve();
@@ -40,7 +64,7 @@ final class TouchState {
     }
 
     void down(int id,int k,float px,float py) {
-        if(id<0 || id>=COUNT || k==NONE || key[id]!=NONE) return;
+        if(awaitingDown || id<0 || id>=COUNT || k==NONE || key[id]!=NONE) return;
         // A second finger never moves the origin of a held thumbstick.
         if ((k==MOVE || k==AIM || k==CROSS) && held(k)) return;
         key[id]=k;

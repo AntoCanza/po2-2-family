@@ -1,5 +1,7 @@
 # Da PoE 2 alla TV
 
+Per avviare una partita o confrontare i dati misurati sul televisore vai alla [guida a Sunshine e Moonlight](tv.md). Qui trovi i controlli preliminari sul PC.
+
 L’emulatore HDMI permette di dedicare un secondo schermo 16:9 al gioco e tenere il monitor principale alla sua risoluzione. Per vedere la partita sulla TV servono anche un programma che trasmetta il video e un ricevitore sulla TV. I due tablet continuano a inviare i comandi direttamente al PC via Bluetooth.
 
 ## Verificare il secondo schermo

@@ -40,6 +40,8 @@ Controllate infine che i due giocatori possano selezionare personaggi distinti i
 
 ## Video per la TV
 
+Per giocare usa la [procedura sulla TV](../docs/tv.md). Include il profilo senza bordi, l’abbinamento della TV, la chiusura della sessione e il ritorno allo schermo principale.
+
 Per elencare le uscite video attive e le frequenze disponibili in 16:9, usa il primo comando. Il secondo misura la cattura della finestra di PoE 2 e la codifica HEVC sulla GPU AMD. Richiede il gioco aperto e una versione di FFmpeg con `gfxcapture`, `vpp_amf` e `hevc_amf`.
 
 ```powershell
@@ -50,6 +52,14 @@ Per elencare le uscite video attive e le frequenze disponibili in 16:9, usa il p
 Le due prove lasciano invariati gli schermi e il gioco. Il video viene scartato sul PC. Consulta [risultati e istruzioni per la TV](../docs/video.md) per provare anche H.264 o simulare l’uscita 4K.
 
 ## Prova dal divano
+
+Per verificare prima l’isolamento della [Prova al tatto](../docs/comandi.md#prova-al-tatto), chiudi il gioco, collega entrambi i tablet via USB mantenendo il Bluetooth e apri la prova in Esilio su ciascuno. Con i due controller a riposo e ADB nel PATH, esegui
+
+```powershell
+.\windows\VerificaProva.ps1 -Tablet1 'SERIALE_USB_1' -Tablet2 'SERIALE_USB_2'
+```
+
+Il controllo è per due tablet da 1340 × 800. Al termine tocca **Fine prova** su entrambi e scollega i cavi.
 
 Per tenere gli occhi sul televisore durante la [prova con le mani](../docs/comandi.md#prova-a-due-senza-guardare-il-tablet), avviate questo comando sul PC. Basta il Bluetooth. Potete anche eseguirlo con il gioco chiuso.
 

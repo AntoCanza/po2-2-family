@@ -5,6 +5,7 @@ import android.app.*;
 import android.bluetooth.BluetoothAdapter;
 import android.content.*;
 import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
 import android.os.Bundle;
@@ -19,6 +20,9 @@ public final class MainActivity extends Activity {
     Arena arena;
     private SharedPreferences prefs;
     private ToneGenerator tones;
+    private SpokenGuide voice;
+    private Button endPractice;
+    private boolean voiceInGame;
     private boolean started, pendingPair, wasOnline;
     int seat;
     boolean sounds, autoAim;
@@ -31,6 +35,7 @@ public final class MainActivity extends Activity {
         seat=prefs.getInt("seat",1);
         host=prefs.getString("host","");
         sounds=prefs.getBoolean("sound",true);
+        voiceInGame=prefs.getBoolean("voice",false);
         autoAim=prefs.getBoolean("autoAim",true);
         attack=prefs.getString("attack","Attacca");
         frost=prefs.getString("frost","Gelo");
@@ -44,8 +49,42 @@ public final class MainActivity extends Activity {
         arena=new Arena(this);
         arena.state.radius=prefs.getInt("travel",78);
 
-        setContentView(arena);
+        FrameLayout surface=new FrameLayout(this);
+        // A gesture belongs to the first view touched until all fingers have lifted.
+        // A second finger can never close practice while moving or holding a skill.
+        surface.setMotionEventSplittingEnabled(false);
+        surface.addView(arena);
+        endPractice=new Button(this);
+        endPractice.setVisibility(View.GONE);
+        endPractice.setText("Fine prova");endPractice.setAllCaps(false);
+        endPractice.setTextColor(0xff21190b);
+        endPractice.setBackgroundTintList(ColorStateList.valueOf(0xffeed49f));
+        endPractice.setPadding(0,0,0,0);
+        endPractice.setOnClickListener(v->practice(false));
+        surface.addView(endPractice);
+        if(state!=null && state.getBoolean("practice")) practice(true);
+        setContentView(surface);
         if(!granted()) requestPermissions(new String[]{PERM},11);
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out){
+        out.putBoolean("practice",arena.state.practicing());
+        super.onSaveInstanceState(out);
+    }
+
+    void placeExit(float scale,float x,float y) {
+        FrameLayout.LayoutParams slot=new FrameLayout.LayoutParams(Math.round(212*scale),Math.round(78*scale));
+        slot.leftMargin=Math.round(x+684*scale);slot.topMargin=Math.round(y+6*scale);
+        endPractice.setLayoutParams(slot);
+        endPractice.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX,24*scale);
+    }
+
+    private void practice(boolean enabled) {
+        if(voice!=null)voice.stop();
+        arena.practice(enabled);
+        endPractice.setVisibility(enabled?View.VISIBLE:View.GONE);
+        if(started)setupSound();
+        arena.describe();
     }
 
     private void provision(Intent intent) {
@@ -83,14 +122,27 @@ public final class MainActivity extends Activity {
         refresh();
     }
     private void setupSound(){
-        if(sounds && tones==null){
+        boolean speak=voiceInGame || arena.state.practicing();
+        if((sounds || speak) && tones==null){
             try { tones=new ToneGenerator(AudioManager.STREAM_MUSIC,18); }
             catch(RuntimeException ignored){tones=null;}
         }
-        if(!sounds && tones!=null){tones.release();tones=null;}
+        if(!sounds && !speak && tones!=null){tones.release();tones=null;}
+        if(voice!=null && (!speak || voice.failed())){voice.close();voice=null;}
+        if(speak && voice==null){
+            voice=new SpokenGuide(this,arena::describe);
+            voice.start();
+        }
     }
-    void note(int action){
-        if(!sounds || tones==null) return;
+    boolean voiceUnavailable(){return voice!=null && voice.failed();}
+    String voiceStatus(){
+        if(voice!=null && voice.ready())return "Voce italiana";
+        if(voiceUnavailable())return tones==null?"Audio assente":"Solo toni";
+        return "Avvio voce…";
+    }
+    void note(int action,String label){
+        if(voice!=null && voice.say(label))return;
+        if(tones==null) return;
         int n;
         switch(action){
             case TouchState.LIFE: n=ToneGenerator.TONE_DTMF_9;break;
@@ -101,7 +153,15 @@ public final class MainActivity extends Activity {
             case TouchState.BOLT:n=ToneGenerator.TONE_DTMF_3;break;
             case TouchState.FROST:n=ToneGenerator.TONE_DTMF_7;break;
             case TouchState.ATTACK:n=ToneGenerator.TONE_DTMF_2;break;
-            default:return;
+            default:
+                if(voice==null)return;
+                n=switch(action){
+                    case TouchState.MOVE -> ToneGenerator.TONE_DTMF_4;
+                    case TouchState.AIM -> ToneGenerator.TONE_DTMF_6;
+                    case TouchState.BACK -> ToneGenerator.TONE_DTMF_8;
+                    case TouchState.MENU -> ToneGenerator.TONE_PROP_BEEP2;
+                    default -> ToneGenerator.TONE_PROP_ACK;
+                };
         }
         tones.startTone(n,action==TouchState.LIFE?68:34);
     }
@@ -114,12 +174,16 @@ public final class MainActivity extends Activity {
     @Override public void onWindowFocusChanged(boolean focus){
         super.onWindowFocusChanged(focus);
         if(focus)fullscreen();
-        else if(arena!=null) arena.release();
+        else if(arena!=null) {
+            arena.release();
+            if(voice!=null)voice.stop();
+        }
     }
     @Override protected void onPause(){arena.release();super.onPause();}
     @Override protected void onStop(){
         started=false;
         radio.stop();
+        if(voice!=null){voice.close();voice=null;}
         if(tones!=null){ tones.release();tones=null; }
         super.onStop();
     }
@@ -177,7 +241,7 @@ public final class MainActivity extends Activity {
         String s=e.getText().toString().trim();return s.isEmpty()?fallback:s;
     }
     void settings(){
-        if(popup!=null && popup.isShowing())return;
+        if(arena.state.practicing() || (popup!=null && popup.isShowing()))return;
         arena.release();
         ScrollView scroll=new ScrollView(this);
         LinearLayout form=new LinearLayout(this);
@@ -188,6 +252,16 @@ public final class MainActivity extends Activity {
         CheckBox player=option(form,"Giocatore 2",seat==2);
         CheckBox auto=option(form,"Mira automatica · lascia puntare il gioco",autoAim);
         CheckBox feedback=option(form,"Suoni brevi al tocco",sounds);
+        CheckBox speech=option(form,"In partita pronuncia i tasti al posto dei suoni",voiceInGame);
+        Button trial=new Button(this);
+        trial.setText("Prova al tatto");trial.setAllCaps(false);trial.setMinHeight(dp(48));
+        trial.setTextColor(0xff21190b);
+        trial.setBackgroundTintList(ColorStateList.valueOf(0xffeed49f));
+        trial.setOnClickListener(v->{popup.dismiss();practice(true);});
+        form.addView(trial);
+        TextView info=new TextView(this);
+        info.setText("Prova i comandi salvati senza inviarli al PC. Se manca una voce italiana offline sentirai i toni.");
+        info.setTextSize(15);info.setPadding(0,0,0,dp(8));form.addView(info);
 
         TextView distance=new TextView(this);
         distance.setTextColor(0xffebcc90);distance.setTextSize(16);distance.setPadding(0,dp(10),0,0);
@@ -224,12 +298,13 @@ public final class MainActivity extends Activity {
             }
             boolean different=!host.equals(mac);
             host=mac;seat=player.isChecked()?2:1;
-            sounds=feedback.isChecked();setupSound();
+            sounds=feedback.isChecked();voiceInGame=speech.isChecked();setupSound();
             autoAim=auto.isChecked();
             arena.state.radius=45+travel.getProgress();
 
             attack=value(main,"Attacca");frost=value(upper,"Gelo");fire=value(lower,"Fuoco");
             prefs.edit().putString("host",host).putInt("seat",seat).putBoolean("sound",sounds)
+                .putBoolean("voice",voiceInGame)
                 .putBoolean("autoAim",autoAim).putInt("travel",(int)arena.state.radius)
                 .putString("attack",attack).putString("frost",frost).putString("fire",fire).apply();
             if (different && granted()) radio.start(host);

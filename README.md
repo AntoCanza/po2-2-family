@@ -8,10 +8,14 @@ Due tablet Android diventano due gamepad Bluetooth per **Path of Exile 2 in coop
 
 1. Installa lo stesso [APK di prova](https://github.com/AntoCanza/po2-2-family/releases) sui due tablet. Servono Android 12 o successivo, multitocco e supporto Bluetooth HID in modalità periferica. Il layout è progettato per gli schermi da 1340 × 800 dei Samsung Galaxy Tab A11 e A7 Lite.
 2. Segui la [configurazione per Windows](windows/Leggimi.md). Abbina un tablet alla volta al PC e conferma i codici sui due dispositivi se coincidono. In **Giocatore ⚙** seleziona il numero del giocatore. La configurazione USB può compilare il profilo e l’indirizzo del PC al primo avvio.
-3. Esegui la [prova a due](windows/Leggimi.md#verifica-in-due). Tieni Esilio in primo piano su entrambi i tablet. I comandi viaggiano via Bluetooth. Lo streaming dal PC alla TV si configura separatamente. Puoi [verificare il secondo schermo e la codifica video](docs/video.md) prima di collegare la TV.
+3. Esegui la [prova a due](windows/Leggimi.md#verifica-in-due). Tieni Esilio in primo piano su entrambi i tablet. I comandi viaggiano via Bluetooth direttamente al PC. Segui la guida per [vedere la partita sulla TV](docs/tv.md) con Sunshine e Moonlight sul secondo schermo HDMI.
 4. [Configura Steam Input](docs/comandi.md#riconoscimento-dei-controller) e avvia il gioco dalla libreria di Steam. Alla scelta dei personaggi, quando compare **P2 · Press A to Join**, tocca **Interagisci** sul secondo tablet. Scegliete due personaggi diversi della stessa lega e [assegnate le abilità](docs/comandi.md#comandi-di-combattimento).
 
 **Mira automatica** è attiva all’installazione. La levetta destra resta a riposo e PoE 2 decide il bersaglio secondo l’abilità. Per orientare i colpi vai in **Giocatore ⚙**, togli la spunta a **Mira automatica** e premi **Salva**. Compare una [zona di mira separata](docs/mira-manuale.png). Ciascuno può scegliere in autonomia.
+
+## Giocare guardando la TV
+
+Prima di entrare in partita scegli **Giocatore ⚙ → Prova al tatto**. Appoggia le dita sui comandi e ascolta i loro nomi. In questa modalità i gesti restano sul tablet. Solleva le dita e tocca **Fine prova** per tornare al gioco. Per continuare ad ascoltare i nomi anche mentre giochi puoi [attivare la voce in partita](docs/comandi.md#prova-al-tatto).
 
 ## Compatibilità
 
@@ -25,6 +29,7 @@ Il numero in **Giocatore ⚙** è un’etichetta locale. L’ordine nel gioco pu
 | --- | --- |
 | [Android](android/src/it/po2family/pad) | Schermate, tasti, puntamento, riconnessione e rapporti HID |
 | [Windows](windows) | Installazione, diagnostica e [prova di indipendenza](windows/VerificaDue.ps1) |
+| [TV](docs/tv.md) | Schermo 16:9, sessione locale e misure sulla TV. Sono disponibili anche le [prove di codifica sul PC](docs/video.md). |
 | [Test](android/tests) | Multitocco, codifica del rapporto e gesti di verifica sui tablet |
 | [Grafica](design) | Bozze storiche, disegni modificabili e [illustrazioni](design/illustrazioni.md) |
 

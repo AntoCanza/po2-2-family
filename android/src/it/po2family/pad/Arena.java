@@ -12,6 +12,7 @@ final class Arena extends View {
     private static final Typeface SANS=Typeface.create("sans-serif-medium",0);
     private static final Typeface SERIF=Typeface.create("serif",0);
     private final MainActivity owner;
+    private final TouchState.Output output;
     private final Bitmap art;
     private final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     final TouchState state=new TouchState();
@@ -49,16 +50,31 @@ final class Arena extends View {
     Arena(MainActivity a) {
         super(a);
         owner=a;
+        output=a.radio::send;
         art=BitmapFactory.decodeResource(getResources(),R.drawable.arena);
         setFocusable(true);
         setClickable(true);
-        setContentDescription("Esilio. Tocca Giocatore per impostare il controller.");
+        describe();
+    }
+
+    void describe() {
+        setContentDescription(state.practicing()
+            ?"Esilio. Prova al tatto. "+owner.voiceStatus()+". Nessun comando al PC."
+            :"Esilio. Tocca Giocatore per impostare il controller.");
+        invalidate();
+    }
+
+    void practice(boolean enabled) {
+        state.setPractice(enabled,output);
+        nav=false;
+        describe();
     }
 
     @Override protected void onSizeChanged(int w,int h,int ow,int oh) {
         release();
         scale=Math.min(w/1340f,h/800f);
         marginX=(w-1340*scale)/2; marginY=(h-800*scale)/2;
+        owner.placeExit(scale,marginX,marginY);
     }
     private void label(String s,float x,float baseline,float size,int color,float max,boolean serif) {
         p.setColor(color);p.setStyle(Paint.Style.FILL);p.setTypeface(serif?SERIF:SANS);
@@ -88,13 +104,22 @@ final class Arena extends View {
     private void header(){
         boolean online=owner.radio.online();
         int col=online?MINT:0xffffb368;
-        label("Giocatore "+owner.seat+"  ⚙",220,42,25,INK,200,false);
+        boolean local=state.practicing();
+        label("Giocatore "+owner.seat+(local?"":"  ⚙"),220,42,25,INK,200,false);
         p.setColor(col);c.drawCircle(134,65,5,p);
-        label(online?"PC collegato":"Impostazioni",215,71,18,col,144,false);
-        if(!online) {
+        label(online?"PC collegato":local?"Scollegato":"Impostazioni",215,71,18,col,144,false);
+        if(local) {
+            box(336,6,565,78,0xff30271e,0xffd9ae68,12);
+            label("Prova al tatto",510,39,26,GOLD,318,false);
+            label(owner.voiceStatus()+"  ·  Nessun invio al PC",510,67,18,INK,324,false);
+        } else if(!online) {
             box(336,6,565,78,0xff111d27,0xffc7a670,12);
             label(owner.status(),614,40,25,GOLD,490,false);
             label(owner.host.isEmpty()?"Configura il collegamento":"Tocca per collegare",614,68,17,INK,490,false);
+        } else if(owner.voiceUnavailable()) {
+            box(336,6,565,78,0xff111d27,0xffc7a670,12);
+            label("Voce italiana non disponibile",614,40,25,GOLD,490,false);
+            label(owner.voiceStatus(),614,68,18,INK,490,false);
         }
         box(916,15,120,61,nav?0xff285346:0xff202c38,nav?MINT:0xff6d7575,13);
         label(nav?"Gioca":"Tasti",976,54,23,nav?MINT:ICE,105,false);
@@ -163,6 +188,7 @@ final class Arena extends View {
     private int hit(float x,float y) {
         if(x<0||y<0||x>1340||y>800)return NONE;
         if(y<=97){
+            if(state.practicing() && x<909)return NONE;
             if(x<338)return SETTINGS;
             if(x>=909 && x<1044)return SWITCH;
             if(x>=1044 && x<1181)return BACK;
@@ -188,10 +214,27 @@ final class Arena extends View {
     }
     private void emit(){
         // Right-stick input is impossible on the auto-aim combat page even after a mode change.
-        boolean right=nav||!owner.autoAim;
-        owner.radio.send(state.buttons,state.hat,state.lx,state.ly,
-            right?state.rx:0,right?state.ry:0,state.lt,state.rt);
+        state.emit(output,nav||!owner.autoAim);
         postInvalidateOnAnimation();
+    }
+    private String spokenName(int k){
+        if(nav) return switch(k){
+            case MOVE -> "Levetta sinistra"; case AIM -> "Levetta destra";
+            case UP -> "Su"; case DOWN -> "Giù"; case LEFT -> "Sinistra"; case RIGHT -> "Destra";
+            case ALT -> "Elle ti"; case RT -> "Erre ti"; case LB -> "Elle bi"; case RB -> "Erre bi";
+            case LS -> "Elle esse"; case RS -> "Erre esse"; case BACK -> "View"; case MENU -> "Menù";
+            case INTERACT -> "A"; case DODGE -> "Bi"; case BOLT -> "Ics"; case FROST -> "Ipsilon";
+            default -> "";
+        };
+        boolean alt=state.held(ALT);
+        return switch(k){
+            case MOVE -> "Muovi"; case AIM -> "Mira"; case DODGE -> "Schiva";
+            case LIFE -> "Vita"; case MANA -> "Mana"; case ALT -> "Barra due";
+            case INTERACT -> "Interagisci"; case BACK -> "Zaino"; case MENU -> "Menù";
+            case ATTACK -> alt?"Erre bi due":owner.attack;
+            case BOLT -> alt?"Ics due":owner.fire; case FROST -> alt?"Ipsilon due":owner.frost;
+            default -> "";
+        };
     }
     void release(){state.reset();emit();}
     @Override public boolean onTouchEvent(MotionEvent e){
@@ -202,7 +245,8 @@ final class Arena extends View {
             return true;
         }
         if(action==MotionEvent.ACTION_DOWN) {
-            release();
+            state.beginGesture();
+            emit();
         } else {
             int present=0;
             for(int j=0;j<e.getPointerCount();j++) present |= 1<<e.getPointerId(j);
@@ -217,14 +261,16 @@ final class Arena extends View {
                     switch(k){
                         case SETTINGS:owner.settings();break;
                         case LINK:owner.pair();break;
-                        case SWITCH:nav=!nav;invalidate();break;
+                        case SWITCH:nav=!nav;invalidate();owner.note(NONE,nav?"Tasti":"Gioca");break;
                     }
                 }
                 return true;
             }
             if(k!=NONE) {
-                state.down(e.getPointerId(idx),k,x,y);
-                emit();owner.note(k);
+                int id=e.getPointerId(idx);
+                state.down(id,k,x,y);
+                emit();
+                if(id>=0 && id<COUNT && state.key[id]==k) owner.note(k,spokenName(k));
             }
         } else if(action==MotionEvent.ACTION_MOVE){
             for(int j=0;j<e.getPointerCount();j++){

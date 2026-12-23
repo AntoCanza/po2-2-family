@@ -13,6 +13,7 @@ public final class TouchStateTest {
         diagonalAndCancel();
         invalidPointer();
         combatNeverAims();
+        practiceIsolation();
         System.out.println("TouchStateTest passed");
     }
 
@@ -152,6 +153,57 @@ public final class TouchStateTest {
         check(pad.held(INTERACT) && pad.buttons == 1, "invalid ID cannot release pointer zero");
         pad.up(0);
         neutral(pad, "invalid pointer");
+    }
+
+    private static void practiceIsolation() {
+        TouchState pad=new TouchState(), other=new TouchState();
+        var packets=new java.util.ArrayList<int[]>();
+        Output sink=(b,h,x,y,u,v,l,r)->packets.add(new int[]{b,h,x,y,u,v,l,r});
+        pad.down(0,ATTACK,900,300);
+        pad.emit(sink,false);
+        pad.setPractice(true,sink);
+        check(pad.practicing() && packets.size()==2 && packets.get(0)[0]==32, "enter from live play");
+        check(java.util.Arrays.equals(packets.get(1),new int[]{0,8,0,0,0,0,0,0}),"release on entry");
+        packets.clear();
+
+        pad.beginGesture();
+        for(int k=MOVE;k<=CROSS;k++){
+            pad.down(k,k,400,300);
+            pad.move(k,515,300);
+            pad.emit(sink,true);
+        }
+        check(pad.buttons==1023 && pad.lx==127 && pad.rx==127 && pad.lt==255 && pad.rt==255,
+            "practice still recognizes local touches including menu and inventory");
+        pad.retainPointers((1<<MENU)|(1<<DODGE));
+        pad.emit(sink,false);
+        pad.up(MENU);
+        pad.emit(sink,false);
+        pad.reset(); // Focus loss, activity stop, or Bluetooth state change.
+        pad.emit(sink,false);
+        pad.beginGesture();
+        pad.down(1,MENU,1250,43);
+        pad.down(2,BACK,1106,43);
+        pad.emit(sink,true);
+        check(pad.buttons==192 && packets.isEmpty(),"practice never submits any touches");
+
+        other.down(1,DODGE,1080,685);
+        other.emit(sink,false);
+        check(packets.size()==1 && packets.get(0)[0]==2,"second tablet remains live");
+        packets.clear();
+        pad.setPractice(false,sink);
+        check(!pad.practicing() && packets.isEmpty(),"leaving practice does not replay held keys");
+        pad.move(1,340,270);
+        pad.down(3,ATTACK,894,302); // Late POINTER_DOWN, before a fresh ACTION_DOWN.
+        pad.up(2);
+        neutral(pad,"discard remainder of gesture after practice");
+        pad.beginGesture();
+        pad.down(3,ATTACK,894,302);
+        pad.down(4,AIM,735,224);
+        pad.move(4,855,224);
+        pad.emit(sink,false);
+        pad.emit(sink,true);
+        check(packets.size()==2 && packets.get(0)[0]==32 && packets.get(0)[4]==0
+            && packets.get(1)[4]==127,"live automatic and manual aim restored");
     }
 
     private static void neutral(TouchState pad, String context) {

@@ -31,6 +31,10 @@ public final class ReportTest {
         equal(encode(p),0,0,8,128,128,0,128,128,0);
         int[] hats={UP,RIGHT,DOWN,LEFT};
         for(int i=0;i<4;i++) {
+            // A late pointer after focus loss must leave the report neutral.
+            p.down(1,hats[i],0,0);
+            equal(encode(p),0,0,8,128,128,0,128,128,0);
+            p.beginGesture();
             p.down(1,hats[i],0,0);
             equal(encode(p),0,0,2*i,128,128,0,128,128,0);
             p.down(2,hats[(i+1)%4],0,0);

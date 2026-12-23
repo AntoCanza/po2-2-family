@@ -2,6 +2,18 @@
 
 Appoggia il tablet in orizzontale. Con l’indice sinistro trascina in **Muovi** partendo da un punto comodo. Con il destro premi **Attacca**. Appoggia i pollici sul bordo inferiore per raggiungere **Vita** a sinistra e **Schiva** a destra. Lascia libero il centro per **Interagisci**. Esilio riconosce le dita separatamente, anche se durante il gesto escono dal tasto iniziale.
 
+## Prova al tatto
+
+Da Esilio 0.2.0 puoi imparare la posizione dei tasti ascoltando il tablet. Puoi provare anche a gioco chiuso. Ciascun tablet entra ed esce dalla prova in modo indipendente.
+
+1. Se hai cambiato la mira o i nomi delle abilità, premi prima **Salva**. La prova usa le impostazioni salvate.
+2. Su entrambi i tablet aprite **Giocatore ⚙ → Prova al tatto**. Controllate che in alto compaia **Nessun invio al PC**. Il Bluetooth può restare collegato. Anche **Zaino** e **Menu** restano sul tablet.
+3. Aspettate che compaia **Voce italiana**. Il tablet usa una voce offline già installata. Se compare **Solo toni**, il tablet emette brevi segnali sonori. Se non sentite nulla, controllate il volume multimediale.
+4. Guardate la TV. A turno, toccate **Muovi**, poi mantenete il dito a sinistra e cercate **Attacca**, **Schiva**, **Vita** e **Mana**. Fate una breve pausa tra i tocchi per sentire ogni nome. Un nuovo tocco interrompe la parola precedente. Ripetete insieme per verificare se distinguete i due tablet.
+5. **Sollevate tutte le dita**. Toccate **Fine prova** in alto con un solo dito, poi sollevatelo. Si torna a **Gioca**. Dal tocco successivo il tablet collegato comanda di nuovo il personaggio. Tenete le mani sul bordo finché entrambi siete pronti.
+
+Per continuare a sentire i nomi durante la partita, apri **Giocatore ⚙**, seleziona **In partita pronuncia i tasti al posto dei suoni** e premi **Salva**. L’opzione è disattivata all’inizio e vale solo per quel tablet. La voce indica il comando toccato. Controlla sulla TV l’effetto dell’abilità.
+
 ## Preparare la cooperativa sul PC
 
 1. Associa via Bluetooth un tablet alla volta al PC. In Windows apri `joy.cpl` e controlla nelle proprietà di ciascun gamepad che risponda solo al proprio tablet.
@@ -61,6 +73,6 @@ Per la **mira manuale**, apri **Giocatore ⚙**, disattiva **Mira automatica** e
 
 ## Prova a due senza guardare il tablet
 
-In una zona sicura, trovate la posizione delle mani. Potete avviare il [conteggio delle pressioni](../windows/Leggimi.md#prova-dal-divano) sul PC. Guardando la TV, continuate a muovervi ed eseguite cinque volte **Attacca → Schiva → Vita → Mana**. Partite insieme, poi procedete a ritmi diversi per distinguere i due personaggi. Se vita o mana sono al massimo, la mancanza di un effetto visibile non basta a dimostrare un tocco mancato.
+Dopo la [prova al tatto](#prova-al-tatto), controllate che entrambi i tablet siano tornati a **Gioca**. Quando vedete i due personaggi sulla TV, raggiungete una zona sicura. Potete avviare il [conteggio delle pressioni](../windows/Leggimi.md#prova-dal-divano) sul PC. Guardando la TV, continuate a muovervi ed eseguite cinque volte **Attacca → Schiva → Vita → Mana**. Partite insieme, poi procedete a ritmi diversi per distinguere i due personaggi. Con vita o mana al massimo, usate il conteggio per verificare se il PC ha ricevuto il comando della fiasca.
 
 Per ciascun giocatore annotate gli sguardi al tablet, i tocchi errati o mancati su 20 e le interruzioni involontarie del movimento. Segnate a parte ogni comando ricevuto dal personaggio sbagliato. L’obiettivo per entrambi è zero sguardi, zero errori e movimento continuo. Se un errore si ripete, annotate il tasto e il dito usato.
