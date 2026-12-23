@@ -1,0 +1,21 @@
+# Configurazioni e dati locali
+.env
+.env.*
+local.properties
+*.jks
+*.keystore
+*.key
+*.p12
+*.log
+*.user
+.idea/
+.gradle/
+.vs/
+.run/
+build/
+out/
+bin/
+obj/
+node_modules/
+.DS_Store
+Thumbs.db
