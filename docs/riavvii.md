@@ -38,6 +38,16 @@ La presenza di due monitor non spiega il primo episodio. Due frequenze diverse p
 
 Nella prova successiva al riavvio, con i due monitor attivi e PoE 2 chiuso, in 60 secondi il punto più caldo della GPU ha raggiunto 79 °C e la potenza della scheda ha raggiunto 227 W. Le letture di un secondo non rilevano necessariamente i picchi più brevi. Il consumo della scheda è solo una parte del carico sull’alimentatore.
 
+## Verificare il carico del gruppo di continuità
+
+Per l’[EPYC NYTRO da 1500 VA](https://www.justepyc.com/it/ups/18-158-epyc-nytro-ups-onda-sinusoidale-pura.html) la potenza attiva nominale è **900 W**. Applicando il [margine raccomandato da EPYC](https://www.justepyc.com/it/content/26-gruppo-di-continuita-per-pc-quale-scegliere) si ottiene un obiettivo di **720 W complessivi** (80%). La soglia di intervento delle protezioni è una questione distinta. Conta il consumo effettivo di tutti gli apparecchi collegati. La potenza di targa dell’alimentatore indica la sua capacità.
+
+1. Leggi la barra **LOAD** a destra sul display. La barra a sinistra indica la carica della batteria. Annota il carico a riposo e durante l’uso normale. Evita prove di distacco dalla rete elettrica.
+2. Per confrontare i dati dell’UPS con i campioni della Radeon, collega la porta USB dati posteriore al PC con il cavo fornito. Usa PowerMaster+ per il monitoraggio. Conserva i dati sul PC e confronta gli orari con quelli dei riavvii.
+3. I codici **F14** e **A64** indicano sovraccarico. Se compaiono, interrompi la prova e segui le istruzioni del [manuale NYTRO, pagine 2 e 3](https://justepyc.com/download/manuali/UPS/NYTRO/Manuale%20NYTRO%20versione%20web-ITA_Rev%202026-06.pdf#page=2). Se anche il monitor è collegato all’UPS, annota se si spegne la sua spia di alimentazione o si perde solo il segnale video.
+
+Per una prova separata su un sistema stabile, il [profilo di gioco in AMD Adrenalin](https://www.amd.com/en/resources/support-articles/faqs/DH3-020.html) consente di regolare il limite di potenza della GPU su schede compatibili. Sulla Radeon provata il driver ha riportato un valore di serie dello 0% e un minimo di −10%. La percentuale si applica al limite della GPU. Il risparmio sul carico totale dell’UPS va misurato a parità di scena e FPS.
+
 ## Come isolare la frequenza
 
 Con `-VerificaHz`, [Schermi](../windows/Schermi.ps1) usa [SDC_VALIDATE](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setdisplayconfig) senza applicare le combinazioni proposte. Windows ha accettato i segnali attuali, 60/60 e 120/60 Hz con gli stessi desktop. La validazione controlla la compatibilità della configurazione. La stabilità richiede una prova reale.
