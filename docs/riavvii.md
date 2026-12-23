@@ -48,6 +48,14 @@ Per l’[EPYC NYTRO da 1500 VA](https://www.justepyc.com/it/ups/18-158-epyc-nytr
 
 Per una prova separata su un sistema stabile, il [profilo di gioco in AMD Adrenalin](https://www.amd.com/en/resources/support-articles/faqs/DH3-020.html) consente di regolare il limite di potenza della GPU su schede compatibili. Sulla Radeon provata il driver ha riportato un valore di serie dello 0% e un minimo di −10%. La percentuale si applica al limite della GPU. Il risparmio sul carico totale dell’UPS va misurato a parità di scena e FPS.
 
+### Confrontare lo storico di una presa Tapo
+
+Prima di interpretare i watt, annota dove si trova la presa. A monte del gruppo misura l’ingresso dell’UPS, incluse perdite e possibile ricarica. Se alimenta solo il PC a valle, lascia fuori eventuali altri apparecchi collegati all’UPS. Per confrontare il carico totale con la capacità di uscita usa anche l’indicatore **LOAD** del gruppo.
+
+Nell’app seleziona la presa, espandi i dati di consumo e apri il grafico giornaliero della **potenza in W**. Se disponibile esporta i dati e confronta gli orari locali con le ultime righe del gioco prima degli avvii. Conserva esportazioni e schermate fuori dal repository. La [guida TP-Link](https://www.tp-link.com/it/support/faq/3490/) descrive un aggiornamento della lettura corrente ogni 5 secondi e intervalli minimi di 5 minuti per il grafico giornaliero. Un valore massimo osservato non esclude picchi più brevi.
+
+Verifica anche eventuali notifiche e la soglia della funzione **Power Protection** sui modelli compatibili. Questa funzione può interrompere l’alimentazione della presa. Per limitare il consumo della GPU usa il profilo grafico. Evita prove di spegnimento della presa durante l’uso del PC.
+
 ## Come isolare la frequenza
 
 Con `-VerificaHz`, [Schermi](../windows/Schermi.ps1) usa [SDC_VALIDATE](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setdisplayconfig) senza applicare le combinazioni proposte. Windows ha accettato i segnali attuali, 60/60 e 120/60 Hz con gli stessi desktop. La validazione controlla la compatibilità della configurazione. La stabilità richiede una prova reale.
