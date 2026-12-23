@@ -2,7 +2,7 @@
 
 I comandi dei due tablet arrivano al PC via Bluetooth. Steam Input li presenta a PoE 2. Steam Link porta immagine e audio alla TV attraverso la rete di casa. Durante le prove il PC e la TV erano entrambi collegati in Wi-Fi a 5 GHz allo stesso punto di accesso.
 
-Il profilo qui sotto è sperimentale. La [prova di stabilità](riavvii.md) ha rilevato riavvii anomali del PC. La misura con Steam Link copre la schermata animata di accesso e la prova dei comandi arriva alla selezione in cooperativa. Manca una partita prolungata con il nuovo profilo.
+Il profilo qui sotto è sperimentale. La [prova di stabilità](riavvii.md) ha rilevato riavvii anomali del PC. Abbiamo verificato [Steam Link a 1080p in partita](#steam-link-a-1080p-in-partita) con un personaggio. Manca una partita prolungata in cooperativa con questo profilo.
 
 ## Avvio dal divano
 
@@ -28,6 +28,27 @@ Con Steam Link attivo e l’ascolto sospeso, in una verifica successiva il PC ha
 [Esilio TV](../tv/src/it/po2family/tv/GameRoom.java) usa [WifiP2pManager](https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager) senza servizi in background né permesso Internet. Verifica prima che non ci sia un gruppo Wi-Fi Direct attivo. **Sospendi solo l’ascolto** ferma anche eventuali ricerche di servizi o dispositivi vicini. La TV può sparire dall’elenco Miracast. Il ripristino riattiva l’ascolto sospeso dall’app. Il normale Wi-Fi e i controller Bluetooth rimangono disponibili.
 
 Per una proiezione audio e video con [Miracast](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/wireless-displays--miracast-) ripristina prima l’ascolto e usa **Win + K** sul PC. Windows può usare anche la [rete esistente](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/wireless-projection-implementing-over-existing-network) con ricevitori compatibili. La connessione diretta indicata da Steam Link non prova la presenza di un collegamento radio Wi-Fi Direct. Consulta le [misure Miracast e la procedura per il monitor 2](diretto.md).
+
+## Steam Link a 1080p in partita
+
+Per ripetere la prova a 60 FPS, chiudi la proiezione Miracast, lascia il monitor HDMI esteso a destra dell’LG e apri Steam Link da Esilio TV. La TV in prova era collegata al router a 5 GHz, con l’ascolto Wi-Fi Direct sospeso. I tablet restano collegati via Bluetooth al PC anche se Steam Link sulla TV indica che non rileva controller.
+
+1. In PowerShell 7 esegui `.\windows\FullHD.ps1` per verificare il desktop, poi `.\windows\FullHD.ps1 -Applica` per impostare il solo HDMI a 1920 × 1080 nella sessione corrente. Usa `-Modello` se l’emulatore è diverso da `28E850`. Il comando conserva il monitor principale e la frequenza del secondo monitor, prossima a 60 Hz. Il driver può inviare un segnale 4K all’emulatore anche quando il gioco lavora in Full HD. Su questo PC Windows aveva ripristinato il desktop 4K alla chiusura di Miracast.
+2. Sulla TV scegli **Impostazioni → Streaming → Personalizza**. In **Video** imposta **Bilanciato**, **1920 × 1080**, **59,94 FPS** e decodifica hardware attiva. Lascia disattivati HEVC e AV1 per questa prova. In **Rete** seleziona **20 MBit/s** e latenza ridotta attiva. Il limite è un massimo configurato. La banda effettiva varia con la scena.
+3. Avvia PoE 2 tramite Steam e mantieni il gioco in primo piano. Se resta sull’LG, [sposta la finestra sul monitor 2](diretto.md#avvio). Seleziona **Comincia a giocare** sulla TCL. Se vedi bande nere o il desktop ultrawide, riporta il gioco in primo piano sul PC e verifica di nuovo l’immagine sulla TV. Steam può mostrare il desktop e l’audio di altre applicazioni quando il gioco perde il focus.
+
+Il registro locale `Steam/logs/streaming_log.txt` ha mostrato una prima cattura del desktop LG a 1920 × 804. Riportando in primo piano il gioco, Steam ha selezionato la cattura DirectX 12 e la TCL ha ricevuto l’immagine intera a 1920 × 1080. Durante la transizione da una sorgente 4K a 1080p il server ha segnalato una codifica AMD AMF troppo lenta ed è passato a H.264 con libx264 sulla CPU, quattro thread e profilo a bassa latenza. La TV ha continuato a decodificare in hardware. Il messaggio riguarda questa sessione.
+
+| The Riverbank, un personaggio | Durata | FPS PC | FPS superficie TV | Intervallo massimo TV | Intervalli TV oltre 45 ms | Interruzioni audio segnalate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Miracast](diretto.md), 1080p | 45 s | 60,00 | 34,91 | 166,69 ms | 278 | 0 |
+| Steam Link, 1080p bilanciato | 65 s | 59,90 | 56,19 | 33,40 ms | 0 | 0 |
+| Steam Link, seconda misura | 60 s | 59,43 | 55,72 | 116,69 ms | 11 | 0 |
+| Steam Link, terza misura | 60 s | 59,85 | 57,04 | 66,70 ms | 1 | 0 |
+
+Il primo campione di Steam Link comprende la ripresa dalla pausa, movimento e attacchi. Windows ha letto entrambi i gamepad, con comandi da uno solo. Le prove sono nella stessa zona, con azioni e durate diverse. La cadenza della superficie video sulla TCL descrive la fluidità, mentre nitidezza e ritardo dal tocco vanno valutati dal divano. I contatori audio sono gli underrun del mixer per Miracast e gli XRuns AAudio per Steam Link.
+
+Il secondo campione ha incluso anche l’esecuzione dei test locali degli script. Sul PC ci sono stati cinque intervalli oltre 45 ms e un massimo di 150,22 ms. Ripetendo la misura senza quei test, si sono osservati due intervalli oltre 45 ms e un massimo di 64,19 ms sul PC. Mancano dati per attribuire gli scatti a una sola causa. In un campione di 75 secondi con il desktop HDMI Full HD, la Radeon ha riportato 179 W di media, 211 W di massimo e 76 °C di picco sul sensore hotspot. Le letture riguardano la sola scheda video.
 
 ## Profili e risultati
 
