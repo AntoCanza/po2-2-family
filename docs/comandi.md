@@ -8,7 +8,17 @@ Appoggia il tablet in orizzontale. Con l’indice sinistro trascina in **Muovi**
 2. Avvia Path of Exile 2 dalla libreria di Steam dopo aver [configurato i controller](#riconoscimento-dei-controller). Utilizza il primo tablet per navigare. Alla scelta dei personaggi attendi **P2 · Press A to Join** in alto a destra.
 3. Sul secondo tablet tocca **Interagisci** (A). Se sei nella pagina **Tasti**, premi **A**. Con **Couch Co-op Mode Enabled** vedrai due colonne, P1 in giallo a sinistra e P2 in azzurro a destra. **X** apre invece l’accesso a un altro account.
 4. Muovete le levette una alla volta per identificare chi controlla ciascuna colonna. Scegliete due personaggi diversi della stessa lega. Potete crearli entrambi [sullo stesso account](https://www.pathofexile.com/forum/view-thread/3587981). Se avete un solo personaggio lo vedrete in entrambe le colonne. Per P2 selezionate **Create Character**.
-5. Aprite le assegnazioni delle abilità per ciascun personaggio. Fate corrispondere le azioni ai tasti della tabella, poi provate le due barre separatamente.
+5. In ogni colonna **tenete premuto Interagisci per circa un secondo**. Quando compare **Waiting on other player**, confermate anche sull’altro tablet. Per creare un nuovo personaggio scegliete la classe, premete **A** sul campo del nome e inseritelo con la tastiera del PC. Controllate la lega prima di confermare con **Invio**.
+6. Controllate il riquadro **R1** nella barra di ciascun personaggio. Se è vuoto, seguite la procedura per [assegnare l’attacco](#assegnare-lattacco).
+
+## Assegnare l’attacco
+
+Il grande pulsante **Attacca** di Esilio invia **RB**, indicato come **R1** nella barra di PoE 2. Il gioco memorizza le abilità per personaggio. Un riquadro vuoto non produce attacchi, anche se il tablet è collegato.
+
+1. Tocca **Zaino** e poi **Tasti** nell’app. Partendo da **Inventory**, premi **LB** per aprire **Skills**.
+2. Seleziona l’attacco che vuoi usare e premi **Y** su **Set Skill Bind**. A mani nude, l’attacco disponibile è **Punch**.
+3. Porta il cursore sulla casella **R1** della prima barra e premi **A** su **Place**. Prima di confermare controlla quale abilità c’è già. Premi **B** per uscire dai pannelli, poi **Gioca** in Esilio.
+4. Quando raccogli un’arma verifica di nuovo l’icona su **R1**. Scegli quale attacco usare con la nuova arma. Per iniziare bastano **Muovi**, **Attacca**, **Schiva** e **Interagisci**.
 
 ## Riconoscimento dei controller
 
@@ -27,13 +37,13 @@ Valve documenta il supporto ai [gamepad DirectInput](https://partner.steamgames.
 | Sul tablet | Etichetta del gamepad | Gesto |
 | --- | --- | --- |
 | Muovi | Levetta sinistra | Mantieni il dito in appoggio e cambia direzione. |
-| Attacco | RB | Premi per attaccare. La mira resta affidata al gioco anche se il dito scivola. |
+| Attacca | RB · R1 | Premi per attaccare. La mira resta affidata al gioco anche se il dito scivola. |
 | Schiva | B | Tocca per rotolare. Tieni premuto per scattare dopo la rotolata. |
 | Vita · Mana | Croce sinistra · destra | Usa la fiasca corrispondente anche mentre ti muovi. |
 | Interagisci | A | Raccogli, parla o conferma. |
-| Fuoco · Gelo | X · Y | Nomi di esempio per due abilità a scelta. |
+| Fuoco · Gelo | X · Y | Nomi di esempio. Finché i riquadri sono vuoti, il gioco non esegue abilità. |
 | Barra II | LT | Tieni premuto mentre usi un’abilità della seconda barra. |
-| Zaino · Menu | View · Start | Apri l’inventario o il menu di pausa. |
+| Zaino · Menu | View · Start | Zaino apre il proprio inventario. Menu mette in pausa la partita per entrambi nella zona iniziale. |
 
 Con **Tasti** accedi alle due levette, alla croce direzionale, ai due grilletti, ai pulsanti dorsali e a tutti i tasti frontali. Tocca **Gioca** per tornare alla schermata principale. **Giocatore ⚙** apre le impostazioni del singolo tablet. Qui puoi cambiare la corsa delle levette, attivare i suoni brevi al tocco e rinominare i tre tasti RB, X e Y. Il cambio di nome è locale. Assegna le abilità nel gioco.
 
@@ -41,7 +51,9 @@ Con **Tasti** accedi alle due levette, alla croce direzionale, ai due grilletti,
 
 Con **Mira automatica** attiva, il valore iniziale, in combattimento il tablet tiene a riposo la [levetta destra](https://www.pathofexile.com/forum/view-thread/3526594). Anche durante uno spostamento o premendo più abilità insieme la direzione è affidata al gioco. La pressione dell’attacco è immediata.
 
-Controlla le [preferenze di mira di ogni abilità](https://www.pathofexile.com/forum/view-thread/3740562) nel menu di assegnazione. Scegli il puntamento automatico dove disponibile. L’effetto di alcune abilità è legato alla posizione o all’orientamento del personaggio. [Lo scatto interrompe l’aggancio](https://www.pathofexile.com/forum/view-thread/3840893). La levetta destra è accessibile nella pagina **Tasti** per i menu radiali.
+Nella schermata **Set Skill Bind**, a destra della prima barra, seleziona **Targeting Preferences** per controllare le [preferenze di ogni abilità](https://www.pathofexile.com/forum/view-thread/3740562). Con **LB** e **RB** puoi confrontare **Melee Settings** e **Ranged Settings**. Nel client provato il primo profilo dà priorità alla direzione di movimento, il secondo all’orientamento del personaggio. Il profilo a distanza ha un’area ampia (**Wide**) e l’aggancio **Softlock** attivo. Queste opzioni sono nel gioco e non cambiano premendo **Salva** in Esilio.
+
+L’effetto di alcune abilità dipende dalla posizione o dall’orientamento del personaggio. [Lo scatto interrompe l’aggancio](https://www.pathofexile.com/forum/view-thread/3840893). La levetta destra è accessibile nella pagina **Tasti** per i menu radiali.
 
 Per la **mira manuale**, apri **Giocatore ⚙**, disattiva **Mira automatica** e premi **Salva**. Trascina nella zona **Mira** e usa un altro dito sul pulsante **Attacca** subito sotto. Il secondo giocatore può continuare a usare la mira automatica. Riattiva la spunta per tornare al pulsante grande.
 

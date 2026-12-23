@@ -25,4 +25,15 @@ Con il client autonomo avviato direttamente, il gioco segnalava che non rilevava
 2. Sull’A7 Lite, **Interagisci** ha attivato la cooperativa locale sullo stesso account. La levetta dell’A7 Lite ha spostato solo la selezione del giocatore 2.
 3. Muovendo le due levette in direzioni opposte e poi invertendole, ciascuna colonna ha seguito il tablet previsto.
 
-Questa verifica riguarda la scelta dei personaggi. Per valutare le abilità in combattimento, lo streaming e la possibilità di giocare guardando sempre il televisore, serve una [prova con due persone](comandi.md#prova-a-due-senza-guardare-il-tablet).
+## In partita
+
+Il druido e la Ranger sono entrati insieme in **The Riverbank** sullo stesso account. In questa sessione l’A11 controllava P1 (giallo) e l’A7 Lite P2 (azzurro). I personaggi erano a mani nude. La casella R1 del druido era vuota e vi è stato [assegnato l’attacco base](comandi.md#assegnare-lattacco) prima della prova.
+
+| Comando | Risultato osservato |
+| --- | --- |
+| Muovi, Attacca, Schiva | Ciascun tablet ha fatto muovere, colpire a vuoto e rotolare solo il proprio personaggio. |
+| Barra II | Tenendo premuto il tasto sul primo tablet cambiava solo la barra di P1. Ripetendo sul secondo cambiava solo quella di P2. |
+| Zaino | I pannelli si aprivano separatamente. Il druido si è mosso e ha attaccato mentre la Ranger teneva l’inventario aperto. Con entrambi gli inventari aperti il gioco si è messo in pausa. |
+| Menu | Su ciascun tablet ha aperto il menu di pausa comune. |
+
+Con vita e mana pieni non è stato verificato l’effetto delle fiasche. I personaggi non avevano ancora abilità su X e Y. Il test iniziale non copre il danno contro avversari, l’aggancio dei bersagli con l’arco, lo streaming o la facilità di ritrovare i tasti al tatto. Per quest’ultima serve una [prova con due persone](comandi.md#prova-a-due-senza-guardare-il-tablet).
