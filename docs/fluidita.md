@@ -2,7 +2,7 @@
 
 I comandi dei due tablet arrivano al PC via Bluetooth. Steam Input li presenta a PoE 2. Steam Link porta immagine e audio alla TV attraverso la rete di casa. Durante le prove il PC e la TV erano entrambi collegati in Wi-Fi a 5 GHz allo stesso punto di accesso.
 
-Il profilo qui sotto è sperimentale. La [prova di stabilità](riavvii.md) ha rilevato riavvii anomali del PC. Abbiamo verificato [Steam Link a 1080p in partita](#steam-link-a-1080p-in-partita) con un personaggio. Manca una partita prolungata in cooperativa con questo profilo.
+I profili sono sperimentali. La [prova di stabilità](riavvii.md) ha rilevato riavvii anomali del PC. Abbiamo provato Steam Link a [1080p](#steam-link-a-1080p-in-partita) e [1440p](#steam-link-a-1440p-in-partita) con un personaggio. Manca una partita prolungata in cooperativa con questi profili.
 
 ## Avvio dal divano
 
@@ -49,6 +49,28 @@ Il registro locale `Steam/logs/streaming_log.txt` ha mostrato una prima cattura 
 Il primo campione di Steam Link comprende la ripresa dalla pausa, movimento e attacchi. Windows ha letto entrambi i gamepad, con comandi da uno solo. Le prove sono nella stessa zona, con azioni e durate diverse. La cadenza della superficie video sulla TCL descrive la fluidità, mentre nitidezza e ritardo dal tocco vanno valutati dal divano. I contatori audio sono gli underrun del mixer per Miracast e gli XRuns AAudio per Steam Link.
 
 Il secondo campione ha incluso anche l’esecuzione dei test locali degli script. Sul PC ci sono stati cinque intervalli oltre 45 ms e un massimo di 150,22 ms. Ripetendo la misura senza quei test, si sono osservati due intervalli oltre 45 ms e un massimo di 64,19 ms sul PC. Mancano dati per attribuire gli scatti a una sola causa. In un campione di 75 secondi con il desktop HDMI Full HD, la Radeon ha riportato 179 W di media, 211 W di massimo e 76 °C di picco sul sensore hotspot. Le letture riguardano la sola scheda video.
+
+## Steam Link a 1440p in partita
+
+Per provare una risoluzione intermedia tra Full HD e 4K, riparti dalla configurazione a 1080p e metti in pausa il gioco prima di cambiare il desktop. La risoluzione 2560 × 1440 offre il 78% di pixel in più rispetto a 1920 × 1080.
+
+1. In PowerShell 7 esegui `.\windows\FullHD.ps1 -Altezza 1440` per verificare la compatibilità e `.\windows\FullHD.ps1 -Altezza 1440 -Applica` per cambiare il desktop HDMI per la sessione corrente. Nella prova l’HDMI è rimasto a 59,94 Hz e l’LG a 3440 × 1440 e 160 Hz.
+2. Nella personalizzazione di Steam Link scegli **2560 × 1440**, **59,94 FPS**, **Bilanciato**, H.264 con decodifica hardware e rete a latenza ridotta. Alza il limite a **30 Mb/s**. La banda effettiva dipende dalla scena. Riporta PoE 2 in primo piano dopo aver avviato lo streaming.
+3. Per tornare al profilo precedente usa `.\windows\FullHD.ps1 -Altezza 1080 -Applica` sul PC e ripristina **1920 × 1080** e **20 Mb/s** sulla TV.
+
+**Come verificare la risoluzione sulla TCL.** Il registro di Steam riporta `Video size: 2560x1440` e `output size: 1920x1080`. La seconda misura coincide con lo spazio logico dell’interfaccia Android. In `adb -s $dispositivo shell dumpsys SurfaceFlinger`, cerca la superficie video di Steam Link in `HWC layers`. Sulla TCL il compositore hardware (`DEVICE`) usa un’area sorgente di 2560 × 1440 e un’area di destinazione di 3840 × 2160. La TV ingrandisce il video a tutto pannello. La superficie di 1280 × 256 appartiene alla grafica sovrapposta.
+
+Steam ha iniziato a codificare la cattura DirectX 12 con AMD AMF. Dopo circa 16 secondi ha segnalato una codifica lenta ed è passato a libx264 sulla CPU con quattro thread. Le misure iniziano dopo il cambio. La decodifica sulla TCL è rimasta hardware.
+
+| Un personaggio | Durata | FPS PC | FPS superficie TV | Intervallo massimo TV | Intervalli TV oltre 45 ms | Aumento XRuns |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prima misura | 65 s | 59,91 | 56,34 | 50,02 ms | 2 | 0 |
+| Seconda misura | 60 s | 59,70 | 55,54 | 116,69 ms | 8 | 0 |
+| Terza misura | 60 s | 59,76 | 55,52 | 83,37 ms | 9 | 0 |
+
+In circa 185 secondi per profilo, la superficie video ha presentato in media **55,8 FPS a 1440p** e **56,3 FPS a 1080p**. Gli intervalli oltre 45 ms sono stati 19 contro 12. Il PC ha mantenuto in media 59,8 FPS a 1440p con otto intervalli oltre 45 ms, di cui uno di 121,66 ms. I contatori audio a 48 kHz sono avanzati in tutti e tre i campioni senza nuovi XRuns. Durante un controllo di 42 secondi Windows ha visto entrambi i gamepad, con comandi da uno solo.
+
+Su 120 letture a 1440p la Radeon ha indicato 211 W di media, 233 W di massimo e 81 °C di picco sul sensore hotspot. Le letture riguardano la sola scheda. Le azioni e le scene variano fra le prove e cambia anche il limite di banda. Questi dati non isolano l’effetto della sola risoluzione e non misurano il ritardo dal tocco alla TV.
 
 ## Profili e risultati
 

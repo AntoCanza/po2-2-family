@@ -232,7 +232,11 @@ namespace Esilio {
 
         // Steam Link captures the extended HDMI desktop. Only resize this
         // desktop, keeping the primary path, the HDMI position and its rate.
-        public static int FullHD(string model, bool apply) {
+        public static int FullHD(string model, bool apply) => DesktopTV(model, 1080, apply);
+        public static int DesktopTV(string model, uint height, bool apply) {
+            if (height != 1080 && height != 1440) throw new ArgumentOutOfRangeException(nameof(height));
+            uint width = height == 1440 ? 2560u : 1920u;
+            string requested = $"{width}x{height}";
             const uint UseSupplied = 0x20 | VirtualSet, Validate = 0x40, Apply = 0x80;
             var (p, m) = Configurazione();
             var before = Descrivi(p, m);
@@ -240,18 +244,18 @@ namespace Esilio {
                 s.Role == "Esteso" && !s.Gpu.StartsWith("Miracast",StringComparison.OrdinalIgnoreCase));
             if (p.Length != 2 || i < 0 || !before[1-i].Primary || p[i].Src >= m.Length ||
                 m[p[i].Src].Type != 1 || (p[i].Flags & VirtualPath) == 0 ||
-                !before[i].Rates(1920,1080).Contains(60u) || before[i].Denominator == 0 ||
+                !before[i].Rates(width,height).Contains(60u) || before[i].Denominator == 0 ||
                 Math.Abs((double)before[i].Numerator/before[i].Denominator-60) >= 0.1)
                 throw new InvalidOperationException("Servono un principale e un HDMI esteso a circa 60 Hz.");
-            if (before[i].Desktop == "1920x1080") return 0;
+            if (before[i].Desktop == requested) return 0;
             uint src = p[i].Src;
             if (p[1-i].Src >= m.Length || m[p[1-i].Src].Type != 1 ||
                     m[src].Left != m[p[1-i].Src].Width || m[src].Top != 0)
                 throw new InvalidOperationException("Allinea in alto il secondo desktop a destra del principale.");
             var backupPaths = (Path[])p.Clone();
             var backupModes = (Mode[])m.Clone();
-            m[src].Width = 1920;
-            m[src].Height = 1080;
+            m[src].Width = width;
+            m[src].Height = height;
             p[i].TargetMode = uint.MaxValue;
             p[i].Scanline = 1;
             p[i].Numerator = before[i].Numerator;
@@ -268,9 +272,9 @@ namespace Esilio {
                         s.Desktop == main.Desktop && s.Signal == main.Signal &&
                         s.Numerator == main.Numerator && s.Denominator == main.Denominator) &&
                     now.Any(s => s.Model == model && s.Role == "Esteso" && s.DesktopName == before[i].DesktopName &&
-                        s.Desktop == "1920x1080" && s.Denominator != 0 &&
-                        Math.Abs((double)s.Numerator / s.Denominator - 60) < 0.1)) return 0;
-                throw new InvalidOperationException("Desktop Full HD non confermato.");
+                        s.Desktop == requested && s.Denominator != 0 &&
+                        Math.Abs((double)s.Numerator / s.Denominator - (double)before[i].Numerator/before[i].Denominator) < 0.01)) return 0;
+                throw new InvalidOperationException($"Desktop {requested} non confermato.");
             } catch {
                 rc = SetDisplayConfig(2,backupPaths,(uint)backupModes.Length,backupModes,UseSupplied | Apply);
                 if (rc != 0) throw new Win32Exception(rc, "Controlla gli schermi dopo il ripristino fallito.");
