@@ -69,6 +69,8 @@ namespace Esilio {
         [DllImport("user32.dll")] static extern int GetDisplayConfigBufferSizes(uint flags, out uint paths, out uint modes);
         [DllImport("user32.dll")] static extern int QueryDisplayConfig(uint flags, ref uint n, [Out] Path[] paths,
             ref uint m, [Out] Mode[] modes, IntPtr topology);
+        [DllImport("user32.dll")] static extern int SetDisplayConfig(uint n, [In] Path[] paths,
+            uint m, [In] Mode[] modes, uint flags);
         [DllImport("user32.dll")] static extern int DisplayConfigGetDeviceInfo(ref SourceInfo info);
         [DllImport("user32.dll")] static extern int DisplayConfigGetDeviceInfo(ref TargetInfo info);
         [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern bool EnumDisplayDevices(
@@ -126,22 +128,44 @@ namespace Esilio {
             }
         }
 
-        public static Schermi[] Leggi() {
+        static (Path[], Mode[]) Configurazione() {
             // Connecting an HDMI adapter can change the topology between the two calls.
             for (int attempt=0; attempt<3; attempt++) {
                 int rc = GetDisplayConfigBufferSizes(ActivePaths, out uint n, out uint m);
                 if (rc != 0) throw new Win32Exception(rc);
-                if (n == 0) return Array.Empty<Schermi>();
+                if (n == 0) return (Array.Empty<Path>(), Array.Empty<Mode>());
                 var paths = new Path[n];
                 var config = new Mode[m];
                 rc = QueryDisplayConfig(ActivePaths, ref n, paths, ref m, config, IntPtr.Zero);
                 if (rc == BufferTooSmall) continue;
                 if (rc != 0) throw new Win32Exception(rc);
-                var active = paths.Take((int)n).ToArray();
-                return active.Select(p => new Schermi(p, config, m,
-                    active.Count(q => q.Source.Equals(p.Source)) > 1)).ToArray();
+                return (paths.Take((int)n).ToArray(), config.Take((int)m).ToArray());
             }
             throw new InvalidOperationException("Gli schermi stanno cambiando. Riprova tra qualche secondo.");
+        }
+
+        public static Schermi[] Leggi() {
+            var (active, config) = Configurazione();
+            return active.Select(p => new Schermi(p, config, (uint)config.Length,
+                active.Count(q => q.Source.Equals(p.Source)) > 1)).ToArray();
+        }
+
+        // SDC_VALIDATE is exclusive with SDC_APPLY. Never switch modes or save a profile.
+        // Keep desktop sizes and positions. For a requested rate let Windows find the signal timings.
+        public static int VerificaFrequenze(uint displayPortHz, uint hdmiHz) {
+            const uint UseSupplied = 0x20, Validate = 0x40;
+            var (paths, modes) = Configurazione();
+            if (paths.Length != 2 || paths.Count(p => p.Technology == 10) != 1 ||
+                paths.Count(p => p.Technology == 5) != 1 || paths[0].Source.Equals(paths[1].Source))
+                throw new InvalidOperationException("Servono due schermi estesi, DisplayPort e HDMI.");
+            for (int i = 0; i < paths.Length; ++i) {
+                uint hz = paths[i].Technology == 10 ? displayPortHz : hdmiHz;
+                if (hz == 0) continue;
+                paths[i].TargetMode = uint.MaxValue;
+                paths[i].Numerator = hz;
+                paths[i].Denominator = 1;
+            }
+            return SetDisplayConfig((uint)paths.Length, paths, (uint)modes.Length, modes, Validate | UseSupplied);
         }
     }
 }

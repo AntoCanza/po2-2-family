@@ -9,18 +9,33 @@ Le modalità progressive per il desktop sono espresse in Hz interi da Windows.
 In modalità clone le uscite condividono la stessa sorgente desktop.
 .PARAMETER Dati
 Mantiene gli elenchi delle frequenze come array numerici per elaborazioni e JSON.
+.PARAMETER VerificaHz
+Controlla se Windows accetta le coppie di frequenze a desktop invariati. Serve
+uno schermo DisplayPort e uno HDMI. Non applica né salva alcuna modalità.
 .EXAMPLE
 .\windows\Schermi.ps1 | Where-Object Connessione -eq 'HDMI'
 .EXAMPLE
 .\windows\Schermi.ps1 -Dati | ConvertTo-Json
 #>
 [CmdletBinding()]
-param([switch]$Dati)
+param([switch]$Dati, [switch]$VerificaHz)
 
 $ErrorActionPreference = 'Stop'
 if (-not $IsWindows) { throw 'Esegui questo comando sul PC Windows che ospita il gioco.' }
 if (-not ('Esilio.Schermi' -as [type])) {
     Add-Type -Path (Join-Path $PSScriptRoot 'Schermi.cs')
+}
+
+if ($VerificaHz) {
+    foreach($pair in @(@(0,0), @(60,60), @(120,60))) {
+        $rc=[Esilio.Schermi]::VerificaFrequenze($pair[0],$pair[1])
+        [pscustomobject]@{
+            Profilo=if ($pair[0]) {"DP $($pair[0]) Hz, HDMI $($pair[1]) Hz"} else {'Segnali attuali'}
+            Accettato=($rc -eq 0)
+            CodiceWindows=$rc
+        }
+    }
+    return
 }
 
 function Format-EsilioRates([uint32[]]$Rates) {

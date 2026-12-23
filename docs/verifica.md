@@ -69,3 +69,25 @@ Windows ha letto i due grilletti su assi separati. Ciascun asse è passato da 0 
 Con Esilio 0.2.0 e il gioco riavviato sullo [schermo HDMI senza bordi](tv.md), il primo tablet ha selezionato il druido. Il secondo è entrato in cooperativa e ha selezionato la Ranger. Sulla TCL erano visibili entrambi i personaggi e le barre dei comandi. I due giocatori hanno confermato di riuscire a giocare guardando il televisore senza abbassare lo sguardo sui tablet.
 
 Durante 90 secondi con i tablet scollegati dall’USB, Windows ha letto entrambi i controller, con **105 letture di uso simultaneo e zero interruzioni**. Un dispositivo ha registrato nove inizi di movimento, l’altro un inizio di movimento, quattro schivate e due pressioni di Vita. Nessuna pressione di Attacca in quella finestra. Le 105 letture possono comprendere più campioni dello stesso gesto. La prova non conteggia le intenzioni né gli eventuali tocchi sbagliati.
+
+## Latenza di L2
+
+Esilio 0.3.1 dà priorità alle pressioni, ai rilasci e all’inizio e fine di un movimento. Durante il movimento [ReportPacer](../android/src/it/po2family/pad/ReportPacer.java) conserva il campione più recente della levetta entro un intervallo di 24 ms. Lo stato invariato viene ripetuto ogni 500 ms. Le posizioni dei tasti sono quelle della 0.3.0.
+
+Misura esplorativa di sei pressioni valide per tablet e versione nella schermata **Tasti**. Sono riportati il tempo mediano e il massimo dall’avvio del gesto sintetico in Android al primo campione premuto in Windows.
+
+| Tablet | Esilio 0.3.0 | Esilio 0.3.1 | Margine stimato degli orologi nella 0.3.1 |
+| --- | ---: | ---: | ---: |
+| A11 | 52,9 / 96,6 ms | 50,0 / 58,5 ms | ±6,1 ms |
+| A7 Lite | 62,7 / 72,8 ms | 46,9 / 68,3 ms | ±5,1 ms |
+
+Il tempo comprende UI Automator, Esilio, Bluetooth e il campionamento WinMM. Sono esclusi il sensore tattile, Steam Input, il motore di gioco e la trasmissione. Pochi campioni non bastano a dimostrare un miglioramento dovuto solo alla versione. Il percorso video è misurato [separatamente](fluidita.md).
+
+Per ripetere la prova usa Android SDK, JDK e un tablet autorizzato via ADB a 1340 × 800. Apri **Tasti** o **Gioca**. Il primo comando verifica pagina e sincronizzazione senza pressioni. Il secondo preme davvero L2. Chiudi i giochi e lascia entrambi i controller a riposo.
+
+```powershell
+.\windows\ProvaL2.ps1 -Tablet $tablet -SoloVerifica
+.\windows\ProvaL2.ps1 -Tablet $tablet -Campioni 6
+```
+
+[ProvaL2](../windows/ProvaL2.ps1) compila una [sonda temporanea](../android/tests/EsilioLatency.java) separata dal controller, la invia al tablet e la rimuove al termine. La stima fra gli orologi usa il viaggio più breve di 14 scambi prima e dopo il blocco di pressioni. Il parametro facoltativo `-ProvaInGioco` consente la pressione con PoE 2 aperto e va usato in una zona sicura.

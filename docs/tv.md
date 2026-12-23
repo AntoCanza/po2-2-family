@@ -1,4 +1,6 @@
-# PoE 2 sulla TV del salotto
+# PoE 2 sulla TV con Moonlight e Sunshine
+
+Per la [prova di Steam Link, Esilio TV e le misure aggiornate](fluidita.md) usa la guida dedicata. I risultati 4K in questa pagina riguardano il profilo iniziale. Prima di fare altre prove su un PC che si riavvia da solo, leggi la [diagnostica](riavvii.md).
 
 I due tablet comandano il PC tramite Bluetooth. Steam Input traduce i due gamepad per il client di PoE 2. La Radeon invia lo schermo dedicato a Sunshine, che trasmette video e audio a Moonlight sulla TCL. I due personaggi condividono la stessa inquadratura.
 
@@ -78,6 +80,8 @@ Con conferma amministratore, il processo di supervisione crea due permessi per i
 
 [ChiudiTV](../windows/ChiudiTV.ps1) verifica percorso, versione e sessione utente del processo. Tornare alla home della TV lascia attivo Sunshine. Alla chiusura di Sunshine, ReteTV riabilita i blocchi e rimuove i permessi temporanei. Abbiamo verificato il ripristino in una sessione di prova. In caso di arresto improvviso del PC o del processo di supervisione, controlla il firewall prima di ripartire. Le due regole automatiche devono essere attive con azione Block, senza regole `Esilio-Prova-*` residue.
 
+Se il supervisore si è interrotto per mancanza di alimentazione o riavvio, a Sunshine spento esegui `.\windows\RipristinaReteTV.ps1 -WhatIf`. Se risultano regole residue, esegui [RipristinaReteTV](../windows/RipristinaReteTV.ps1) come amministratore senza `-WhatIf`. Controlla la coppia di blocchi attivi e l’assenza di permessi temporanei. Lo script riguarda esclusivamente la copia portatile prevista.
+
 ## Audio e statistiche
 
 Per giocare lasciamo **disattivate** le voci **Mostra le statistiche delle performance durante la trasmissione** e **Mostra un messaggio sulla latenza dopo la trasmissione**. Per una misura metti in pausa dal tablet, premi Indietro sulla TV, torna all’ingranaggio di Moonlight e attiva solo la prima voce in fondo alle impostazioni. Seleziona **Esilio → Esilio - PoE 2 → Riprendi sessione**. Al termine ripeti la sequenza togliendo la spunta. PoE 2 resta aperto sul PC.
@@ -106,7 +110,7 @@ Con ADB autorizzato sulla TCL e Moonlight in primo piano puoi verificare l’aud
 
 Il bitrate selezionato è quello del client. Per esempio, a 80 Mb/s Sunshine ha indicato circa 63 Mb/s per l’encoder. Negli ultimi 20 campioni gli FPS resi vanno da 59,26 a 60,40 e la latenza media di rete riportata da 5 a 16 ms. Subito dopo l’ingresso in zona un blocco precedente di otto campioni mostrava un picco di codifica di **422,2 ms** e una media di 67,6 ms. Possibili scatti anche senza scarti di rete. Una media su intervalli brevi può superare i 60 FPS richiesti.
 
-Abbiamo mantenuto il profilo 4K a 60 FPS. Le misure riguardano il flusso. Il gioco può applicare upscaling interno. Questi valori non misurano gli FPS distinti prodotti dal motore, la latenza completa dal dito allo schermo o la fluidità in uno scontro affollato. La rete può variare fra prove. Per il riscontro sui controller vedi la [prova a due](verifica.md#prova-dal-divano).
+Queste prime misure riguardano il flusso. Il gioco può applicare upscaling interno. Questi valori non misurano gli FPS distinti prodotti dal motore, la latenza completa dal dito allo schermo o la fluidità in uno scontro affollato. La rete può variare fra prove. Per il riscontro sui controller vedi la [prova a due](verifica.md#prova-dal-divano).
 
 ## Distinguere una pausa da uno scatto
 
@@ -121,7 +125,7 @@ Se compare il menu di pausa, controlla prima i tasti. Se audio o video si blocca
 
 [ConfrontaTV](../windows/ConfrontaTV.ps1) avvia le tre letture con ThreadJob. Le finestre temporali si sovrappongono ma possono avere estremi leggermente diversi.
 
-- [CadenzaPC](../windows/CadenzaPC.ps1) usa la CLI [PresentMon](https://github.com/GameTechDev/PresentMon/blob/main/README-ConsoleApplication.md) di Adrenalin con il solo processo di PoE 2 e metriche v1. Per un’altra installazione specifica `-PresentMon`. **Gioco** misura gli intervalli fra le chiamate Present, **Schermo PC** i cambi di fotogramma riportati da PresentMon. Le righe per modalità sono sottoinsiemi. Il numero di aggiornamenti del desktop può differire da quello del gioco.
+- [CadenzaPC](../windows/CadenzaPC.ps1) usa la CLI [PresentMon](https://github.com/GameTechDev/PresentMon/blob/main/README-ConsoleApplication.md) di Adrenalin con il solo processo di PoE 2 e metriche v1. Per un’altra installazione specifica `-PresentMon`. **Gioco** misura gli intervalli fra le chiamate Present. Per la lettura aggiuntiva **Schermo PC** richiama direttamente CadenzaPC con `-ConSchermo`. Nelle prove in modalità Composed Flip il tracciamento completo ha contato meno chiamate. Per le misure successive abbiamo usato il tracciamento minimo.
 - [CadenzaTV](../windows/CadenzaTV.ps1) misura gli intervalli di presentazione della superficie di Moonlight letti da SurfaceFlinger tramite ADB. Il contatore del decoder può essere vicino a 60 anche quando la visualizzazione è irregolare. Controlla la durata coperta e i segmenti persi. Il dato non include le elaborazioni successive del pannello.
 - **Audio** controlla l’avanzamento della traccia e la variazione del contatore Underruns di Android. Il valore non equivale al numero di interruzioni udibili.
 

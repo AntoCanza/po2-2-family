@@ -1,7 +1,7 @@
 #requires -Version 7.0
 <#
 .SYNOPSIS
-Confronta PoE 2, Moonlight e audio per lo stesso intervallo, a statistiche spente.
+Confronta PoE 2, il video sulla TV e l’audio per lo stesso intervallo, a statistiche spente.
 .DESCRIPTION
 Aprire la partita sulla TV. Sono necessari PresentMon con metriche v1, ADB
 autorizzato sulla TCL e il modulo ThreadJob di PowerShell 7. Le misurazioni
@@ -12,15 +12,16 @@ param(
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$Dispositivo,
     [ValidateRange(5,300)][int]$Secondi=30,
     [string]$Adb='adb.exe',
-    [string]$PresentMon="$env:ProgramFiles\AMD\CNext\CNext\PresentMon-x64.exe"
+    [string]$PresentMon="$env:ProgramFiles\AMD\CNext\CNext\PresentMon-x64.exe",
+    [switch]$SteamLink
 )
 $ErrorActionPreference='Stop'
 $Adb=(Get-Command $Adb -CommandType Application | Select-Object -First 1).Source
 $PresentMon=(Get-Command $PresentMon -CommandType Application | Select-Object -First 1).Source
 $inputs=[ordered]@{
     CadenzaPC=@{Secondi=$Secondi;PresentMon=$PresentMon}
-    CadenzaTV=@{Secondi=$Secondi;Dispositivo=$Dispositivo;Adb=$Adb}
-    VerificaAudioTV=@{Secondi=$Secondi;Dispositivo=$Dispositivo;Adb=$Adb}
+    CadenzaTV=@{Secondi=$Secondi;Dispositivo=$Dispositivo;Adb=$Adb;SteamLink=$SteamLink}
+    VerificaAudioTV=@{Secondi=$Secondi;Dispositivo=$Dispositivo;Adb=$Adb;SteamLink=$SteamLink}
 }
 $jobs=@()
 try {

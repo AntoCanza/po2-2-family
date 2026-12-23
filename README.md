@@ -4,13 +4,13 @@ Due tablet Android diventano due gamepad Bluetooth per **Path of Exile 2 in coop
 
 [![Schermata dell’app con la mira automatica attiva sul primo tablet](docs/combattimento.png)](docs/combattimento.png)
 
-In **Esilio 0.3.0**, apri [Tasti](docs/comandi.md#pagina-tasti) per trovare **L1, L2, R1, R2, A, B, X, Y**, la croce e le due levette con i relativi clic. Le posizioni sono pensate per usare da uno a tre dita. Per inserire un nome usa [Tasti → Scrivi](docs/comandi.md#scrivere-un-nome). Questa funzione sperimentale richiede il [ricevitore Bluetooth di Windows](windows/Leggimi.md#tastiera-del-tablet).
+In **Esilio 0.3.1**, apri [Tasti](docs/comandi.md#pagina-tasti) per trovare **L1, L2, R1, R2, A, B, X, Y**, la croce e le due levette con i relativi clic. Le posizioni sono pensate per usare da uno a tre dita. Per inserire un nome usa [Tasti → Scrivi](docs/comandi.md#scrivere-un-nome). Questa funzione sperimentale richiede il [ricevitore Bluetooth di Windows](windows/Leggimi.md#tastiera-del-tablet).
 
 ## Prima partita
 
 1. Installa lo stesso [APK di prova](https://github.com/AntoCanza/po2-2-family/releases) sui due tablet. Servono Android 12 o successivo, multitocco e supporto Bluetooth HID in modalità periferica. Il layout è progettato per gli schermi da 1340 × 800 dei Samsung Galaxy Tab A11 e A7 Lite.
 2. Segui la [configurazione per Windows](windows/Leggimi.md). Abbina un tablet alla volta al PC e conferma i codici sui due dispositivi se coincidono. In **Giocatore ⚙** seleziona il numero del giocatore. La configurazione USB può compilare il profilo e l’indirizzo del PC al primo avvio.
-3. Esegui la [prova a due](windows/Leggimi.md#verifica-in-due). Tieni Esilio in primo piano su entrambi i tablet. I comandi viaggiano via Bluetooth direttamente al PC. Segui la guida per [vedere la partita sulla TV](docs/tv.md) con Sunshine e Moonlight sul secondo schermo HDMI.
+3. Esegui la [prova a due](windows/Leggimi.md#verifica-in-due). Tieni Esilio in primo piano su entrambi i tablet. I comandi viaggiano via Bluetooth direttamente al PC. Sulla TV puoi usare [Steam Link con Esilio TV](docs/fluidita.md) o [Moonlight con Sunshine](docs/tv.md). Leggi anche le [verifiche in caso di riavvii](docs/riavvii.md).
 4. [Configura Steam Input](docs/comandi.md#riconoscimento-dei-controller) e avvia il gioco dalla libreria di Steam. Alla scelta dei personaggi, quando compare **P2 · Press A to Join**, tocca **Interagisci** sul secondo tablet. Scegliete due personaggi diversi della stessa lega e [assegnate le abilità](docs/comandi.md#comandi-di-combattimento).
 
 **Mira automatica** è attiva all’installazione. La levetta destra resta a riposo e PoE 2 decide il bersaglio secondo l’abilità. Per orientare i colpi vai in **Giocatore ⚙**, togli la spunta a **Mira automatica** e premi **Salva**. Compare una [zona di mira separata](docs/mira-manuale.png). Ciascuno può scegliere in autonomia.
@@ -31,7 +31,7 @@ Il numero in **Giocatore ⚙** è un’etichetta locale. L’ordine nel gioco pu
 | --- | --- |
 | [Android](android/src/it/po2family/pad) | Schermate, tasti, puntamento, riconnessione e rapporti HID |
 | [Windows](windows) | Installazione, diagnostica, [ricevitore di testo](windows/Scrivi.ps1) e [prova di indipendenza](windows/VerificaDue.ps1) |
-| [TV](docs/tv.md) | Schermo 16:9, sessione locale e misure sulla TV. Sono disponibili anche le [prove di codifica sul PC](docs/video.md). |
+| [Esilio TV](tv) | App per Android TV 14 o successivo, gestione dell’ascolto Wi-Fi Direct, [misure audio e video](docs/fluidita.md) e [prove di codifica sul PC](docs/video.md) |
 | [Test](android/tests) | Multitocco, codifica del rapporto e gesti di verifica sui tablet |
 | [Grafica](design) | Bozze storiche, disegni modificabili e [illustrazioni](design/illustrazioni.md) |
 
@@ -40,8 +40,11 @@ Su Windows usa PowerShell 7, JDK 17 o successivo e Android SDK. Imposta `JAVA_HO
 ```powershell
 .\android\build.ps1 -TestsOnly
 .\android\build.ps1
+.\tv\build.ps1
 ```
 
 La prima riga esegue i test del tocco e della scrittura con il solo JDK. La seconda esegue anche quelli del protocollo HID, crea e verifica `android/out/Esilio.apk`. La chiave di firma viene generata nella cartella personale `.android`. Conserva la stessa chiave per gli aggiornamenti. Il comando facoltativo `node tools/render.cjs` rigenera lo sfondo da [SVG](design/tattile.svg) con Playwright Core e Chromium. Lo sfondo è già incluso nel progetto.
+
+Il terzo comando crea `tv/out/EsilioTV.apk` con la stessa chiave. Dalla [pagina dei rilasci](https://github.com/AntoCanza/po2-2-family/releases) scarica **Esilio.apk** per entrambi i tablet e **EsilioTV.apk** solo per il televisore.
 
 Progetto amatoriale indipendente. Path of Exile 2 appartiene a Grinding Gear Games. Le illustrazioni sono originali.

@@ -1,7 +1,7 @@
 #requires -Version 7.0
 <#
 .SYNOPSIS
-Controlla se il mixer Android sta consumando i campioni di Moonlight.
+Controlla il mixer di Moonlight o la traccia AAudio di Steam Link.
 .DESCRIPTION
 Lettura ADB per Google TV con il formato AudioFlinger della TCL provata.
 Non registra audio, non cambia il volume e non richiede le statistiche video.
@@ -11,10 +11,37 @@ La progressione del contatore non garantisce che l'audio sia udibile.
 param(
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$Dispositivo,
     [string]$Adb='adb.exe',
-    [ValidateRange(1,300)][int]$Secondi=2
+    [ValidateRange(1,300)][int]$Secondi=2,
+    [switch]$SteamLink
 )
 $ErrorActionPreference='Stop'
 $Adb=(Get-Command $Adb -CommandType Application | Select-Object -First 1).Source
+function Read-EsilioAudioValve {
+    $pkg=(& $Adb -s $Dispositivo shell cmd package list packages -U com.valvesoftware.steamlink) -join ''
+    if ($LASTEXITCODE -or $pkg -notmatch '^package:com\.valvesoftware\.steamlink uid:(\d+)$') {throw 'Verifica Steam Link sulla TV.'}
+    $uidAudio=$Matches[1]
+    $lines=@(& $Adb -s $Dispositivo shell dumpsys media.aaudio |
+        Where-Object {$_ -match "^\s*0x\w+\s+$uidAudio\s+\d+\s+yes\s+"})
+    if($LASTEXITCODE -or $lines.Count -ne 1){throw 'Serve una sola traccia attiva di Steam Link in modalità audio a bassa latenza.'}
+    $col=$lines[0].Trim() -split '\s+'
+    if($col.Count -lt 16 -or ($col[-5..-1] -join ' ') -notmatch '^\d+ \d+ \d+ -?\d+ \d+$'){
+        throw 'Formato AAudio inatteso.'
+    }
+    [pscustomobject]@{Id=$col[0];Hz=[int]$col[-5];Contatore=[long]$col[-3];XRuns=[long]$col[-1]}
+}
+if($SteamLink){
+    $prima=Read-EsilioAudioValve
+    Start-Sleep -Seconds $Secondi
+    $dopo=Read-EsilioAudioValve
+    if ($prima.Id -ne $dopo.Id -or $prima.XRuns -gt $dopo.XRuns){throw 'Traccia cambiata durante la verifica. Riprova.'}
+    [pscustomobject]@{
+        FrequenzaHz=$dopo.Hz
+        Attiva=$true
+        ContatoreInMovimento=($dopo.Contatore -ne $prima.Contatore)
+        AumentoXRuns=$dopo.XRuns - $prima.XRuns
+    }
+    return
+}
 function Read-EsilioTraccia {
     $client=(& $Adb -s $Dispositivo shell pidof com.limelight) -join ''
     if ($LASTEXITCODE -or $client -notmatch '^\d+$') {throw 'Apri Moonlight sulla TV autorizzata.'}
