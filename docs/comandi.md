@@ -1,6 +1,6 @@
 # Giocare guardando la TV
 
-La revisione 02 propone un profilo per due giocatori, ciascuno con il tablet in orizzontale sulle gambe. L’obiettivo è trovare movimento, attacco, schivata e fiasche senza abbassare lo sguardo. Le assegnazioni e la prova seguente sono da verificare in gioco.
+Appoggia il tablet in orizzontale. Con l’indice sinistro trascina in **Muovi** partendo da un punto comodo. Con il destro premi **Attacca**. Appoggia i pollici sul bordo inferiore per raggiungere **Vita** a sinistra e **Schiva** a destra. Lascia libero il centro per **Interagisci**. Esilio riconosce le dita separatamente, anche se durante il gesto escono dal tasto iniziale.
 
 ## Preparare la cooperativa sul PC
 
@@ -8,14 +8,16 @@ La revisione 02 propone un profilo per due giocatori, ciascuno con il tablet in 
 2. Avvia Path of Exile 2. Alla selezione del personaggio, usa la schermata di navigazione per far entrare il secondo giocatore. Scegliete due personaggi della stessa lega. Potete crearli entrambi [sullo stesso account](https://www.pathofexile.com/forum/view-thread/3587981).
 3. Aprite le assegnazioni delle abilità per ciascun personaggio. Fate corrispondere le azioni ai tasti della tabella, poi provate le due barre separatamente.
 
+## Riconoscimento dei controller
+
 Se Windows vede entrambi i gamepad ma il gioco li ignora, provate **Steam Input**. Per il client autonomo, [aggiungetelo alla libreria come gioco non di Steam](https://help.steampowered.com/it/faqs/view/4B8B-9697-2338-40EC). Abilitate Steam Input per il gioco, controllate i due profili e avviatelo dalla libreria. Valve supporta i [gamepad DirectInput](https://partner.steamgames.com/doc/features/steam_controller/device?language=english) e può [emulare un controller Xbox su Windows](https://partner.steamgames.com/doc/features/steam_controller/steam_input_gamepad_emulation_bestpractices?language=english). La compatibilità con entrambi i tablet va verificata. Questa prova non richiede un driver virtuale di terze parti.
 
-## Comandi proposti
+## Comandi di combattimento
 
-| Sul tablet | Segnale Xbox | Gesto |
+| Sul tablet | Etichetta del gamepad | Gesto |
 | --- | --- | --- |
 | Muovi | Levetta sinistra | Mantieni il dito in appoggio e cambia direzione. |
-| Attacco | RB e levetta destra | Premi per attaccare. Trascina senza sollevare il dito per orientare il colpo. |
+| Attacco | RB | Premi per attaccare. La mira resta affidata al gioco anche se il dito scivola. |
 | Schiva | B | Tocca per rotolare. Tieni premuto per scattare dopo la rotolata. |
 | Vita · Mana | Croce sinistra · destra | Usa la fiasca corrispondente anche mentre ti muovi. |
 | Interagisci | A | Raccogli, parla o conferma. |
@@ -23,13 +25,17 @@ Se Windows vede entrambi i gamepad ma il gioco li ignora, provate **Steam Input*
 | Barra II | LT | Tieni premuto mentre usi un’abilità della seconda barra. |
 | Zaino · Menu | View · Start | Apri l’inventario o il menu di pausa. |
 
-La schermata di navigazione separata offre tutti i pulsanti del gamepad per i menu e le altre assegnazioni.
+Con **Tasti** accedi alle due levette, alla croce direzionale, ai due grilletti, ai pulsanti dorsali e a tutti i tasti frontali. Tocca **Gioca** per tornare alla schermata principale. **Giocatore ⚙** apre le impostazioni del singolo tablet. Qui puoi cambiare la corsa delle levette, attivare i suoni brevi al tocco e rinominare i tre tasti RB, X e Y. Il cambio di nome è locale. Assegna le abilità nel gioco.
 
-## Come orientare il colpo
+## Scegliere la mira
 
-Premendo **Attacco** senza trascinare lasci la scelta iniziale del bersaglio al gioco. La [levetta destra corregge la mira](https://www.pathofexile.com/forum/view-thread/3526594) indipendentemente dal movimento. Prova a camminare all’indietro mentre punti davanti a te.
+Con **Mira automatica** attiva, il valore iniziale, in combattimento il tablet tiene a riposo la [levetta destra](https://www.pathofexile.com/forum/view-thread/3526594). Anche durante uno spostamento o premendo più abilità insieme la direzione è affidata al gioco. La pressione dell’attacco è immediata.
 
-Controlla le [preferenze di mira di ogni abilità](https://www.pathofexile.com/forum/view-thread/3740562). Alcune fissano la direzione [all’inizio del colpo](https://www.pathofexile.com/forum/view-thread/3826682), quindi trascinare dopo la pressione può essere troppo tardi. [Lo scatto interrompe l’aggancio](https://www.pathofexile.com/forum/view-thread/3840893).
+Controlla le [preferenze di mira di ogni abilità](https://www.pathofexile.com/forum/view-thread/3740562) nel menu di assegnazione. Scegli il puntamento automatico dove disponibile. L’effetto di alcune abilità è legato alla posizione o all’orientamento del personaggio. [Lo scatto interrompe l’aggancio](https://www.pathofexile.com/forum/view-thread/3840893). La levetta destra è accessibile nella pagina **Tasti** per i menu radiali.
+
+Per la **mira manuale**, apri **Giocatore ⚙**, disattiva **Mira automatica** e premi **Salva**. Trascina nella zona **Mira** e usa un altro dito sul pulsante **Attacca** subito sotto. Il secondo giocatore può continuare a usare la mira automatica. Riattiva la spunta per tornare al pulsante grande.
+
+[![Mira manuale sul tablet del primo giocatore](mira-manuale.png)](mira-manuale.png)
 
 ## Prova a due senza guardare il tablet
 

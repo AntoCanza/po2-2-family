@@ -1,0 +1,165 @@
+package it.po2family.pad;
+
+import static it.po2family.pad.TouchState.*;
+
+/** Run with a plain JVM. No Android classes or enabled assertions required. */
+public final class TouchStateTest {
+    public static void main(String[] args) {
+        moveAttackAndHeal();
+        capturedTouches();
+        missingPointerUp();
+        navigationAndTriggers();
+        independentReleases();
+        diagonalAndCancel();
+        invalidPointer();
+        combatNeverAims();
+        System.out.println("TouchStateTest passed");
+    }
+
+    private static void moveAttackAndHeal() {
+        TouchState pad = new TouchState();
+        neutral(pad, "initial");
+        pad.down(5, MOVE, 200, 300);
+        pad.move(5, 194, 306);
+        neutral(pad, "movement dead zone");
+        pad.move(5, 122, 300);
+        pad.down(2, ATTACK, 710, 280);
+        check(pad.buttons == 32 && pad.held(ATTACK), "attack fires on contact");
+        pad.move(2, 710, 256);
+        check(pad.rx == 0 && pad.ry == 0, "minor drift leaves automatic aim alone");
+        pad.move(2, 710, 202);
+        pad.down(17, LIFE, 230, 120);
+        check(pad.lx == -127 && pad.ly == 0, "movement while aiming");
+        check(pad.rx == 0 && pad.ry == 0, "automatic aiming during long attack drag");
+        check(pad.hat == 6 && pad.buttons == 32, "heal while attacking");
+        pad.up(2);
+        check(pad.buttons == 0 && pad.rx == 0 && pad.ry == 0, "release attack and aim");
+        check(pad.lx == -127 && pad.hat == 6, "other fingers survive attack release");
+        pad.up(17);
+        check(pad.hat == 8 && pad.lx == -127, "release flask while moving");
+        pad.up(5);
+        neutral(pad, "combat release");
+    }
+
+    private static void missingPointerUp() {
+        TouchState pad = new TouchState();
+        pad.down(0,MOVE,440,280);
+        pad.move(0,540,280);
+        pad.down(1,ATTACK,882,498);
+        pad.down(31,LIFE,270,684);
+        check(!pad.retainPointers(3 | (1<<31)), "preserve valid stream");
+        check(pad.retainPointers(1 | (1<<31)), "recover a missing pointer up");
+        check(pad.buttons==0 && pad.lx==127 && pad.hat==6, "clear only missing attack");
+        pad.up(31);
+        check(!pad.retainPointers(1), "regular release remains valid");
+        pad.reset();
+        neutral(pad,"last up clears orphaned inputs");
+    }
+
+    private static void capturedTouches() {
+        TouchState pad = new TouchState();
+        pad.down(0, DODGE, 300, 400);
+        pad.down(31, MANA, 100, 100);
+        pad.move(0, 100, 100);
+        pad.move(31, 300, 400);
+        check(pad.buttons == 2 && pad.hat == 2, "crossing fingers retain their keys");
+        pad.up(31);
+        check(pad.held(DODGE) && !pad.held(MANA), "release follows pointer ID");
+        check(pad.buttons == 2 && pad.hat == 8, "dodge stays held for sprint");
+        pad.up(0);
+        neutral(pad, "crossed fingers released");
+    }
+
+    private static void navigationAndTriggers() {
+        TouchState pad = new TouchState();
+        pad.down(7, ALT, 20, 10);
+        pad.down(8, RT, 800, 10);
+        pad.down(9, AIM, 620, 310);
+        pad.move(9, 730, 310);
+        check(pad.lt == 255 && pad.rt == 255, "second bar and right trigger together");
+        check(pad.rx == 127 && pad.ry == 0 && pad.buttons == 0, "aim without attack");
+        pad.up(7);
+        check(pad.lt == 0 && pad.rt == 255 && pad.rx == 127, "independent trigger release");
+        pad.up(9);
+        check(pad.rx == 0 && pad.ry == 0 && pad.rt == 255, "aim release");
+        pad.up(8);
+        neutral(pad, "navigation release");
+    }
+
+    private static void independentReleases() {
+        TouchState pad = new TouchState();
+        int[] keys = {INTERACT, BOLT, FROST, BACK, MENU};
+        int[] masks = {1, 4, 8, 64, 128};
+        int expected = 0;
+        for (int i = 0; i < keys.length; i++) {
+            pad.down(i, keys[i], 100 * i, 50);
+            expected |= masks[i];
+            check(pad.buttons == expected, "button mask on press " + i);
+        }
+        for (int i : new int[]{3, 0, 4, 2, 1}) {
+            pad.up(i);
+            expected &= ~masks[i];
+            check(!pad.held(keys[i]) && pad.buttons == expected, "button mask on release " + i);
+        }
+        neutral(pad, "five fingers released");
+    }
+
+    private static void diagonalAndCancel() {
+        TouchState pad = new TouchState();
+        pad.down(1, MOVE, 50, 50);
+        pad.move(1, 250, 250);
+        pad.down(3, ATTACK, 500, 300);
+        pad.move(3, 300, 500);
+        check(diagonal(pad.lx, pad.ly), "left stick clamps to a circle, positive Y down");
+        check(pad.rx == 0 && pad.ry == 0, "attack never overrides game targeting");
+        pad.down(4, ALT, 100, 200);
+        pad.down(5, MANA, 180, 90);
+        pad.reset();
+        neutral(pad, "cancel while moving, attacking and holding flask and modifier");
+        for (int key : new int[]{MOVE, ATTACK, ALT, MANA}) {
+            check(!pad.held(key), "cancel releases key " + key);
+        }
+        pad.move(3, 500, 20);
+        pad.up(1);
+        neutral(pad, "late events after cancel");
+    }
+
+    private static boolean diagonal(int x, int y) {
+        return x > 0 && y > 0 && Math.abs(x - y) <= 1 && Math.abs(Math.hypot(x, y) - 127) <= 2;
+    }
+
+    private static void combatNeverAims() {
+        TouchState pad = new TouchState();
+        int[] keys={ATTACK, BOLT, FROST, MOVE, DODGE, ALT, INTERACT, LIFE, MANA};
+        for(int p=0; p<keys.length;p++) {
+            pad.down(p,keys[p],455,290);
+            for (int step=0;step<500;step++) {
+                pad.move(p,(step*17)%1340,(step*39)%800);
+                check(pad.rx==0 && pad.ry==0,"neutral right stick in combat");
+            }
+        }
+        pad.reset();
+        neutral(pad,"combat stress");
+    }
+
+    private static void invalidPointer() {
+        TouchState pad = new TouchState();
+        pad.down(0, INTERACT, 40, 90);
+        pad.down(32, ATTACK, 200, 200);
+        pad.move(32, 500, 200);
+        check(pad.buttons == 1 && pad.rx == 0 && !pad.held(ATTACK), "ignore pointer 32");
+        pad.up(32);
+        check(pad.held(INTERACT) && pad.buttons == 1, "invalid ID cannot release pointer zero");
+        pad.up(0);
+        neutral(pad, "invalid pointer");
+    }
+
+    private static void neutral(TouchState pad, String context) {
+        check(pad.buttons == 0 && pad.hat == 8 && pad.lt == 0 && pad.rt == 0
+                && pad.lx == 0 && pad.ly == 0 && pad.rx == 0 && pad.ry == 0, context);
+    }
+
+    private static void check(boolean condition, String message) {
+        if (!condition) throw new AssertionError(message);
+    }
+}

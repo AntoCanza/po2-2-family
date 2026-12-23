@@ -1,0 +1,65 @@
+# Esilio sul PC
+
+Apri **PowerShell 7** nella cartella principale del progetto. Accendi il Bluetooth sul PC e sui tablet. Per leggere l’indirizzo della prima radio Bluetooth classica del PC e vedere i controller già disponibili, esegui
+
+```powershell
+.\windows\Computer.ps1
+```
+
+Il controllo termina subito e non scrive file. Tieni per te i seriali USB e gli indirizzi Bluetooth.
+
+## Prima configurazione
+
+1. Scarica `Esilio.apk` dalla [pagina delle versioni](https://github.com/AntoCanza/po2-2-family/releases) e posizionalo in `android/out/` oppure crealo con [build.ps1](../android/build.ps1). Servono Android 12 o successivo e un tablet che supporti il profilo Bluetooth HID in modalità periferica.
+2. Collega i tablet via USB e autorizza il debug USB solo sul tuo PC. Esegui `adb devices -l`. Per ciascun tablet cerca la riga in stato `device` e copia il seriale della prima colonna. Se hai dubbi, collega un tablet alla volta.
+3. Sostituisci i segnaposto nel comando seguente. Per configurare un solo tablet puoi omettere l’altro parametro.
+
+```powershell
+.\windows\Computer.ps1 -Installa -Tablet1 'SERIALE_USB_1' -Tablet2 'SERIALE_USB_2'
+```
+
+Il comando verifica entrambi i destinatari, installa o aggiorna Esilio tramite `adb install -g -r` e avvia l’app con il numero del giocatore e l’indirizzo del PC. L’APK di questo progetto richiede soltanto il permesso di connettersi ai dispositivi Bluetooth. Con `-Avvia` al posto di `-Installa` usi la versione già presente e concedi il permesso sul tablet, se richiesto.
+
+ADB viene cercato nel `PATH`, in `ANDROID_HOME` e in `ANDROID_SDK_ROOT`. Puoi anche specificare i percorsi con `-Adb` e `-Apk`. Con `-WhatIf` verifichi i destinatari prima di procedere.
+
+Apri **Impostazioni → Bluetooth e dispositivi** su Windows. Avvia il collegamento in Esilio prima sul tablet 1 e poi sul 2. Per ciascuno, confronta i codici e conferma l’abbinamento su entrambi gli schermi. Ad associazione completata puoi scollegare i cavi e disattivare il debug USB.
+
+## Verifica in due
+
+```powershell
+.\windows\Computer.ps1 -Diagnosi 15
+```
+
+Per 15 secondi muovete entrambi le levette, premete i pulsanti e provate la croce. Per riconoscere i due tablet, usate pulsanti diversi. Il numero WinMM segue l’ordine scelto da Windows e può differire dal profilo di Esilio.
+
+- **Controller leggibili insieme** indica il massimo rilevato nello stesso giro di lettura, inclusi eventuali altri gamepad. Due righe con assi variabili e pulsanti distinti mostrano che gli ingressi arrivano separati.
+- **Assi** mostra minimo e massimo osservati. Un solo valore indica che l’asse è rimasto fermo. **Pulsanti** e **Croce** riepilogano i numeri e le direzioni rilevati.
+- **Interruzioni** conta i passaggi da letture valide a letture fallite. La prova non misura la latenza del gioco o la perdita di pacchetti.
+
+Controllate infine che i due giocatori possano selezionare personaggi distinti in Path of Exile 2. La lettura in Windows da sola non garantisce il riconoscimento nel gioco.
+
+## Prova automatica di indipendenza
+
+La prova per sviluppatori richiede i due tablet USB da 1340 × 800, entrambi collegati via Bluetooth, PowerShell 7, JDK e Android SDK come per la [compilazione](../README.md#sviluppo). Chiudi il gioco e gli altri programmi che potrebbero reagire ai gamepad. Lascia entrambi i tablet su **Gioca**, con la mira automatica attiva, senza toccarli fino al termine.
+
+```powershell
+.\windows\VerificaDue.ps1 -Tablet1 'SERIALE_USB_1' -Tablet2 'SERIALE_USB_2'
+```
+
+Lo script usa UI Automator per inviare i gesti sugli schermi Android. Le risposte viaggiano dai due gamepad al PC via Bluetooth. Lo script individua il primo tablet muovendone la levetta verso destra. Poi verifica entrambi gli ingressi WinMM durante ogni pressione e dopo il rilascio, prima separatamente e poi insieme. Il test copre anche la croce in diagonale, il rilascio sfalsato, due dita per tablet e la mira manuale indipendente.
+
+Usa `-Prova Rapido` per quattro controlli iniziali. Sono disponibili anche `Gioca`, `Tasti` e `Mira`. Alla fine della prova completa i tablet tornano al combattimento con mira automatica. Il file di test è temporaneo e viene rimosso da ciascun tablet. Il test non fa parte dell’APK. In caso di interruzione verifica pagina e mira prima di ripetere.
+
+Sui due dispositivi di riferimento gli assi WinMM sono X/Y per il movimento, V/U per la mira e Z/R per LT/RT. La diagnostica riconosce le direzioni oltre la metà della corsa. Due segnali corretti in Windows non misurano il ritardo sul televisore né provano l’assegnazione ai personaggi nel gioco.
+
+## Tablet associato ma assente da WinMM
+
+Con Esilio aperto, verifica l’indirizzo **Bluetooth del tablet** nelle sue informazioni di sistema. Se il profilo HID manca, puoi richiederne l’attivazione per quella specifica associazione. Sostituisci il segnaposto con le sei coppie esadecimali separate da due punti.
+
+```powershell
+.\windows\Computer.ps1 -AbilitaHid -BluetoothTablet 'INDIRIZZO_BLUETOOTH_DEL_TABLET'
+```
+
+Windows deve già aver memorizzato e autenticato il tablet. Il comando lascia invariato il servizio se è già attivo. Riconnetti il tablet e ripeti la diagnosi.
+
+Riferimenti tecnici · [Android Debug Bridge](https://developer.android.com/tools/adb) · [Servizio Bluetooth HID](https://learn.microsoft.com/en-us/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothsetservicestate) · [Lettura WinMM](https://learn.microsoft.com/en-us/windows/win32/api/joystickapi/nf-joystickapi-joygetposex)
