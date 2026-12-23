@@ -25,6 +25,8 @@ I tablet comunicano con il PC tramite Bluetooth. Steam Input traduce i comandi d
 .\windows\GraficaTV.ps1 -Applica -Fps 60
 ```
 
+**Se PoE 2 resta sul monitor principale** seleziona la finestra del gioco e premi **Win + Maiusc + Freccia destra** con il monitor HDMI disposto a destra. È la [scorciatoia di Windows per spostare la finestra attiva](https://support.microsoft.com/it-it/accessibility/windows/keyboard-shortcuts-in-windows). Controlla che la TV mostri l’intero menu con entrambi i bordi. In questa prova il gioco ha riconosciuto l’emulatore, poi ha adottato le dimensioni dell’LG. Anche riselezionando l’uscita HDMI nel menu, la finestra restava sull’LG. Dopo lo spostamento, la finestra occupava esattamente il desktop secondario a 1920 × 1080 e il registro DirectX 12 riportava `ResizeBuffers(1920, 1080)`. Il menu grafico già aperto riportava ancora la risoluzione precedente. Chiudendo le opzioni sono sparite le statistiche a video.
+
 Per terminare chiudi PoE 2 e usa **Win + K → Disconnetti**. Verifica gli schermi con `Schermi.ps1`. Per recuperare i valori video di prima della proiezione usa `SchermoGioco.ps1 -Miracast -Ripristina` a gioco chiuso. L’eventuale backup HDMI precedente resta separato. Per le quattro voci grafiche usa `GraficaTV.ps1 -Ripristina` se hai applicato quel profilo. Se il PC si riavvia improvvisamente, interrompi la prova e [controlla i registri](riavvii.md).
 
 ## Riscontri sulla TCL C8L
@@ -47,6 +49,17 @@ Durante il primo cambio di modalità la sessione si è chiusa dopo il ripristino
 Il riferimento usa un timer Windows e ridisegna una regione dello schermo. La cadenza può variare anche alla sorgente. In ciascun controllo audio di tre secondi il contatore avanzava senza aumento degli underrun. Dal divano il suono è risultato sincronizzato con il punto nella prima prova. Queste letture non misurano il ritardo fra tocco e immagine.
 
 ## Misura in gioco
+
+Le due misure seguenti iniziano dopo la verifica della finestra sul monitor 2, con il gioco limitato a 60 FPS e il ricevitore integrato della TCL. Abbiamo escluso la prova iniziale in cui il gioco era ancora sull’LG. La TCL era proprietaria del gruppo Wi-Fi Direct a 2417 MHz, nella banda a 2,4 GHz.
+
+| Scena, circa 45 s | FPS PC | Intervallo massimo PC | FPS superficie TV | Intervallo massimo TV | Intervalli TV oltre 45 ms | Aumento underrun audio |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Scelta personaggi | 60,00 | 18,24 ms | 38,29 | 250,01 ms | 225 | 0 |
+| The Riverbank, un personaggio | 60,00 | 30,35 ms | 34,91 | 166,69 ms | 278 | 0 |
+
+Durante la seconda misura, nessuno dei 15 resoconti RTP del ricevitore ha indicato pacchetti persi. Il contatore di invio dell’interfaccia Wi-Fi Direct è avanzato in media di 2,78 Mb/s. I 45 campioni della Radeon hanno dato una potenza media della scheda di 124 W, con un massimo di 130 W e un picco di 68 °C sul sensore hotspot. Le letture sono distanziate di un secondo. Il consumo dell’intero PC e gli eventuali picchi più brevi restano sconosciuti.
+
+Il gioco ha prodotto fotogrammi regolari sul PC. Le pause più lunghe sono comparse sul percorso verso la TV. Per distinguere acquisizione, codifica, trasmissione e decodifica servono ulteriori misure. **Dal divano il gioco è risultato giocabile e l’audio continuo.** In 55 secondi di osservazione WinMM ha letto entrambi i controller senza interruzioni, con movimenti e attacchi da uno solo. La prova in cooperativa con questa modalità resta da ripetere.
 
 Per la sola diagnostica serve una TV autorizzata in ADB. Imposta `$dispositivo` sul dispositivo TV corrente. Usa `-Adb` per specificare il percorso di ADB se necessario. Puoi tenere le statistiche a video disattivate.
 
