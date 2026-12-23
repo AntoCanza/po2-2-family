@@ -38,6 +38,23 @@ Per 15 secondi muovete entrambi le levette, premete i pulsanti e provate la croc
 
 Controllate infine che i due giocatori possano selezionare personaggi distinti in Path of Exile 2. Sul PC provato, per passare dai due ingressi WinMM ai due controller nel gioco è stato necessario [configurare Steam Input e avviare il client da Steam](../docs/comandi.md#riconoscimento-dei-controller).
 
+## Prova dal divano
+
+Per tenere gli occhi sul televisore durante la [prova con le mani](../docs/comandi.md#prova-a-due-senza-guardare-il-tablet), avviate questo comando sul PC. Basta il Bluetooth. Potete anche eseguirlo con il gioco chiuso.
+
+```powershell
+.\windows\Computer.ps1 -ProvaDivano 60
+```
+
+Iniziate con i due tablet a riposo nella schermata di combattimento. Per 60 secondi usate i tasti guardando la TV. Per distinguere i due utenti, il primo può iniziare con due attacchi, il secondo con due schivate. Al termine confrontate il riepilogo con ciò che avete cercato di fare.
+
+- Lo script legge soltanto lo stato dei gamepad e non invia comandi. Conta ogni nuova pressione una volta. Ignora i tasti già premuti all’avvio e subito dopo una riconnessione.
+- **In movimento** conta le pressioni iniziate con la levetta sinistra inclinata oltre un quarto della corsa. **Muovi** e **Mira** contano i passaggi oltre quella soglia. Un cambio di direzione che attraversa il centro può contare come un nuovo movimento.
+- **Letture con almeno due controller in uso** indica quanti giri di lettura hanno rilevato comandi contemporanei. Sono inclusi eventuali altri gamepad. I numeri WinMM possono differire dai numeri P1 e P2.
+- I nomi si riferiscono alla pagina di combattimento. Per esempio, una freccia sinistra nei menu verrà contata come **Vita**. Una pressione molto rapida fra due letture può sfuggire. Il conteggio non rileva gli sguardi o l’effetto dell’abilità nel gioco.
+
+Puoi cambiare la durata da 1 a 300 secondi. Il comando `./windows/tests/Conteggio.ps1` verifica il conteggio con dati sintetici senza richiedere tablet.
+
 ## Prova automatica di indipendenza
 
 La prova per sviluppatori richiede i due tablet USB da 1340 × 800, entrambi collegati via Bluetooth, PowerShell 7, JDK e Android SDK come per la [compilazione](../README.md#sviluppo). Chiudi il gioco e gli altri programmi che potrebbero reagire ai gamepad. Lascia entrambi i tablet su **Gioca**, con la mira automatica attiva, senza toccarli fino al termine.

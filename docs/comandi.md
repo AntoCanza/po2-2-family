@@ -61,6 +61,6 @@ Per la **mira manuale**, apri **Giocatore ⚙**, disattiva **Mira automatica** e
 
 ## Prova a due senza guardare il tablet
 
-In una zona sicura, trovate la posizione delle mani. Guardando la TV, continuate a muovervi ed eseguite cinque volte **Attacco → Schiva → Vita → Mana**. Partite insieme, poi procedete a ritmi diversi per distinguere i due personaggi. Se vita o mana sono al massimo, la mancanza di un effetto visibile non basta a dimostrare un tocco mancato.
+In una zona sicura, trovate la posizione delle mani. Potete avviare il [conteggio delle pressioni](../windows/Leggimi.md#prova-dal-divano) sul PC. Guardando la TV, continuate a muovervi ed eseguite cinque volte **Attacca → Schiva → Vita → Mana**. Partite insieme, poi procedete a ritmi diversi per distinguere i due personaggi. Se vita o mana sono al massimo, la mancanza di un effetto visibile non basta a dimostrare un tocco mancato.
 
 Per ciascun giocatore annotate gli sguardi al tablet, i tocchi errati o mancati su 20 e le interruzioni involontarie del movimento. Segnate a parte ogni comando ricevuto dal personaggio sbagliato. L’obiettivo per entrambi è zero sguardi, zero errori e movimento continuo. Se un errore si ripete, annotate il tasto e il dito usato.

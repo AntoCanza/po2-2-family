@@ -3,12 +3,15 @@
 .SYNOPSIS
 Mostra l'indirizzo Bluetooth del PC e verifica i controller di Esilio.
 .DESCRIPTION
-Senza opzioni legge solo lo stato locale. Per la configurazione USB indica
+Senza opzioni legge solo lo stato locale. Con -ProvaDivano 60 conta per un minuto
+i comandi del profilo Gioca senza inviare input. Per la configurazione USB indica
 il seriale ADB in -Tablet1 o -Tablet2. Esempi e dettagli in Leggimi.md.
 #>
 [CmdletBinding(DefaultParameterSetName='Stato', SupportsShouldProcess)]
 param(
     [ValidateRange(0,120)][int]$Diagnosi = 0,
+    [Parameter(Mandatory, ParameterSetName='Divano')]
+    [ValidateRange(1,300)][int]$ProvaDivano,
     [Parameter(Mandatory, ParameterSetName='Installa')][switch]$Installa,
     [Parameter(Mandatory, ParameterSetName='Avvia')][switch]$Avvia,
     [Parameter(ParameterSetName='Installa')][Parameter(ParameterSetName='Avvia')]
@@ -128,6 +131,7 @@ namespace Esilio {
         [DllImport("winmm.dll")] static extern uint joyGetPosEx(uint id, [In, Out] uint[] report);
         // JOYINFOEX contiene 13 DWORD. Indici 2..7 = X, Y, Z, R, U, V.
         readonly uint[] data = new uint[13];
+        public uint[] Current => Present ? data : null;
         public readonly uint[] Min = new uint[6], Max = new uint[6];
         public readonly uint Slot;
         public uint Buttons, Directions;
@@ -177,8 +181,15 @@ function Invoke-EsilioAdb([string]$Serial, [int]$Seat, [string[]]$Arguments) {
     return ($output -join [Environment]::NewLine).Trim()
 }
 
-$pc = [Esilio.Computer]::Address()
-Write-Host "Bluetooth del PC  $pc"
+if ($ProvaDivano) {
+    if ($Diagnosi) { throw 'Usa -ProvaDivano oppure -Diagnosi separatamente.' }
+    if (-not ('Esilio.Conteggio' -as [type])) {
+        Add-Type -Path (Join-Path $PSScriptRoot 'Conteggio.cs')
+    }
+} else {
+    $pc = [Esilio.Computer]::Address()
+    Write-Host "Bluetooth del PC  $pc"
+}
 
 if ($Installa -or $Avvia) {
     if (-not ($Tablet1 -or $Tablet2)) { throw 'Indica almeno un seriale USB con -Tablet1 o -Tablet2.' }
@@ -220,23 +231,50 @@ if ($AbilitaHid -and $PSCmdlet.ShouldProcess($BluetoothTablet, 'Attiva solo il s
 }
 
 $slots = @(for ($n = 0; $n -lt [Esilio.Controller]::joyGetNumDevs(); $n++) { [Esilio.Controller]::new($n) })
+$duration = $Diagnosi
+if ($ProvaDivano) {
+    $duration = $ProvaDivano
+    $counts = @(foreach ($slot in $slots) { [Esilio.Conteggio]::new() })
+    $overlap = 0
+    Write-Host "Prova di $ProvaDivano s. Iniziate con le mani sollevate, poi usate Gioca guardando la TV."
+}
 if ($Diagnosi) { Write-Host "Prova di $Diagnosi s. Muovete le levette, premete i pulsanti e provate la croce direzionale." }
 $timer = [Diagnostics.Stopwatch]::StartNew()
 $peak = 0
 do {
     $present = 0
+    $active = 0
     foreach ($slot in $slots) {
         $slot.Poll()
         if ($slot.Present) { $present++ }
+        if ($ProvaDivano) {
+            $counter = $counts[$slot.Slot]
+            $counter.Observe($slot.Current)
+            if ($counter.Active) { $active++ }
+        }
     }
+    if ($active -ge 2) { $overlap++ }
     $peak = [Math]::Max($peak, $present)
-    if ($timer.Elapsed.TotalSeconds -ge $Diagnosi) { break }
+    if ($timer.Elapsed.TotalSeconds -ge $duration) { break }
     Start-Sleep -Milliseconds 15
 } while ($true)
 
 Write-Host "Controller leggibili insieme tramite WinMM  $peak"
+if ($ProvaDivano) {
+    Write-Host "Letture con almeno due controller in uso contemporaneamente  $overlap"
+    $labels = @('Interagisci','Schiva','Fuoco (X)','Gelo (Y)','Barra II','Attacca','Zaino','Menu','Vita','Mana','Muovi','Mira')
+}
 foreach ($slot in $slots) {
     if ($slot.Reads -eq 0) { continue }
+    if ($ProvaDivano) {
+        $counter = $counts[$slot.Slot]
+        Write-Host "WinMM $($slot.Slot + 1)    Interruzioni  $($slot.Interruptions)"
+        for ($i = 0; $i -lt $labels.Count; $i++) {
+            $motion = if ($labels[$i] -ne 'Muovi') { "   in movimento  $($counter.InMotion[$i])" }
+            Write-Host ('  {0,-14} {1,4}{2}' -f $labels[$i],$counter.Presses[$i],$motion)
+        }
+        continue
+    }
     $axes = foreach ($i in 0..5) {
         $value = "$($slot.Min[$i])"
         if ($slot.Max[$i] -ne $slot.Min[$i]) { $value += "–$($slot.Max[$i])" }
