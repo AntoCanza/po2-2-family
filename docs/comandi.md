@@ -5,12 +5,22 @@ Appoggia il tablet in orizzontale. Con l’indice sinistro trascina in **Muovi**
 ## Preparare la cooperativa sul PC
 
 1. Associa via Bluetooth un tablet alla volta al PC. In Windows apri `joy.cpl` e controlla nelle proprietà di ciascun gamepad che risponda solo al proprio tablet.
-2. Avvia Path of Exile 2. Alla selezione del personaggio, usa la schermata di navigazione per far entrare il secondo giocatore. Scegliete due personaggi della stessa lega. Potete crearli entrambi [sullo stesso account](https://www.pathofexile.com/forum/view-thread/3587981).
-3. Aprite le assegnazioni delle abilità per ciascun personaggio. Fate corrispondere le azioni ai tasti della tabella, poi provate le due barre separatamente.
+2. Avvia Path of Exile 2 dalla libreria di Steam dopo aver [configurato i controller](#riconoscimento-dei-controller). Utilizza il primo tablet per navigare. Alla scelta dei personaggi attendi **P2 · Press A to Join** in alto a destra.
+3. Sul secondo tablet tocca **Interagisci** (A). Se sei nella pagina **Tasti**, premi **A**. Con **Couch Co-op Mode Enabled** vedrai due colonne, P1 in giallo a sinistra e P2 in azzurro a destra. **X** apre invece l’accesso a un altro account.
+4. Muovete le levette una alla volta per identificare chi controlla ciascuna colonna. Scegliete due personaggi diversi della stessa lega. Potete crearli entrambi [sullo stesso account](https://www.pathofexile.com/forum/view-thread/3587981). Se avete un solo personaggio lo vedrete in entrambe le colonne. Per P2 selezionate **Create Character**.
+5. Aprite le assegnazioni delle abilità per ciascun personaggio. Fate corrispondere le azioni ai tasti della tabella, poi provate le due barre separatamente.
 
 ## Riconoscimento dei controller
 
-Se Windows vede entrambi i gamepad ma il gioco li ignora, provate **Steam Input**. Per il client autonomo, [aggiungetelo alla libreria come gioco non di Steam](https://help.steampowered.com/it/faqs/view/4B8B-9697-2338-40EC). Abilitate Steam Input per il gioco, controllate i due profili e avviatelo dalla libreria. Valve supporta i [gamepad DirectInput](https://partner.steamgames.com/doc/features/steam_controller/device?language=english) e può [emulare un controller Xbox su Windows](https://partner.steamgames.com/doc/features/steam_controller/steam_input_gamepad_emulation_bestpractices?language=english). La compatibilità con entrambi i tablet va verificata. Questa prova non richiede un driver virtuale di terze parti.
+Sul PC di prova il client autonomo avviato direttamente non rilevava i gamepad. Con **Steam Input** ha riconosciuto entrambi. La configurazione iniziale si fa a gioco chiuso.
+
+1. In **Steam → Impostazioni → Controller** controlla che appaiano due **PO2 Family Exile Pad**. Se Steam propone **Inizia la configurazione**, apri **Tasti** in Esilio e segui le richieste su un solo tablet alla volta.
+2. Usa i tasti indicati a schermo. Trascina **Levetta S** e **Levetta D** per gli assi. Per il clic delle levette premi **LS** e **RS**. Per Indietro e Start usa **View** e **Menu**. Salta Home e Cattura. Controlla anche il secondo tablet, che può avere già ereditato lo stesso profilo.
+3. Se usi il client autonomo, [aggiungi alla libreria un gioco non di Steam](https://help.steampowered.com/it/faqs/view/4B8B-9697-2338-40EC) e scegli il client installato di Path of Exile 2. Se lo hai già nella libreria di Steam, apri la sua scheda.
+4. Nella scheda del gioco apri l’icona del gamepad. Attiva **Usa traduzione di Steam Input** per entrambi i controller e verifica il layout **Controller**. Puoi mantenere invariate le impostazioni globali.
+5. Premi **Gioca** in Steam. In PoE 2 usa una levetta per passare ai comandi da gamepad. Nelle opzioni degli ingressi, sul PC provato i dispositivi compaiono come **Steam Controller #1** e **Steam Controller #2**. Torna alla selezione dei personaggi per far entrare P2.
+
+Valve documenta il supporto ai [gamepad DirectInput](https://partner.steamgames.com/doc/features/steam_controller/device?language=english) e l’[emulazione dei controller su Windows](https://partner.steamgames.com/doc/features/steam_controller/steam_input_gamepad_emulation_bestpractices?language=english). Per ripetere la prova vedi i [risultati sui due tablet](verifica.md).
 
 ## Comandi di combattimento
 

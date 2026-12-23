@@ -36,7 +36,7 @@ Per 15 secondi muovete entrambi le levette, premete i pulsanti e provate la croc
 - **Assi** mostra minimo e massimo osservati. Un solo valore indica che l’asse è rimasto fermo. **Pulsanti** e **Croce** riepilogano i numeri e le direzioni rilevati.
 - **Interruzioni** conta i passaggi da letture valide a letture fallite. La prova non misura la latenza del gioco o la perdita di pacchetti.
 
-Controllate infine che i due giocatori possano selezionare personaggi distinti in Path of Exile 2. La lettura in Windows da sola non garantisce il riconoscimento nel gioco.
+Controllate infine che i due giocatori possano selezionare personaggi distinti in Path of Exile 2. Sul PC provato, per passare dai due ingressi WinMM ai due controller nel gioco è stato necessario [configurare Steam Input e avviare il client da Steam](../docs/comandi.md#riconoscimento-dei-controller).
 
 ## Prova automatica di indipendenza
 
@@ -50,7 +50,7 @@ Lo script usa UI Automator per inviare i gesti sugli schermi Android. Le rispost
 
 Usa `-Prova Rapido` per quattro controlli iniziali. Sono disponibili anche `Gioca`, `Tasti` e `Mira`. Alla fine della prova completa i tablet tornano al combattimento con mira automatica. Il file di test è temporaneo e viene rimosso da ciascun tablet. Il test non fa parte dell’APK. In caso di interruzione verifica pagina e mira prima di ripetere.
 
-Sui due dispositivi di riferimento gli assi WinMM sono X/Y per il movimento, V/U per la mira e Z/R per LT/RT. La diagnostica riconosce le direzioni oltre la metà della corsa. Due segnali corretti in Windows non misurano il ritardo sul televisore né provano l’assegnazione ai personaggi nel gioco.
+Sui due dispositivi di riferimento gli assi WinMM sono X/Y per il movimento, V/U per la mira e Z/R per LT/RT. La diagnostica riconosce le direzioni oltre la metà della corsa. I [risultati della prova](../docs/verifica.md) distinguono i segnali ricevuti da Windows dalla selezione dei personaggi nel gioco.
 
 ## Tablet associato ma assente da WinMM
 

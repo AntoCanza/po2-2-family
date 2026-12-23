@@ -8,14 +8,16 @@ Due tablet Android diventano due gamepad Bluetooth per **Path of Exile 2 in coop
 
 1. Installa lo stesso [APK di prova](https://github.com/AntoCanza/po2-2-family/releases) sui due tablet. Servono Android 12 o successivo, multitocco e supporto Bluetooth HID in modalità periferica. Il layout è progettato per gli schermi da 1340 × 800 dei Samsung Galaxy Tab A11 e A7 Lite.
 2. Segui la [configurazione per Windows](windows/Leggimi.md). Abbina un tablet alla volta al PC e conferma i codici sui due dispositivi se coincidono. In **Giocatore ⚙** seleziona il numero del giocatore. La configurazione USB può compilare il profilo e l’indirizzo del PC al primo avvio.
-3. Controlla che ciascuno muova una levetta diversa nella [prova a due](windows/Leggimi.md#verifica-in-due). Per giocare bastano Bluetooth ed Esilio in primo piano. Il gioco gira sul PC. Lo streaming del video verso la TV si configura separatamente.
-4. Verifica che il gioco veda entrambi i controller, scegli due personaggi e [assegna le abilità](docs/comandi.md). Windows rileva due gamepad HID generici. La numerazione può cambiare alla riconnessione. Il profilo scelto sul tablet è un’etichetta locale. Il gioco decide l’ordine dei giocatori.
+3. Esegui la [prova a due](windows/Leggimi.md#verifica-in-due). Tieni Esilio in primo piano su entrambi i tablet. I comandi viaggiano via Bluetooth. Lo streaming del video dal PC alla TV si configura separatamente.
+4. [Configura Steam Input](docs/comandi.md#riconoscimento-dei-controller) e avvia il gioco dalla libreria di Steam. Alla scelta dei personaggi, quando compare **P2 · Press A to Join**, tocca **Interagisci** sul secondo tablet. Scegliete due personaggi diversi della stessa lega e [assegnate le abilità](docs/comandi.md#comandi-di-combattimento).
 
 **Mira automatica** è attiva all’installazione. La levetta destra resta a riposo e PoE 2 decide il bersaglio secondo l’abilità. Per orientare i colpi vai in **Giocatore ⚙**, togli la spunta a **Mira automatica** e premi **Salva**. Compare una [zona di mira separata](docs/mira-manuale.png). Ciascuno può scegliere in autonomia.
 
 ## Compatibilità
 
-La lettura dei comandi in Windows e il riconoscimento nel client di gioco sono due verifiche distinte. Esilio usa il profilo HID Bluetooth standard. Se il gioco richiede XInput, consulta la [procedura Steam Input](docs/comandi.md#riconoscimento-dei-controller). Il progetto non installa driver sul PC.
+Windows riconosce due gamepad Bluetooth HID generici. Sul PC provato il client autonomo di PoE 2 li riconosce entrambi avviandolo tramite Steam Input. Il progetto non installa driver. Le [prove sui due tablet](docs/verifica.md) comprendono i comandi in Windows e la selezione indipendente di P1 e P2 nella cooperativa locale.
+
+Il numero in **Giocatore ⚙** è un’etichetta locale. L’ordine nel gioco può cambiare dopo una riconnessione. Prima di scegliere i personaggi muovete un cursore alla volta per identificare P1 e P2.
 
 ## Sviluppo
 
