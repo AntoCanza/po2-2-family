@@ -5,11 +5,15 @@ Misura le presentazioni di PoE 2 con la CLI PresentMon inclusa in Adrenalin.
 .DESCRIPTION
 Usa una sessione separata, filtra il processo del gioco e disabilita il tracciamento
 degli input. Elabora in memoria il CSV v1. Non registra immagini o audio.
+Per misurare anche il desktop usa -ConSchermo e confronta la copertura con
+quella della lettura semplice. In Composed Flip il tracciamento completo
+può perdere eventi durante la cattura dello schermo.
 #>
 [CmdletBinding()]
 param(
     [ValidateRange(5,300)][int]$Secondi=30,
-    [string]$PresentMon="$env:ProgramFiles\AMD\CNext\CNext\PresentMon-x64.exe"
+    [string]$PresentMon="$env:ProgramFiles\AMD\CNext\CNext\PresentMon-x64.exe",
+    [switch]$ConSchermo
 )
 $ErrorActionPreference='Stop'
 $games=@(Get-Process 'PathOfExile*' -ErrorAction SilentlyContinue | Where-Object MainWindowTitle -EQ 'Path of Exile 2')
@@ -19,7 +23,8 @@ $gameId=$games[0].Id
 $session='Esilio-'+[guid]::NewGuid().ToString('N')
 # Anche senza privilegi amministrativi PresentMon legge il gioco di questo utente.
 # Separa gli avvisi sulle altre sessioni dal CSV e controlla sempre il codice d'uscita.
-$lines=& $exe --process_id $gameId --timed $Secondi --terminate_after_timed --terminate_on_proc_exit --session_name $session --no_track_input --no_console_stats --v1_metrics --output_stdout 2>&1
+$tracking=if($ConSchermo){@()}else{@('--no_track_gpu','--no_track_display')}
+$lines=& $exe --process_id $gameId --timed $Secondi --terminate_after_timed --terminate_on_proc_exit --session_name $session --no_track_input --no_console_stats --v1_metrics --output_stdout @tracking 2>&1
 if ($LASTEXITCODE) {throw 'PresentMon ha restituito un errore.'}
 $csv=$lines | Where-Object {$_ -match '^(Application,ProcessID,|[^,]+,\d+,0x)'}
 $rows=@($csv | ConvertFrom-Csv | Where-Object { $_.ProcessID -eq $gameId -and $_.msBetweenPresents })
@@ -46,7 +51,9 @@ function Measure-EsilioIntervalli($data,[string]$campo,[string]$nome) {
     }
 }
 Measure-EsilioIntervalli $main 'msBetweenPresents' 'Gioco'
-Measure-EsilioIntervalli $main 'msBetweenDisplayChange' 'Schermo PC'
-foreach ($group in ($main|Group-Object PresentMode)) {
-    Measure-EsilioIntervalli $group.Group 'msBetweenPresents' $group.Name
+if($ConSchermo){
+    Measure-EsilioIntervalli $main 'msBetweenDisplayChange' 'Schermo PC'
+    foreach ($group in ($main|Group-Object PresentMode)) {
+        Measure-EsilioIntervalli $group.Group 'msBetweenPresents' $group.Name
+    }
 }

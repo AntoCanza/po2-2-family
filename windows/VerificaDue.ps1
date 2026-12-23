@@ -3,7 +3,7 @@
 .SYNOPSIS
 Prova i comandi di due tablet USB 1340 × 800. Windows riceve i segnali via Bluetooth.
 Avvia con entrambi i tablet in combattimento, mira automatica attiva e giochi chiusi.
-Le prove Tutto, Gioca e Tasti richiedono Esilio 0.3.0 su entrambi i tablet.
+Le prove Tutto, Gioca e Tasti richiedono Esilio 0.3.0 o 0.3.1 su entrambi i tablet.
 #>
 [CmdletBinding()]
 param(
@@ -32,9 +32,9 @@ foreach($s in $serials){
         # Le prove Rapido e Mira usano soltanto le coordinate rimaste invariate.
         $package=(& $adb -s $s shell dumpsys package it.po2family.pad) -join "`n"
         $code=[regex]::Match($package,'(?m)^[ \t]*versionCode=(\d+)\b').Groups[1].Value
-        if($LASTEXITCODE -ne 0 -or $code -ne '3'){
+        if($LASTEXITCODE -ne 0 -or $code -notin '3','4'){
             $number=if($s -ceq $Tablet1){1}else{2}
-            throw "Verifica Esilio 0.3.0 (versionCode=3) sul tablet $number prima di provare le nuove posizioni dei tasti."
+            throw "Verifica Esilio 0.3.0 o 0.3.1 sul tablet $number prima di provare le nuove posizioni dei tasti."
         }
     }
 }

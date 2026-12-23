@@ -24,7 +24,6 @@ import java.util.Locale;
 @SuppressLint("MissingPermission") // The activity requests BLUETOOTH_CONNECT before start().
 public final class PadRadio {
     private static final int REPORT_ID = 1;
-    private static final long REFRESH_MS = 50;
     private static final byte[] DESCRIPTOR = {
         0x05, 0x01, 0x09, 0x05, (byte) 0xa1, 0x01, // Generic Desktop / Game Pad
         (byte) 0x85, REPORT_ID,
@@ -85,6 +84,7 @@ public final class PadRadio {
     private int failures;
     private final Runnable tick = () -> guarded(this::advance);
     private final Runnable refresh = () -> guarded(this::refreshReport);
+    private final Runnable analog = () -> guarded(this::flushMotion);
 
     public PadRadio(Context context, Runnable changed) {
         app = context.getApplicationContext();
@@ -150,20 +150,32 @@ public final class PadRadio {
 
     public void stop() { work.post(this::shutdown); }
 
-    /** Each touch transition is queued in order, even a press and release within one frame. */
+    /** Digital transitions keep their order, even a press and release within one frame. */
     public void send(int buttons, int hat, int lx, int ly, int rx, int ry, int lt, int rt) {
         Link destination = live;
         if (destination == null) return;
         byte[] data = report(buttons, hat, lx, ly, rx, ry, lt, rt);
         post(() -> {
-            if (live != destination || Arrays.equals(destination.last, data)) return;
-            transmit(destination, data);
+            if (live != destination) return;
+            long wait=destination.pacer.offer(destination.last,data,
+                SystemClock.uptimeMillis()-destination.sentAt);
+            if(wait>0){
+                if(!work.hasCallbacks(analog))work.postDelayed(analog,wait);
+            }else{
+                work.removeCallbacks(analog);
+                if(wait==0)transmit(destination,data);
+            }
         });
     }
 
-    // Keep an idle HID link responsive on tablets that otherwise delay the first
-    // action after a pause. A refresh repeats the current state without toggling a
-    // button. Actual touch transitions do not wait for this timer.
+    private void flushMotion() {
+        Link destination=live;
+        if(destination==null || destination!=link || paused || !started)return;
+        byte[] data=destination.pacer.take();
+        if(data!=null)transmit(destination,data);
+    }
+
+    // Keep the HID link alive without continuously repeating unchanged states.
     private void transmit(Link destination, byte[] data) {
         if (destination.hid.sendReport(pc, REPORT_ID, data)) {
             destination.last = data;
@@ -174,10 +186,10 @@ public final class PadRadio {
     private void refreshReport() {
         Link destination = live;
         if (destination == null || destination != link || paused || !started) return;
-        long remaining = REFRESH_MS - (SystemClock.uptimeMillis() - destination.sentAt);
+        long remaining = ReportPacer.IDLE_MS - (SystemClock.uptimeMillis() - destination.sentAt);
         if (remaining <= 0) {
             transmit(destination, destination.last);
-            remaining = REFRESH_MS;
+            remaining = ReportPacer.IDLE_MS;
         }
         if (live == destination) work.postDelayed(refresh, remaining);
     }
@@ -213,6 +225,8 @@ public final class PadRadio {
     private void waitForHost() {
         if (link == null || !link.registered || !started || paused) return;
         work.removeCallbacks(refresh);
+        work.removeCallbacks(analog);
+        link.pacer.take();
         live = null;
         link.connecting = false;
         link.connected = false;
@@ -243,6 +257,7 @@ public final class PadRadio {
     private void release() {
         work.removeCallbacks(tick);
         work.removeCallbacks(refresh);
+        work.removeCallbacks(analog);
         Link old = link;
         live = link = null;
         if (old == null || old.hid == null) return;
@@ -380,6 +395,7 @@ public final class PadRadio {
     /** Identity guards discard late callbacks from a previous registration. */
     private final class Link extends BluetoothHidDevice.Callback implements BluetoothProfile.ServiceListener {
         final BluetoothDevice target=pc;
+        final ReportPacer pacer=new ReportPacer();
         BluetoothHidDevice hid;
         boolean registrationRequested, registered, connecting, connected;
         long deadline = SystemClock.elapsedRealtime() + 8_000;
@@ -437,7 +453,7 @@ public final class PadRadio {
             last = REST;
             sentAt = SystemClock.uptimeMillis();
             live = this;
-            work.postDelayed(refresh, REFRESH_MS);
+            work.postDelayed(refresh, ReportPacer.IDLE_MS);
             show("Connesso al PC");
         }
 
