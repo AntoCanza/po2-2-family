@@ -21,7 +21,7 @@ In **Esilio 0.3.1**, apri [Tasti](docs/comandi.md#pagina-tasti) per trovare **L1
 
 [![SofaStream sulla TV con il simbolo Play e le onde di trasmissione](docs/sofastream.png)](docs/fluidita.md)
 
-Durante la [prima configurazione](docs/fluidita.md#prima-configurazione) crea il collegamento desktop con `.\windows\Partita.ps1 -CreaCollegamento` da PowerShell 7. Per le partite successive fai doppio clic su **PoE 2 - Salotto**. Il collegamento applica il [profilo](config/Salotto.psd1) a 2560 × 1440 con dettagli alti e limite di 60 FPS, poi avvia il gioco tramite Steam.
+Durante la [prima configurazione](docs/fluidita.md#prima-configurazione) crea il collegamento desktop con `.\windows\Partita.ps1 -CreaCollegamento` da PowerShell 7. Per le partite successive fai doppio clic su **PoE 2 - Salotto**. Il collegamento applica il [profilo](config/Salotto.psd1) a 2560 × 1440 con dettagli alti e limite di 60 FPS, poi avvia il gioco tramite Steam e controlla che occupi tutto il [monitor HDMI](docs/fluidita.md#monitor-2-e-immagine-a-pieno-schermo). Puoi riaprire il collegamento anche a partita avviata per riallineare la finestra.
 
 Sulla TCL scegli **SofaStream → Avvia Steam Link**. Sui due tablet continua a usare **Esilio**. La [guida](docs/fluidita.md) contiene i parametri del client, il ripristino sul PC e le misure in cooperativa.
 

@@ -14,6 +14,9 @@ $righe+='[ALTRA]','texture_quality=altro','righe=ì'
 foreach ($sep in "`r`n","`n") {
     $testo=$righe -join $sep
     $target=Get-EsilioSalotto $profilo $testo 'Radeon' 'HDMI' 1
+    $singolo=Get-EsilioSalotto $profilo $testo 'Radeon' 'HDMI' 0
+    if ($singolo.adapter_uid -cne 'ab01-00' -or $singolo.resolution_width -ne '2560' -or
+        $singolo.resolution_height -ne '1440') {throw 'Profilo del solo HDMI inatteso.'}
     $vecchio=Get-EsilioOpzioni $testo @($target.Keys)
     $dopo=Set-EsilioOpzioni $testo $target
     if ($target.adapter_uid -cne 'ab01-01' -or $target.adapter_name -cne 'Radeon - HDMI' -or

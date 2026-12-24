@@ -1,5 +1,5 @@
 #requires -Version 7.0
-# Prova della selezione HDMI con due monitor simulati. Nessun accesso al gioco o agli schermi.
+# Prova della selezione HDMI con uno o due monitor simulati.
 $ErrorActionPreference='Stop'
 $dir=Join-Path $PSScriptRoot ('schermi-'+[guid]::NewGuid().ToString('N'))
 $mock=Join-Path $dir 'Schermi.ps1'
@@ -47,6 +47,19 @@ try {
     Assert-EsilioSchermoRifiutato 'Uscita HDMI'
     $hdmi.Ruolo='Esteso'
     $simulati=@($pc,$hdmi,$hdmi)
+    Assert-EsilioSchermoRifiutato 'Uscita HDMI'
+    $simulati=@($hdmi)
+    Assert-EsilioSchermoRifiutato 'Uscita HDMI'
+    $hdmi.Ruolo='Principale'
+    $uscita=& $verifica -Modello '28E850' -SoloHdmi
+    if ($uscita.Ruolo -ne 'Principale') {throw 'HDMI singolo non riconosciuto.'}
+    $null=& $verifica -Modello '28E850'
+    $hdmi.Desktop='1920x1200'
+    Assert-EsilioSchermoRifiutato 'Imposta il desktop'
+    $hdmi.Desktop='2560x1440'
+    $hdmi.Connessione='DisplayPort'
+    Assert-EsilioSchermoRifiutato 'Uscita HDMI'
+    $simulati=@($pc)
     Assert-EsilioSchermoRifiutato 'Uscita HDMI'
 } finally {
     [IO.File]::Delete($mock)

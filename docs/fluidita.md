@@ -8,7 +8,7 @@ Per una casa già configurata, lascia l’emulatore HDMI nella Radeon. Serve la 
 
 1. **PC** — Accendi il computer, entra in Windows e aspetta che Steam sia aperto e connesso. Se serve, aprilo tu.
 2. **Tablet** — Accendili e apri **Esilio** prima sul primo e poi sul secondo, con il Bluetooth attivo. Aspetta **PC collegato** su entrambi. Se manca, premi **Tocca per collegare** in alto. Lascia Esilio aperto.
-3. **Desktop del PC** — Fai doppio clic su **PoE 2 - Salotto**. Il collegamento prepara il monitor 2 a 1440p e avvia il gioco tramite Steam. È normale che il gioco non sia visibile sull’LG. Risolvi eventuali richieste di accesso visibili sul PC e scendi con i tablet.
+3. **Desktop del PC** — Fai doppio clic su **PoE 2 - Salotto**. Il collegamento apre il gioco tramite Steam sull’HDMI a 1440p. Con l’LG acceso è il monitor 2. Se l’LG si scollega, il gioco usa l’HDMI rimasto attivo. Risolvi eventuali richieste di accesso visibili sul PC e scendi con i tablet.
 4. **TV** — Accendi la TCL. Con il telecomando scegli **SofaStream → Avvia Steam Link**. Se richiesto seleziona il PC, poi **Comincia a giocare**. Puoi proseguire anche se Steam Link non vede i controller, perché i tablet sono collegati al PC.
 5. **In due** — Entra in PoE 2 con il primo tablet e fermati alla scelta dei personaggi. Quando appare **P2 · Press A to Join**, sul secondo tablet tocca **Interagisci** (oppure **Tasti → A**). Scegliete due personaggi diversi della stessa lega e tenete premuto **A** per circa un secondo ciascuno. Tornate a **Gioca** in Esilio.
 
@@ -20,7 +20,7 @@ Per una casa già configurata, lascia l’emulatore HDMI nella Radeon. Serve la 
 - **Vedi il pulsante Play e una sola lista di personaggi** — In Esilio apri **Tasti** e muovi la levetta **L** sul primo tablet. Aspetta **P2 · Press A to Join** prima di premere **A** sul secondo tablet.
 - **Un solo personaggio in partita** — Da **Menu** scegli **Exit to Character Selection**, conferma con **A** e ripeti il punto 5. Per giocare sullo stesso account usa **A**. **X** chiede un altro account.
 - **Tablet invertiti** — Muovete una levetta alla volta per vedere chi controlla P1 e P2. Dopo un riavvio l’ordine può cambiare.
-- **Gioco sull’LG** — Seleziona il gioco sul PC e usa **Win + Maiusc + Freccia destra** per [spostarlo sul monitor 2](https://support.microsoft.com/it-it/accessibility/windows/keyboard-shortcuts-in-windows). Mantienilo in primo piano. Steam può trasmettere il desktop e l’audio delle altre applicazioni quando cambi finestra.
+- **Gioco sull’LG o bande laterali** — Attendi qualche secondo mentre si apre la finestra senza bordi. Se serve, fai di nuovo doppio clic su **PoE 2 - Salotto**. Con il gioco già aperto, il collegamento regola solo desktop e posizione. Con l’HDMI a destra dell’LG puoi anche [spostare la finestra](https://support.microsoft.com/it-it/accessibility/windows/keyboard-shortcuts-in-windows) con **Win + Maiusc + Freccia destra**. Mantieni il gioco in primo piano. Steam può trasmettere il desktop e l’audio delle altre applicazioni quando cambi finestra.
 
 ## Prima configurazione
 
@@ -29,7 +29,23 @@ Per una casa già configurata, lascia l’emulatore HDMI nella Radeon. Serve la 
 3. Sulla TCL installa **Steam Link** dal Play Store e [SofaStream](https://github.com/AntoCanza/po2-2-family/releases) per Android TV 14 o successivo. In Steam sul PC abilita Remote Play. Al primo avvio abbina la TV al PC. In **SofaStream** concedi **Dispositivi nelle vicinanze** e scegli **Avvia Steam Link**. Ripeti il passaggio da SofaStream dopo ogni risveglio della TV.
 4. Apri PowerShell 7 nella cartella del progetto. Esegui `.\windows\Partita.ps1` per controllare Steam e il profilo senza modifiche. Se monitor e uscita corrispondono al [profilo salvato](../config/Salotto.psd1), esegui una sola volta `.\windows\Partita.ps1 -CreaCollegamento`. Il collegamento punta allo script nella cartella del progetto, quindi tienila al suo posto.
 
-**Avvio manuale** — Con PoE 2 chiuso, `.\windows\Salotto.ps1 -Applica` prepara il secondo desktop per la sessione e aggiorna le sole voci video del gioco. Poi avvia PoE 2 dalla libreria di Steam. Senza `-Applica` il comando mostra soltanto le differenze. Su un altro PC con uscite diverse usa `-Modello` e `-Uscita` con l’avvio manuale. Per il collegamento serve un profilo adatto al PC. Nessuno dei due metodi salva le credenziali.
+**Avvio manuale** — Con PoE 2 chiuso, `.\windows\Salotto.ps1 -Applica` prepara il desktop HDMI per la sessione e aggiorna le sole voci video del gioco. Poi avvia PoE 2 dalla libreria di Steam. Senza `-Applica` il comando mostra soltanto le differenze. Su un altro PC con uscite diverse usa `-Modello` e `-Uscita` con l’avvio manuale. Per il collegamento serve un profilo adatto al PC. Nessuno dei due metodi salva le credenziali.
+
+## Monitor 2 e immagine a pieno schermo
+
+Il collegamento cerca il modello HDMI del profilo. Con entrambi gli schermi attivi sceglie l’HDMI esteso, uscita 1 del gioco sul PC di prova. Con il solo HDMI sceglie l’uscita 0. [DXGI enumera per prima l’uscita principale](https://learn.microsoft.com/en-us/windows/win32/api/dxgi/nf-dxgi-idxgiadapter-enumoutputs). Il numero mostrato da Windows può cambiare.
+
+All’avvio PoE 2 può ricreare la finestra sull’LG anche dopo avere riconosciuto l’HDMI. Il collegamento aspetta la finestra senza bordi del client indicato nella libreria di Steam. Se necessario la [sposta e ridimensiona](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowpos) senza cambiare il monitor principale. Durante il caricamento il gioco può apparire brevemente sull’LG. Il controllo termina dopo sei letture corrette consecutive, con un limite di tre spostamenti e circa tre minuti di attesa. Se un aggiornamento dura di più, riapri il collegamento una volta completato.
+
+Nella prova con il solo HDMI, Windows aveva memorizzato un desktop 16:10. Il gioco era passato a 1920 × 1200 prima della connessione di Steam Link. Abbiamo verificato le coordinate del video sulla TCL in `SurfaceFlinger` senza cambiare zoom, bitrate o scala della TV.
+
+| Misura | Prima | Dopo |
+| --- | ---: | ---: |
+| Finestra di PoE 2 e video di Steam Link | 1920 × 1200 | 2560 × 1440 |
+| Area del video sul pannello | 3456 × 2160 | 3840 × 2160 |
+| Margine a sinistra e a destra | 192 px per lato | 0 px |
+
+Con `.\windows\Salotto.ps1 -SoloDesktop` si può correggere il desktop HDMI anche a gioco aperto. Una volta verificato il 1440p con il solo HDMI, `.\windows\Salotto.ps1 -MemorizzaSoloHdmi` [salva la modalità in Windows](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setdisplayconfig). È un passaggio facoltativo già eseguito sul PC di prova. Richiede che sia la configurazione attiva sia [quella salvata](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-querydisplayconfig) contengano unicamente lo stesso HDMI. Per tornare alla modalità precedente, con il solo HDMI seleziona 1920 × 1200 in **Impostazioni → Sistema → Schermo**. Il ripristino delle opzioni di PoE 2 è separato.
 
 ## Impostazioni sulla TCL
 

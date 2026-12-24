@@ -5,6 +5,8 @@ Verifica o avvia la partita tramite la voce di PoE 2 aggiunta a Steam.
 .DESCRIPTION
 Senza opzioni effettua solo controlli. -CreaCollegamento prepara il desktop.
 -Avvia applica il profilo Salotto prima di passare il controllo a Steam.
+Controlla la posizione dopo l'avvio. Se il gioco è già aperto, limita
+l'intervento al desktop HDMI e alla posizione della finestra.
 #>
 [CmdletBinding(SupportsShouldProcess,DefaultParameterSetName='Controlla')]
 param(
@@ -52,16 +54,20 @@ function New-EsilioCollegamento([string]$Icona) {
     $arg='-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -File "' + $PSCommandPath + '" -Avvia -DaDesktop'
     $shell=New-Object -ComObject WScript.Shell
     $link=$shell.CreateShortcut($file)
+    $descrizione='Path of Exile 2 tramite Steam sul monitor HDMI del salotto a 1440p'
     if (Test-Path -LiteralPath $file) {
         if ($link.TargetPath -ne $pwsh -or $link.Arguments -cne $arg) {
             throw "Esiste già un altro collegamento chiamato $nome. Rinominalo e riprova."
         }
-        return "Collegamento $nome già presente."
+        if ($link.Description -eq $descrizione) {return "Collegamento $nome già presente."}
+        $link.Description=$descrizione
+        $link.Save()
+        return "Collegamento $nome aggiornato."
     }
     $link.TargetPath=$pwsh
     $link.Arguments=$arg
     $link.WorkingDirectory=Split-Path -Parent $PSScriptRoot
-    $link.Description='Prepara la TV a 1440p e apri Path of Exile 2 tramite Steam'
+    $link.Description=$descrizione
     $link.IconLocation="$Icona,0"
     $link.WindowStyle=7
     $link.Save()
@@ -77,12 +83,20 @@ try {
     if ($CreaCollegamento) {
         if ($PSCmdlet.ShouldProcess($nome,'Crea collegamento sul desktop')) {New-EsilioCollegamento $voce.Icona}
     } elseif ($Avvia) {
-        if (Get-Process 'PathOfExile*' -ErrorAction SilentlyContinue) {
-            throw 'Path of Exile 2 è già aperto. Puoi usare SofaStream sulla TV.'
+        $aperti=@(Get-Process 'PathOfExile*' -ErrorAction SilentlyContinue)
+        if ($aperti.Count -and ($aperti.Count -ne 1 -or $aperti[0].Path -ne $voce.Icona)) {
+            throw 'Path of Exile 2 è già aperto con un altro eseguibile o si sta aggiornando. Riprova tra poco.'
         }
-        if ($PSCmdlet.ShouldProcess($nome,'Applica il profilo 1440p e avvia PoE 2 da Steam')) {
-            $null=& $profilo -Applica -Confirm:$false
-            Start-Process -FilePath $voce.Uri -ErrorAction Stop
+        $azione=if ($aperti.Count) {'Allinea la partita aperta al monitor HDMI a 1440p'} else {'Avvia PoE 2 da Steam sul monitor HDMI a 1440p'}
+        if ($PSCmdlet.ShouldProcess($nome,$azione)) {
+            . (Join-Path $PSScriptRoot 'PosizioneGioco.ps1')
+            if ($aperti.Count) {
+                $uscita=& $profilo -SoloDesktop -Confirm:$false
+            } else {
+                $uscita=& $profilo -Applica -RestituisciSchermo -Confirm:$false
+                Start-Process -FilePath $voce.Uri -ErrorAction Stop
+            }
+            Set-EsilioPosizioneGioco -Eseguibile $voce.Icona -Modello $uscita.Modello
         }
     } else {
         'Collegamento di Path of Exile 2 in Steam verificato.'

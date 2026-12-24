@@ -60,6 +60,8 @@ Il [ricevitore](TestoGioco.cs) accetta una sola modifica per connessione. Per di
 
 ## Video per la TV
 
+Da PowerShell 7 esegui una volta `.\windows\Partita.ps1 -CreaCollegamento`. Usa **PoE 2 - Salotto** sia per avviare il gioco tramite Steam sia per [riportare la finestra sull’HDMI](../docs/fluidita.md#monitor-2-e-immagine-a-pieno-schermo) a partita aperta. La modalità singola è prevista solo quando Windows rileva come unico schermo il modello HDMI configurato.
+
 Il [profilo Salotto a 1440p](../docs/fluidita.md) usa Steam Link e un desktop HDMI dedicato. Esegui `.\windows\Salotto.ps1` per controllare le differenze. Usa `-Applica` a gioco chiuso oppure `-Ripristina` per recuperare le opzioni precedenti del gioco. Le preferenze di Steam Link si impostano sulla TV.
 
 Per i problemi di stabilità consulta [Riavvii e sensori](../docs/riavvii.md). La [misura di L2](../docs/verifica.md#latenza-di-l2) isola il tratto fra Android e Windows.

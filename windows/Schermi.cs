@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 namespace Esilio {
     public sealed class Schermi {
         // Virtual clones have independent sources, sometimes on different GPUs.
-        const uint ActivePaths = 2, SourceName = 1, TargetName = 2;
+        const uint ActivePaths = 2, DatabaseCurrent = 4, SourceName = 1, TargetName = 2;
         const uint VirtualQuery = 0x10, VirtualSet = 0x8000, VirtualPath = 8;
         const int BufferTooSmall = 122;
 
@@ -73,6 +73,8 @@ namespace Esilio {
         [DllImport("user32.dll")] static extern int GetDisplayConfigBufferSizes(uint flags, out uint paths, out uint modes);
         [DllImport("user32.dll")] static extern int QueryDisplayConfig(uint flags, ref uint n, [Out] Path[] paths,
             ref uint m, [Out] Mode[] modes, IntPtr topology);
+        [DllImport("user32.dll")] static extern int QueryDisplayConfig(uint flags, ref uint n, [Out] Path[] paths,
+            ref uint m, [Out] Mode[] modes, out uint topology);
         [DllImport("user32.dll")] static extern int SetDisplayConfig(uint n, [In] Path[] paths,
             uint m, [In] Mode[] modes, uint flags);
         [DllImport("user32.dll")] static extern int DisplayConfigGetDeviceInfo(ref SourceInfo info);
@@ -83,6 +85,7 @@ namespace Esilio {
             string name, int index, ref DesktopMode mode);
 
         public string Model = "Sconosciuto", Gpu = "Sconosciuta", Connector, Role, DesktopName;
+        public int Left, Top;
         public bool Primary;
         public string Desktop = "Non disponibile", Signal = "Non disponibile";
         public uint Numerator, Denominator;
@@ -99,6 +102,8 @@ namespace Esilio {
             if (path.Src < size && config[path.Src].Type == 1) {
                 var src = config[path.Src];
                 Desktop = $"{src.Width}x{src.Height}";
+                Left = src.Left;
+                Top = src.Top;
             }
             if (path.Dst < size && config[path.Dst].Type == 2) {
                 var dst = config[path.Dst];
@@ -143,7 +148,9 @@ namespace Esilio {
                 if (n == 0) return (Array.Empty<Path>(), Array.Empty<Mode>());
                 var paths = new Path[n];
                 var config = new Mode[m];
-                rc = QueryDisplayConfig(flags, ref n, paths, ref m, config, IntPtr.Zero);
+                rc = (flags & DatabaseCurrent) != 0
+                    ? QueryDisplayConfig(flags, ref n, paths, ref m, config, out _)
+                    : QueryDisplayConfig(flags, ref n, paths, ref m, config, IntPtr.Zero);
                 if (rc == BufferTooSmall) continue;
                 if (rc != 0) throw new Win32Exception(rc);
                 return (paths.Take((int)n).ToArray(), config.Take((int)m).ToArray());
@@ -171,27 +178,62 @@ namespace Esilio {
             return Descrivi(active, config);
         }
 
-        // Steam Link captures the extended HDMI desktop. Only resize this
-        // desktop, keeping the primary path, the HDMI position and its rate.
+        public static Schermi[] LeggiSalvati() {
+            var (saved, config) = Configurazione(DatabaseCurrent | VirtualQuery);
+            return Descrivi(saved, config);
+        }
+
+        // Persist only an already working 1440p mode. Refuse to replace an
+        // extended desktop, even if Windows is temporarily showing HDMI alone.
+        public static bool MemorizzaSoloHdmi(string model, bool apply) {
+            const uint UseSupplied = 0x20 | VirtualSet, Validate = 0x40, Apply = 0x80, Save = 0x200;
+            var (saved, savedModes) = Configurazione(DatabaseCurrent | VirtualQuery);
+            var (p, m) = Configurazione();
+            if (saved.Length != 1 || p.Length != 1 || !p[0].Target.Equals(saved[0].Target))
+                throw new InvalidOperationException("Serve lo stesso HDMI singolo attivo e memorizzato in Windows.");
+            var old = Descrivi(saved, savedModes)[0];
+            var current = Descrivi(p, m)[0];
+            if (old.Model != model || old.Connector != "HDMI" || current.Model != model ||
+                current.Connector != "HDMI" || !current.Primary || current.Desktop != "2560x1440" ||
+                (current.Signal != current.Desktop && current.Signal != "3840x2160") ||
+                current.Denominator == 0 || Math.Abs((double)current.Numerator/current.Denominator - 60) >= 0.1)
+                throw new InvalidOperationException("Verifica prima il solo monitor HDMI del profilo a 1440p e 60 Hz.");
+            if (old.Desktop == current.Desktop) return false;
+            int rc = SetDisplayConfig(1, p, (uint)m.Length, m, UseSupplied | Validate);
+            if (rc != 0) throw new Win32Exception(rc);
+            if (!apply) return true;
+            rc = SetDisplayConfig(1, p, (uint)m.Length, m, UseSupplied | Apply | Save);
+            if (rc != 0) throw new Win32Exception(rc);
+            var check = LeggiSalvati();
+            if (check.Length != 1 || check[0].Model != model || check[0].Desktop != current.Desktop)
+                throw new InvalidOperationException("Windows non ha confermato il desktop HDMI salvato.");
+            return true;
+        }
+
+        // Keep the extended-screen path separate from the case where the
+        // configured HDMI is the only remaining display (LG powered off).
         public static int FullHD(string model, bool apply) => DesktopTV(model, 1080, apply);
-        public static int DesktopTV(string model, uint height, bool apply) {
+        public static int DesktopTV(string model, uint height, bool apply) => DesktopTV(model, height, apply, false);
+        public static int DesktopTV(string model, uint height, bool apply, bool soloHdmi) {
             if (height != 1080 && height != 1440) throw new ArgumentOutOfRangeException(nameof(height));
             uint width = height == 1440 ? 2560u : 1920u;
             string requested = $"{width}x{height}";
             const uint UseSupplied = 0x20 | VirtualSet, Validate = 0x40, Apply = 0x80;
             var (p, m) = Configurazione();
             var before = Descrivi(p, m);
+            string role = soloHdmi ? "Principale" : "Esteso";
             int i = Array.FindIndex(before, s => s.Model == model && s.Connector == "HDMI" &&
-                s.Role == "Esteso" && !s.Gpu.StartsWith("Miracast",StringComparison.OrdinalIgnoreCase));
-            if (p.Length != 2 || i < 0 || !before[1-i].Primary || p[i].Src >= m.Length ||
+                s.Role == role && !s.Gpu.StartsWith("Miracast",StringComparison.OrdinalIgnoreCase));
+            if (p.Length != (soloHdmi ? 1 : 2) || i < 0 || (!soloHdmi && !before[1-i].Primary) || p[i].Src >= m.Length ||
                 m[p[i].Src].Type != 1 || (p[i].Flags & VirtualPath) == 0 ||
                 !before[i].Rates(width,height).Contains(60u) || before[i].Denominator == 0 ||
                 Math.Abs((double)before[i].Numerator/before[i].Denominator-60) >= 0.1)
-                throw new InvalidOperationException("Servono un principale e un HDMI esteso a circa 60 Hz.");
+                throw new InvalidOperationException(soloHdmi ? "Serve il solo HDMI configurato a circa 60 Hz."
+                    : "Servono un principale e un HDMI esteso a circa 60 Hz.");
             if (before[i].Desktop == requested) return 0;
             uint src = p[i].Src;
-            if (p[1-i].Src >= m.Length || m[p[1-i].Src].Type != 1 ||
-                    m[src].Left != m[p[1-i].Src].Width || m[src].Top != 0)
+            if (!soloHdmi && (p[1-i].Src >= m.Length || m[p[1-i].Src].Type != 1 ||
+                    m[src].Left != m[p[1-i].Src].Width || m[src].Top != 0))
                 throw new InvalidOperationException("Allinea in alto il secondo desktop a destra del principale.");
             var backupPaths = (Path[])p.Clone();
             var backupModes = (Mode[])m.Clone();
@@ -201,23 +243,29 @@ namespace Esilio {
             p[i].Scanline = 1;
             p[i].Numerator = before[i].Numerator;
             p[i].Denominator = before[i].Denominator;
-            int rc = SetDisplayConfig(2,p,(uint)m.Length,m,UseSupplied | Validate);
+            uint count = (uint)p.Length;
+            int rc = SetDisplayConfig(count,p,(uint)m.Length,m,UseSupplied | Validate);
             if (rc != 0 || !apply) return rc;
-            rc = SetDisplayConfig(2,p,(uint)m.Length,m,UseSupplied | Apply);
+            rc = SetDisplayConfig(count,p,(uint)m.Length,m,UseSupplied | Apply);
             if (rc != 0) return rc;
             try {
                 System.Threading.Thread.Sleep(1200);
                 var now = Leggi();
-                var main = before[1-i];
-                if (now.Length == 2 && now.Any(s => s.Primary && s.DesktopName == main.DesktopName &&
+                var main = soloHdmi ? null : before[1-i];
+                if (now.Length == before.Length && (main == null || now.Any(s => s.Primary && s.DesktopName == main.DesktopName &&
                         s.Desktop == main.Desktop && s.Signal == main.Signal &&
-                        s.Numerator == main.Numerator && s.Denominator == main.Denominator) &&
-                    now.Any(s => s.Model == model && s.Role == "Esteso" && s.DesktopName == before[i].DesktopName &&
+                        s.Numerator == main.Numerator && s.Denominator == main.Denominator)) &&
+                    now.Any(s => s.Model == model && s.Connector == "HDMI" && s.Role == role && s.DesktopName == before[i].DesktopName &&
+                        (s.Signal == requested || s.Signal == "3840x2160") &&
                         s.Desktop == requested && s.Denominator != 0 &&
                         Math.Abs((double)s.Numerator / s.Denominator - (double)before[i].Numerator/before[i].Denominator) < 0.01)) return 0;
                 throw new InvalidOperationException($"Desktop {requested} non confermato.");
             } catch {
-                rc = SetDisplayConfig(2,backupPaths,(uint)backupModes.Length,backupModes,UseSupplied | Apply);
+                // Never drop a monitor that was reconnected while applying the mode.
+                var (active, _) = Configurazione();
+                if (active.Length != backupPaths.Length || !active.All(a => backupPaths.Any(b => b.Target.Equals(a.Target))))
+                    throw;
+                rc = SetDisplayConfig(count,backupPaths,(uint)backupModes.Length,backupModes,UseSupplied | Apply);
                 if (rc != 0) throw new Win32Exception(rc, "Controlla gli schermi dopo il ripristino fallito.");
                 throw;
             }

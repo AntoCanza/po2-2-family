@@ -51,6 +51,8 @@ foreach ($screen in [Esilio.Schermi]::Leggi()) {
         Connessione = $screen.Connector
         Ruolo       = $screen.Role
         Desktop     = $screen.Desktop
+        Sinistra    = $screen.Left
+        Alto        = $screen.Top
         Segnale     = $screen.Signal
         FrequenzaHz = if ($screen.Denominator) { [Math]::Round($screen.Numerator / $screen.Denominator, 5) }
         RapportoHz  = if ($screen.Denominator) { "$($screen.Numerator)/$($screen.Denominator)" }
