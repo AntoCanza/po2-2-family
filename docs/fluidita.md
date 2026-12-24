@@ -2,13 +2,32 @@
 
 Il profilo salvato usa **Steam Link a 2560 × 1440 e 59,94 FPS**, limite di 30 Mb/s e dettagli alti. Esilio su ciascun tablet invia i comandi al PC via Bluetooth. Steam Input li presenta al gioco. Il video e l’audio passano sulla rete Wi-Fi di casa a 5 GHz. Nella [prova in due](#cooperativa-a-1440p) abbiamo misurato circa 56,4 FPS sulla TV. Resta da verificare la stabilità prolungata, anche per i [riavvii precedenti](riavvii.md).
 
-## Prima della partita
+## Da tutto spento
+
+Per una casa già configurata, lascia l’emulatore HDMI nella Radeon. Serve la rete di casa attiva. Porta i tablet con te al PC se vuoi controllare entrambi i collegamenti prima di scendere.
+
+1. **PC** — Accendi il computer, entra in Windows e aspetta che Steam sia aperto e connesso. Se serve, aprilo tu.
+2. **Tablet** — Accendili e apri **Esilio** prima sul primo e poi sul secondo, con il Bluetooth attivo. Aspetta **PC collegato** su entrambi. Se manca, premi **Tocca per collegare** in alto. Lascia Esilio aperto.
+3. **Desktop del PC** — Fai doppio clic su **PoE 2 - Salotto**. Il collegamento prepara il monitor 2 a 1440p e avvia il gioco tramite Steam. È normale che il gioco non sia visibile sull’LG. Risolvi eventuali richieste di accesso visibili sul PC e scendi con i tablet.
+4. **TV** — Accendi la TCL. Con il telecomando scegli **SofaStream → Avvia Steam Link**. Se richiesto seleziona il PC, poi **Comincia a giocare**. Puoi proseguire anche se Steam Link non vede i controller, perché i tablet sono collegati al PC.
+5. **In due** — Entra in PoE 2 con il primo tablet e fermati alla scelta dei personaggi. Quando appare **P2 · Press A to Join**, sul secondo tablet tocca **Interagisci** (oppure **Tasti → A**). Scegliete due personaggi diversi della stessa lega e tenete premuto **A** per circa un secondo ciascuno. Tornate a **Gioca** in Esilio.
+
+**A fine partita** esci dal gioco con **Menu**, poi scegli **Interrompi streaming** su Steam Link. Chiudi Esilio sui tablet. Spegnere solo la TV può lasciare il gioco aperto sul PC.
+
+### Se qualcosa si ferma
+
+- **Un solo personaggio in partita** — Da **Menu** scegli **Exit to Character Selection**, conferma con **A** e ripeti il punto 5. Per giocare sullo stesso account usa **A**. **X** chiede un altro account.
+- **Tablet invertiti** — Muovete una levetta alla volta per vedere chi controlla P1 e P2. Dopo un riavvio l’ordine può cambiare.
+- **Gioco sull’LG** — Seleziona il gioco sul PC e usa **Win + Maiusc + Freccia destra** per [spostarlo sul monitor 2](https://support.microsoft.com/it-it/accessibility/windows/keyboard-shortcuts-in-windows). Mantienilo in primo piano. Steam può trasmettere il desktop e l’audio delle altre applicazioni quando cambi finestra.
+
+## Prima configurazione
 
 1. Collega l’emulatore HDMI alla Radeon. In Windows scegli **Estendi**, lascia l’LG principale e allinea il bordo superiore dell’HDMI a destra dell’LG. Su questo PC l’emulatore è il monitor 2 e corrisponde all’uscita 1 di PoE 2. Il desktop del gioco è 2560 × 1440 a 59,94 Hz anche se Windows indica un segnale HDMI 3840 × 2160. L’LG resta a 3440 × 1440 e 160 Hz.
-2. Con PoE 2 chiuso, apri PowerShell 7 nella cartella del repository ed esegui `.\windows\Salotto.ps1 -Applica`. Puoi ripetere il comando dopo un riavvio di Windows o se cambia il desktop. Il comando usa il [profilo salvato](../config/Salotto.psd1), imposta il secondo desktop per la sessione e aggiorna le sole voci video di PoE 2. Senza `-Applica` legge soltanto lo stato e indica le differenze nel file, che durante la partita può riportare la risoluzione precedente. Su un altro PC verifica prima modello e indice di uscita e specifica `-Modello` e `-Uscita`.
+2. [Abbina i tablet al PC](../windows/Leggimi.md#prima-configurazione). Aggiungi il client autonomo `PathOfExile.exe` a Steam come **Path of Exile 2** e configura [Steam Input](comandi.md#riconoscimento-dei-controller). Verifica almeno un avvio dalla libreria, poi chiudi il gioco.
 3. Sulla TCL installa **Steam Link** dal Play Store e [SofaStream](https://github.com/AntoCanza/po2-2-family/releases) per Android TV 14 o successivo. In Steam sul PC abilita Remote Play. Al primo avvio abbina la TV al PC. In **SofaStream** concedi **Dispositivi nelle vicinanze** e scegli **Avvia Steam Link**. Ripeti il passaggio da SofaStream dopo ogni risveglio della TV.
-4. Su entrambi i tablet apri Esilio. Avvia PoE 2 dalla libreria di Steam con [Steam Input](comandi.md#riconoscimento-dei-controller) e scegli **Comincia a giocare** sulla TCL. Se il gioco resta sull’LG, selezionalo e usa **Win + Maiusc + Freccia destra** per [spostare la finestra](https://support.microsoft.com/it-it/accessibility/windows/keyboard-shortcuts-in-windows). Mantieni il gioco in primo piano. Steam può trasmettere il desktop e l’audio delle altre applicazioni quando cambi finestra.
-5. [Aggiungi P2](comandi.md#preparare-la-cooperativa-sul-pc) con **A** sul secondo tablet alla scelta dei personaggi. Scegliete due personaggi diversi della stessa lega e tenete premuto **A** per circa un secondo su ciascun tablet. I comandi arrivano direttamente al PC anche se Steam Link sulla TCL indica che non rileva controller.
+4. Apri PowerShell 7 nella cartella del progetto. Esegui `.\windows\Partita.ps1` per controllare Steam e il profilo senza modifiche. Se monitor e uscita corrispondono al [profilo salvato](../config/Salotto.psd1), esegui una sola volta `.\windows\Partita.ps1 -CreaCollegamento`. Il collegamento punta allo script nella cartella del progetto, quindi tienila al suo posto.
+
+**Avvio manuale** — Con PoE 2 chiuso, `.\windows\Salotto.ps1 -Applica` prepara il secondo desktop per la sessione e aggiorna le sole voci video del gioco. Poi avvia PoE 2 dalla libreria di Steam. Senza `-Applica` il comando mostra soltanto le differenze. Su un altro PC con uscite diverse usa `-Modello` e `-Uscita` con l’avvio manuale. Per il collegamento serve un profilo adatto al PC. Nessuno dei due metodi salva le credenziali.
 
 ## Impostazioni sulla TCL
 

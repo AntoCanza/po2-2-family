@@ -6,6 +6,8 @@ Due tablet Android diventano due gamepad Bluetooth per **Path of Exile 2 in coop
 
 In **Esilio 0.3.1**, apri [Tasti](docs/comandi.md#pagina-tasti) per trovare **L1, L2, R1, R2, A, B, X, Y**, la croce e le due levette con i relativi clic. Le posizioni sono pensate per usare da uno a tre dita. Per inserire un nome usa [Tasti → Scrivi](docs/comandi.md#scrivere-un-nome). Questa funzione sperimentale richiede il [ricevitore Bluetooth di Windows](windows/Leggimi.md#tastiera-del-tablet).
 
+**Tutto spento e vuoi giocare?** Segui i [cinque passaggi per avviare la partita](docs/fluidita.md#da-tutto-spento) con i dispositivi già configurati.
+
 ## Prima partita
 
 1. Installa lo stesso [APK di prova](https://github.com/AntoCanza/po2-2-family/releases) sui due tablet. Servono Android 12 o successivo, multitocco e supporto Bluetooth HID in modalità periferica. Il layout è progettato per gli schermi da 1340 × 800 dei Samsung Galaxy Tab A11 e A7 Lite.
@@ -19,7 +21,7 @@ In **Esilio 0.3.1**, apri [Tasti](docs/comandi.md#pagina-tasti) per trovare **L1
 
 [![SofaStream sulla TV con il simbolo Play e le onde di trasmissione](docs/sofastream.png)](docs/fluidita.md)
 
-Con il gioco chiuso, da PowerShell 7 esegui `.\windows\Salotto.ps1 -Applica`. Il [profilo](config/Salotto.psd1) prepara il desktop HDMI a 2560 × 1440 e il gioco a schermo intero senza bordi, con dettagli alti e limite di 60 FPS. Per controllare le differenze senza modificare nulla ometti `-Applica`.
+Durante la [prima configurazione](docs/fluidita.md#prima-configurazione) crea il collegamento desktop con `.\windows\Partita.ps1 -CreaCollegamento` da PowerShell 7. Per le partite successive fai doppio clic su **PoE 2 - Salotto**. Il collegamento applica il [profilo](config/Salotto.psd1) a 2560 × 1440 con dettagli alti e limite di 60 FPS, poi avvia il gioco tramite Steam.
 
 Sulla TCL scegli **SofaStream → Avvia Steam Link**. Sui due tablet continua a usare **Esilio**. La [guida](docs/fluidita.md) contiene i parametri del client, il ripristino sul PC e le misure in cooperativa.
 
