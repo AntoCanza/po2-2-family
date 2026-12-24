@@ -17,9 +17,11 @@ In **Esilio 0.3.1**, apri [Tasti](docs/comandi.md#pagina-tasti) per trovare **L1
 
 ## Profilo Salotto
 
+[![SofaStream sulla TV con il simbolo Play e le onde di trasmissione](docs/sofastream.png)](docs/fluidita.md)
+
 Con il gioco chiuso, da PowerShell 7 esegui `.\windows\Salotto.ps1 -Applica`. Il [profilo](config/Salotto.psd1) prepara il desktop HDMI a 2560 × 1440 e il gioco a schermo intero senza bordi, con dettagli alti e limite di 60 FPS. Per controllare le differenze senza modificare nulla ometti `-Applica`.
 
-Sulla TCL scegli **Esilio TV → Avvia Steam Link**. La [guida](docs/fluidita.md) contiene i parametri del client, il ripristino sul PC e le misure in cooperativa.
+Sulla TCL scegli **SofaStream → Avvia Steam Link**. Sui due tablet continua a usare **Esilio**. La [guida](docs/fluidita.md) contiene i parametri del client, il ripristino sul PC e le misure in cooperativa.
 
 ## Giocare guardando la TV
 
@@ -37,7 +39,7 @@ Il numero in **Giocatore ⚙** è un’etichetta locale. L’ordine nel gioco pu
 | --- | --- |
 | [Android](android/src/it/po2family/pad) | Schermate, tasti, puntamento, riconnessione e rapporti HID |
 | [Windows](windows) | Installazione, diagnostica, [ricevitore di testo](windows/Scrivi.ps1) e [prova di indipendenza](windows/VerificaDue.ps1) |
-| [Esilio TV](tv) | App per Android TV 14 o successivo, gestione dell’ascolto Wi-Fi Direct, [misure audio e video](docs/fluidita.md) |
+| [SofaStream](tv) | App per Android TV 14 o successivo, gestione dell’ascolto Wi-Fi Direct, [misure audio e video](docs/fluidita.md) |
 | [Test](android/tests) | Multitocco, codifica del rapporto e gesti di verifica sui tablet |
 | [Grafica](design) | Sfondo modificabile e [illustrazioni](design/illustrazioni.md) |
 
@@ -51,6 +53,6 @@ Su Windows usa PowerShell 7, JDK 17 o successivo e Android SDK. Imposta `JAVA_HO
 
 La prima riga esegue i test del tocco e della scrittura con il solo JDK. La seconda esegue anche quelli del protocollo HID, crea e verifica `android/out/Esilio.apk`. La chiave di firma viene generata nella cartella personale `.android`. Conserva la stessa chiave per gli aggiornamenti. Il comando facoltativo `node tools/render.cjs` rigenera lo sfondo da [SVG](design/tattile.svg) con Playwright Core e Chromium. Lo sfondo è già incluso nel progetto.
 
-Il terzo comando crea `tv/out/EsilioTV.apk` con la stessa chiave. Dalla [pagina dei rilasci](https://github.com/AntoCanza/po2-2-family/releases) scarica **Esilio.apk** per entrambi i tablet e **EsilioTV.apk** solo per il televisore.
+Il terzo comando crea `tv/out/SofaStream.apk` con la stessa chiave. Dalla [pagina dei rilasci](https://github.com/AntoCanza/po2-2-family/releases) scarica **Esilio.apk** per entrambi i tablet e **SofaStream.apk** solo per il televisore. Il nome precedente dell’app TV era Esilio TV. La nuova versione mantiene il pacchetto Android `it.po2family.tv` e può essere installata come aggiornamento.
 
 Progetto amatoriale indipendente. Path of Exile 2 appartiene a Grinding Gear Games. Le illustrazioni sono originali.

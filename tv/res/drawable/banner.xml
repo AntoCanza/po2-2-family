@@ -1,10 +1,13 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="160dp" android:height="90dp" android:viewportWidth="320" android:viewportHeight="180">
-    <path android:fillColor="#0A1825" android:pathData="M0,0h320v180h-320z"/>
-    <path android:strokeColor="#3B5063" android:strokeWidth="2" android:pathData="M9,9H311V171H9Z"/>
-    <path android:fillColor="#76E5CA" android:pathData="M33,70L62,90L33,110Z"/>
-    <path android:strokeColor="#E0BE80" android:strokeWidth="5" android:strokeLineJoin="round"
-        android:pathData="M98,73H78V107H98M78,90H94M133,73H112V90H133V107H112M147,73V107M161,73V107H179M192,73V107M206,73H226V107H206Z"/>
-    <path android:strokeColor="#76E5CA" android:strokeWidth="5"
-        android:pathData="M245,73H265M255,73V109M272,71L283,107L294,71"/>
-</vector>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/stream_field"/>
+    <item>
+        <inset android:drawable="@drawable/stream_mark"
+            android:insetLeft="28.75%" android:insetRight="28.75%"
+            android:insetTop="4.45%" android:insetBottom="38.89%"/>
+    </item>
+    <item>
+        <inset android:drawable="@drawable/stream_name"
+            android:insetLeft="11.25%" android:insetRight="11.25%"
+            android:insetTop="62.7%" android:insetBottom="14.92%"/>
+    </item>
+</layer-list>

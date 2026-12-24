@@ -13,6 +13,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -20,7 +21,7 @@ import android.widget.TextView;
 public final class GameRoom extends Activity {
     private static final String PERMISSION=Manifest.permission.NEARBY_WIFI_DEVICES;
     private static final String STEAM="com.valvesoftware.steamlink";
-    private static final int GOLD=0xffeed299, MINT=0xff7fe3c7, INK=0xff0a1825;
+    private static final int MINT=0xff56f5e0, INK=0xff0a1030;
     private final Handler ui=new Handler(Looper.getMainLooper());
     private WifiP2pManager radio;
     private WifiP2pManager.Channel channel;
@@ -42,15 +43,16 @@ public final class GameRoom extends Activity {
     }
     private void style(Button b,boolean selected){
         GradientDrawable bg=new GradientDrawable();
-        bg.setColor(selected?GOLD:0xff162a3d);
-        bg.setCornerRadius(dp(8));
-        bg.setStroke(dp(1),selected?GOLD:0xff3d566c);
+        bg.setColor(selected?MINT:0xff1a2651);
+        bg.setCornerRadius(dp(14));
+        bg.setStroke(dp(1),selected?MINT:0xff42578d);
         b.setBackground(bg);
         b.setTextColor(selected?INK:0xfff0f3f5);
     }
     private Button action(LinearLayout row,String text,String task){
         Button b=new Button(this);
         b.setAllCaps(false); b.setText(text); b.setTextSize(17); b.setFocusable(true);
+        b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
         b.setOnFocusChangeListener((v,selected)->style(b,selected));
         b.setOnClickListener(v->run(task));
         style(b,false);
@@ -65,6 +67,18 @@ public final class GameRoom extends Activity {
         panel.addView(r, -1, -2);
         return r;
     }
+    private void brand(){
+        LinearLayout header=new LinearLayout(this);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView mark=new ImageView(this);
+        mark.setImageResource(R.drawable.stream_mark);
+        header.addView(mark,dp(92),dp(69));
+        ImageView name=new ImageView(this);
+        name.setImageResource(R.drawable.stream_name);
+        name.setContentDescription(getString(R.string.app_name));
+        header.addView(name,dp(256),dp(42));
+        panel.addView(header,-1,-2);
+    }
     @Override public void onCreate(Bundle saved){
         super.onCreate(saved);
         radio=getSystemService(WifiP2pManager.class);
@@ -73,18 +87,18 @@ public final class GameRoom extends Activity {
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setGravity(Gravity.CENTER_VERTICAL);
         panel.setPadding(dp(66),dp(15),dp(54),dp(15));
-        panel.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-            new int[]{0xff142b3d,INK,0xff07101a}));
-        line("ESILIO    /    TV",16,GOLD,0).setLetterSpacing(.15f);
-        line("Partita in salotto",35,0xfff9f4e9,10).setTypeface(Typeface.SERIF);
-        line("Avvia lo streaming con l’ascolto Wi-Fi Direct in pausa. La TV può sparire\ndall’elenco Miracast. Per farla ricomparire scegli Ripristina.",16,0xffc7d7e5,8);
-        status=line("Controllo della TV…",16,MINT,18);
+        panel.setBackground(new GradientDrawable(GradientDrawable.Orientation.TR_BL,
+            new int[]{0xff30216e,INK,0xff092943}));
+        brand();
+        line("Gioca sulla TV in streaming dal PC",23,0xfff6f9ff,12);
+        line("Prima di avviare Steam Link, l’app sospende l’ascolto Wi-Fi Direct.\nPer far riapparire la TV tra i dispositivi Miracast, ripristina l’ascolto.",16,0xffc7d7e5,10);
+        status=line("Controllo della TV…",16,MINT,16);
         LinearLayout clients=row();
         Button first=action(clients,"Avvia Steam Link",STEAM);
         LinearLayout controls=row();
         action(controls,"Sospendi solo l’ascolto","pause");
         restore=action(controls,"Ripristina Wi-Fi Direct","restore");
-        line("Per la partita successiva riapri Esilio TV dopo aver acceso il televisore.",14,0xffa3bbcc,18);
+        line("Quando riaccendi la TV, apri prima " + getString(R.string.app_name) + ".",14,0xffb8c5e0,18);
         setContentView(panel);
         first.requestFocusFromTouch();
     }
@@ -159,7 +173,7 @@ public final class GameRoom extends Activity {
         finishAction(active?"Ascolto Wi-Fi Direct attivo":"Ascolto Wi-Fi Direct in pausa");
         if(!task.equals(STEAM))return;
         Intent client=getPackageManager().getLeanbackLaunchIntentForPackage(task);
-        if(client==null){finishAction("Installa prima il client sul televisore.");return;}
+        if(client==null){finishAction("Installa Steam Link dal Play Store della TV.");return;}
         startActivity(client);
     }
     @Override public void onRequestPermissionsResult(int code,String[] p,int[] r){

@@ -6,11 +6,17 @@ Il profilo salvato usa **Steam Link a 2560 × 1440 e 59,94 FPS**, limite di 30 M
 
 1. Collega l’emulatore HDMI alla Radeon. In Windows scegli **Estendi**, lascia l’LG principale e allinea il bordo superiore dell’HDMI a destra dell’LG. Su questo PC l’emulatore è il monitor 2 e corrisponde all’uscita 1 di PoE 2. Il desktop del gioco è 2560 × 1440 a 59,94 Hz anche se Windows indica un segnale HDMI 3840 × 2160. L’LG resta a 3440 × 1440 e 160 Hz.
 2. Con PoE 2 chiuso, apri PowerShell 7 nella cartella del repository ed esegui `.\windows\Salotto.ps1 -Applica`. Puoi ripetere il comando dopo un riavvio di Windows o se cambia il desktop. Il comando usa il [profilo salvato](../config/Salotto.psd1), imposta il secondo desktop per la sessione e aggiorna le sole voci video di PoE 2. Senza `-Applica` legge soltanto lo stato e indica le differenze nel file, che durante la partita può riportare la risoluzione precedente. Su un altro PC verifica prima modello e indice di uscita e specifica `-Modello` e `-Uscita`.
-3. Sulla TCL installa **Steam Link** dal Play Store e [Esilio TV](https://github.com/AntoCanza/po2-2-family/releases) per Android TV 14 o successivo. In Steam sul PC abilita Remote Play. Al primo avvio abbina la TV al PC. In **Esilio TV** concedi **Dispositivi nelle vicinanze** e scegli **Avvia Steam Link**. Ripeti il passaggio da Esilio TV dopo ogni risveglio della TV.
+3. Sulla TCL installa **Steam Link** dal Play Store e [SofaStream](https://github.com/AntoCanza/po2-2-family/releases) per Android TV 14 o successivo. In Steam sul PC abilita Remote Play. Al primo avvio abbina la TV al PC. In **SofaStream** concedi **Dispositivi nelle vicinanze** e scegli **Avvia Steam Link**. Ripeti il passaggio da SofaStream dopo ogni risveglio della TV.
 4. Su entrambi i tablet apri Esilio. Avvia PoE 2 dalla libreria di Steam con [Steam Input](comandi.md#riconoscimento-dei-controller) e scegli **Comincia a giocare** sulla TCL. Se il gioco resta sull’LG, selezionalo e usa **Win + Maiusc + Freccia destra** per [spostare la finestra](https://support.microsoft.com/it-it/accessibility/windows/keyboard-shortcuts-in-windows). Mantieni il gioco in primo piano. Steam può trasmettere il desktop e l’audio delle altre applicazioni quando cambi finestra.
 5. [Aggiungi P2](comandi.md#preparare-la-cooperativa-sul-pc) con **A** sul secondo tablet alla scelta dei personaggi. Scegliete due personaggi diversi della stessa lega e tenete premuto **A** per circa un secondo su ciascun tablet. I comandi arrivano direttamente al PC anche se Steam Link sulla TCL indica che non rileva controller.
 
 ## Impostazioni sulla TCL
+
+![Icona adattiva e riquadro di SofaStream visualizzati dal sistema Android della TCL](sofastream.png)
+
+**SofaStream 0.2.0** aggiorna Esilio TV senza richiedere la disinstallazione. Cerca il triangolo bianco con le onde turchesi. Il pulsante **Avvia Steam Link** apre il client già abbinato al PC. I tablet mantengono l’app Esilio.
+
+L’[icona](../tv/res/drawable/ic_tv.xml) e il [riquadro](../tv/res/drawable/banner.xml) usano lo stesso [simbolo vettoriale](../tv/res/drawable/stream_mark.xml). La TCL ha restituito un’icona adattiva e un riquadro di 320 × 180 pixel. Per il disegno abbiamo seguito le [linee guida di Android TV](https://developer.android.com/design/ui/tv/guides/system/tv-app-icon-guidelines).
 
 Le preferenze restano nell’app Steam Link. Lo script Windows mostra i valori di riferimento e non configura il televisore. In **Impostazioni → Streaming → Personalizza** verifica questi valori alla prima installazione o dopo un ripristino dell’app.
 
@@ -22,7 +28,7 @@ Le preferenze restano nell’app Steam Link. Lo script Windows mostra i valori d
 
 La trasmissione è rimasta in H.264. Nella prova Steam è passato dalla codifica AMD AMF a libx264 sulla CPU dopo aver segnalato una codifica lenta. Il client Android ha continuato a decodificare in hardware. Il profilo lascia a Steam la scelta del codificatore.
 
-**Esilio TV** sospende l’ascolto Wi-Fi Direct prima di aprire Steam Link. In 100 ping dalla TV al router, il 95° percentile è sceso da 63,5 ms con ascolto attivo a circa 2 ms con ascolto sospeso. Dopo **Interrompi streaming**, scegli **Ripristina Wi-Fi Direct** in Esilio TV se desideri usare la proiezione wireless. L’app controlla che non ci sia un gruppo attivo e usa [WifiP2pManager](https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager). Per giocare il debug wireless può rimanere spento.
+**SofaStream** sospende l’ascolto Wi-Fi Direct prima di aprire Steam Link. In 100 ping dalla TV al router, il 95° percentile è sceso da 63,5 ms con ascolto attivo a circa 2 ms con ascolto sospeso. Dopo **Interrompi streaming**, scegli **Ripristina Wi-Fi Direct** in SofaStream se desideri usare la proiezione wireless. L’app controlla che non ci sia un gruppo attivo e usa [WifiP2pManager](https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pManager). Per giocare il debug wireless può rimanere spento.
 
 Per ripristinare sul PC le opzioni del gioco precedenti, chiudi PoE 2 ed esegui `.\windows\Salotto.ps1 -Ripristina`. La prima modifica salva le sole voci interessate in `.run/prima-salotto.json`, escluso da Git. Conserva la copia su quel PC. Il ripristino lascia invariati i desktop Windows e le preferenze della TV.
 
