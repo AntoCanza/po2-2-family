@@ -16,6 +16,8 @@ Per una casa già configurata, lascia l’emulatore HDMI nella Radeon. Serve la 
 
 ### Se qualcosa si ferma
 
+- **La TV mostra Steam Big Picture** — Se hai già avviato **PoE 2 - Salotto**, sul PC tieni premuto **Alt** e premi **Tab** fino a selezionare **Path of Exile 2**. Rilascia **Alt**. Steam Link segue la finestra del gioco. Non serve riaprirlo né spostarlo di monitor.
+- **Vedi il pulsante Play e una sola lista di personaggi** — In Esilio apri **Tasti** e muovi la levetta **L** sul primo tablet. Aspetta **P2 · Press A to Join** prima di premere **A** sul secondo tablet.
 - **Un solo personaggio in partita** — Da **Menu** scegli **Exit to Character Selection**, conferma con **A** e ripeti il punto 5. Per giocare sullo stesso account usa **A**. **X** chiede un altro account.
 - **Tablet invertiti** — Muovete una levetta alla volta per vedere chi controlla P1 e P2. Dopo un riavvio l’ordine può cambiare.
 - **Gioco sull’LG** — Seleziona il gioco sul PC e usa **Win + Maiusc + Freccia destra** per [spostarlo sul monitor 2](https://support.microsoft.com/it-it/accessibility/windows/keyboard-shortcuts-in-windows). Mantienilo in primo piano. Steam può trasmettere il desktop e l’audio delle altre applicazioni quando cambi finestra.
